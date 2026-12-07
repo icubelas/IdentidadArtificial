@@ -52,6 +52,17 @@ Hero images in `source/assets/post/`. No `<Image />` or `<img>` in MDX body — 
 
 `source/data/generated/*.ts` = build artifacts. Don't edit manually. Regenerate with `npm run build:data`. Files `* 2.ts` / `* 2.astro` = stale merge conflict dupes, delete.
 
+## Uso de GitHub (obligatorio)
+
+La cuenta de GitHub es personal y la usa una persona con Claude Code como asistente, no un bot. Para no disparar los detectores de abuso de GitHub:
+
+- **Push solo con orden expresa de Ignacio.** Nada de pushes, ramas ni PR por iniciativa propia.
+- **Ritmo humano.** Sin ráfagas: no abrir varias ramas o PR seguidas ni repetir pushes en bucle. Si GitHub rechaza o limita, parar y avisar; no reintentar insistentemente.
+- **Commits revisables.** Cambios acotados y con mensaje claro. Nada de commits masivos (cientos de archivos) sin que Ignacio los haya revisado.
+- **Nada automático fuera de este repo.** Ni estrellas, follows, issues, comentarios ni PR en repos ajenos.
+- **Sin automatizaciones con la cuenta personal.** No crear tokens, apps ni workflows que actúen solos en nombre de la cuenta. Si algo debe funcionar sin persona, irá en una cuenta de máquina aparte y con permiso de Ignacio.
+- **Solo contenido ya aprobado.** El repo es público: no subir borradores ni artículos sin publicar salvo que Ignacio lo pida. Push a `main` publica la web.
+
 ## Secrets and local dev
 
 Copy `.dev.vars.example` → `.dev.vars` for local creds. Prod secrets in Cloudflare via `npx wrangler secret put`. `.dev.vars` gitignored.
