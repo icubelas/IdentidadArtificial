@@ -11,7 +11,7 @@ export function validateUrl(raw: string | null): URL | null {
     if (url.protocol !== 'https:') return null
     // IPv6 literals come bracketed in URL.hostname ([::1]) — strip before matching
     const hostname = url.hostname.replace(/^\[|\]$/g, '')
-    const blocked = /^(localhost$|.*\.localhost$|127\.|0\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|::1$|::ffff:|::$|fc[0-9a-f]{2}:|fd[0-9a-f]{2}:|fe80:)/i
+    const blocked = /^(localhost$|.*\.localhost$|127\.|0\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|::1$|::ffff:|::$|fc[0-9a-f]{2}:|fd[0-9a-f]{2}:|fe80:|::[0-9a-f]{1,4}:[0-9a-f]{1,4}$|64:ff9b:)/i
     if (blocked.test(hostname)) return null
     return url
   } catch {
