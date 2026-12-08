@@ -42,6 +42,19 @@ test('validateUrl rechaza IPv6 mapeada a IPv4', () => {
   assert.equal(validateUrl('https://[::ffff:127.0.0.1]/'), null)
 })
 
+test('validateUrl rechaza IPv6 compatible con IPv4', () => {
+  assert.equal(validateUrl('https://[::7f00:1]/'), null)
+  assert.equal(validateUrl('https://[::127.0.0.1]/'), null)
+})
+
+test('validateUrl rechaza prefijo NAT64', () => {
+  assert.equal(validateUrl('https://[64:ff9b::7f00:1]/'), null)
+})
+
+test('validateUrl acepta IPv6 pública', () => {
+  assert.ok(validateUrl('https://[2606:4700:4700::1111]/'))
+})
+
 test('validateUrl rechaza IP decimal (se normaliza a 127.0.0.1)', () => {
   assert.equal(validateUrl('https://2130706433/'), null)
 })
