@@ -1306,6 +1306,12 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:anthropic-mythos-ciberseguridad-sandbox",
+      "target": "concept:agentes",
+      "weight": 3,
+      "relation": "semantic"
+    },
+    {
+      "source": "post:anthropic-mythos-ciberseguridad-sandbox",
       "target": "concept:automatizacion",
       "weight": 3,
       "relation": "semantic"
@@ -4569,13 +4575,13 @@ export const KNOWLEDGE_MAP = {
         "slug": "gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
         "title": "GPT-5.5 Cyber frente a Claude Mythos 5: los dos modelos de IA que no puedes usar",
         "reason": "Comparten etiquetas: anthropic, mythos.",
-        "score": 16
+        "score": 18
       },
       {
-        "slug": "anthropic-fable-mythos-vuelta-gobierno-eeuu",
-        "title": "Mythos 5 vuelve parcialmente: EE.UU. autoriza el acceso mientras Fable sigue bloqueado",
+        "slug": "claude-fable-5-mythos-5-lanzamiento",
+        "title": "Claude Fable 5 y Mythos 5: el salto de Anthropic a frontera",
         "reason": "Comparten etiquetas: anthropic, mythos.",
-        "score": 14
+        "score": 15
       }
     ],
     "anthropic-salida-bolsa-openai-gasto-ia": [
@@ -4720,6 +4726,12 @@ export const KNOWLEDGE_MAP = {
     ],
     "claude-code-security-anthropic": [
       {
+        "slug": "anthropic-mythos-ciberseguridad-sandbox",
+        "title": "Anthropic Mythos: IA y ciberseguridad",
+        "reason": "Comparten etiquetas: anthropic, ciberseguridad.",
+        "score": 14
+      },
+      {
         "slug": "gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
         "title": "GPT-5.5 Cyber frente a Claude Mythos 5: los dos modelos de IA que no puedes usar",
         "reason": "Comparten etiquetas: anthropic, ciberseguridad.",
@@ -4728,12 +4740,6 @@ export const KNOWLEDGE_MAP = {
       {
         "slug": "anthropic-series-h-compute-claude",
         "title": "Anthropic Series H: Claude, compute y escala enterprise",
-        "reason": "Comparten etiquetas: anthropic.",
-        "score": 13
-      },
-      {
-        "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
-        "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
         "reason": "Comparten etiquetas: anthropic.",
         "score": 13
       }

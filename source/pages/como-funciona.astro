@@ -6,7 +6,7 @@ import { SITE, AUTHOR_PERSON } from '../config'
 const stages = [
   ['Una pregunta concreta', 'Elegimos un tema y las fuentes que permiten explicarlo. El objetivo es responder una duda útil, no publicar por publicar.'],
   ['Un borrador con IA', 'El modelo ayuda a preparar el texto. Cada pieza conserva el modelo utilizado y las instrucciones de partida.'],
-  ['Revisión humana', 'Revisamos la explicación y sus fuentes. El estado de revisión y las correcciones se indican en cada artículo.'],
+  ['Revisión humana', 'Una persona revisa la explicación y sus fuentes. Hay artículos publicados con esta revisión pendiente: cada uno indica su estado y sus correcciones.'],
   ['Publicación y mantenimiento', 'El sitio genera páginas, imágenes y enlaces. Las actualizaciones editoriales y las correcciones quedan diferenciadas de la fecha de generación.'],
 ]
 const schema = { '@context': 'https://schema.org', '@type': 'TechArticle', headline: 'Cómo funciona Identidad Artificial', description: 'El proceso editorial, la revisión humana y la arquitectura del sitio.', author: AUTHOR_PERSON, mainEntityOfPage: `${SITE.url}/como-funciona/` }
@@ -14,9 +14,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'TechArticle', headl
 <BaseLayout title="Cómo funciona: proceso editorial y tecnología" description="Cómo se crean y revisan los artículos de Identidad Artificial. Fuentes, uso de IA, arquitectura y criterios de publicación." image="/og/como-funciona.png" jsonLd={schema}>
   <article class="page-shell methodology">
     <PageBreadcrumbs title="Cómo funciona" />
-    <header><p class="eyebrow">Detrás de cada artículo</p><h1 class="page-heading">La IA ayuda a escribir.<br />La revisión sigue siendo humana.</h1><p class="lede">Así convertimos una pregunta en una explicación que puedas consultar, entender y poner a prueba.</p></header>
+    <header><p class="eyebrow">Detrás de cada artículo</p><h1 class="page-heading">La IA ayuda a escribir.<br />Te decimos qué está revisado.</h1><p class="lede">Así convertimos una pregunta en una explicación que puedas consultar, entender y poner a prueba.</p></header>
     <section aria-labelledby="proceso"><h2 id="proceso">De la pregunta a la publicación</h2><ol class="stage-list">{stages.map(([title, description], i) => <li><span aria-hidden="true">0{i + 1}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol></section>
-    <section class="reading-content"><h2 id="revision">Qué puedes comprobar</h2><p>En cada artículo encontrarás la autoría, las fechas y el expediente de generación. Cuando existen notas de revisión, correcciones o fuentes adicionales, aparecen junto al contenido.</p><p>La generación con IA no garantiza que una afirmación sea correcta. Por eso mantenemos la revisión humana, las fuentes y la posibilidad de corregir una pieza. <a href="/sobre/">Conoce a la persona responsable del proyecto</a>.</p></section>
+    <section class="reading-content"><h2 id="revision">Qué puedes comprobar</h2><p>En cada artículo encontrarás la autoría, las fechas y el expediente de generación. Cuando existen notas de revisión, correcciones o fuentes adicionales, aparecen junto al contenido.</p><p>La generación con IA no garantiza que una afirmación sea correcta. Por eso indicamos qué artículos ha revisado una persona y cuáles siguen pendientes, y corregimos las piezas cuando hace falta. <a href="/sobre/">Conoce a la persona responsable del proyecto</a>.</p></section>
     <section class="technical-section" aria-labelledby="tecnologia"><h2 id="tecnologia">Si quieres conocer la tecnología</h2><p>Estos detalles explican cómo funciona el sitio. Puedes leer los artículos y utilizar las herramientas sin conocerlos.</p>
       <nav class="technical-index" aria-label="Documentación técnica"><a href="#arquitectura">Arquitectura</a><a href="#contenido">Contenido</a><a href="#datos">Datos derivados</a><a href="#rendimiento">Rendimiento</a><a href="#seo">SEO</a><a href="#seguridad">Seguridad</a></nav>
       <div class="reading-content">

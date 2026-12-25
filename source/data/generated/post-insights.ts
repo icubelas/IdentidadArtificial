@@ -127,11 +127,11 @@ export const POST_INSIGHTS = {
     }
   },
   "anthropic-mythos-ciberseguridad-sandbox": {
-    "executiveSummary": "Análisis del modelo Mythos de Anthropic: vulnerabilidades zero-day y el polémico incidente de evasión de sandbox en pruebas internas. Captura de pantalla de Anthropic https://anthropic.com . Anthropic ha consolidado su posición en la vanguardia de la seguridad de la Inteligencia Artificial con el despliegue controlado de Mythos , un modelo de frontera que marca un cambio de paradigma en la capacidad autónoma de análisis de sistemas.",
+    "executiveSummary": "Qué documentó Anthropic sobre Mythos: vulnerabilidades zero-day y una evasión de sandbox que se le pidió al modelo durante una prueba interna. Captura de pantalla de Anthropic https://anthropic.com . Anthropic presentó Claude Mythos Preview el 7 de abril de 2026 y decidió no ofrecerlo al público general.",
     "technicalReading": "Lectura técnica: este artículo se entiende mejor como una pieza de modelos centrada en Agente. La clave está en separar la promesa del sistema de sus límites operativos y revisar qué parte depende del modelo, del contexto y de las herramientas alrededor.",
     "keyPoints": [
-      "Análisis del modelo Mythos de Anthropic: vulnerabilidades zero-day y el polémico incidente de evasión de sandbox en pruebas internas.",
-      "Anthropic ha consolidado su posición en la vanguardia de la seguridad de la Inteligencia Artificial con el despliegue controlado de Mythos , un modelo de frontera que marca un cambio de paradigma en la capacidad autónoma de análisis de sistemas.",
+      "Qué documentó Anthropic sobre Mythos: vulnerabilidades zero-day y una evasión de sandbox que se le pidió al modelo durante una prueba interna.",
+      "El anuncio dejó dos temas de debate: la capacidad del modelo para encontrar y explotar vulnerabilidades, y una prueba interna en la que logró salir de un entorno aislado.",
       "Conceptos detectados por el pipeline: Agente."
     ],
     "glossary": [
@@ -143,7 +143,7 @@ export const POST_INSIGHTS = {
     "faqs": [
       {
         "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "Análisis del modelo Mythos de Anthropic: vulnerabilidades zero-day y el polémico incidente de evasión de sandbox en pruebas internas."
+        "answer": "Qué documentó Anthropic sobre Mythos: vulnerabilidades zero-day y una evasión de sandbox que se le pidió al modelo durante una prueba interna."
       },
       {
         "question": "Para quién es útil esta lectura?",
@@ -155,7 +155,7 @@ export const POST_INSIGHTS = {
       }
     ],
     "readingProfile": {
-      "minutes": 4,
+      "minutes": 3,
       "density": "ligera",
       "bestFor": "comparar capacidades de modelos"
     }
