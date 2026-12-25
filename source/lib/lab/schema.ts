@@ -16,7 +16,7 @@ export const LAB_DEMOS: LabDemoMeta[] = [
   {
     slug: 'sampling',
     name: 'Simulador de temperatura y sampling',
-    description: 'Experimenta con temperatura, top-k y top-p sobre una distribución real de probabilidades y observa cómo cambia la elección del siguiente token.',
+    description: 'Experimenta con temperatura, top-k y top-p sobre una distribución sintética de probabilidades y observa cómo cambia la elección del siguiente token.',
   },
   {
     slug: 'calculadora-contexto',

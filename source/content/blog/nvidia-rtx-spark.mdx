@@ -1,79 +1,76 @@
 ---
-title: 'NVIDIA RTX Spark: agentes de IA en tu PC Windows'
-description: 'NVIDIA RTX Spark integra 1 petaflop de IA, GPU Blackwell y CPU Grace para ejecutar LLMs de 120B parámetros en portátiles Windows. Análisis técnico.'
+title: 'NVIDIA RTX Spark: agentes de IA en tu PC con Windows'
+description: 'NVIDIA RTX Spark ya se vende en portátiles y sobremesas con Windows. Repasamos sus características, el precio de entrada y qué permite ejecutar en local.'
 pubDate: 2026-06-01
+updatedAt: 2026-12-25
 category: 'Herramientas'
 tags: ['nvidia', 'rtx-spark', 'agentes', 'windows', 'ia-local']
 generatedBy: 'claude-sonnet-4-6'
 generatedAt: '2026-06-01T19:00:00Z'
 promptBase: 'Crea un artículo técnico mixto sobre NVIDIA RTX Spark (anuncio 31 mayo 2026). Ángulo: análisis con contexto. Secciones: intro para developers, hardware con specs reales, agentes en local + OpenShell, ecosistema socios + OEMs, implicaciones para developers, conclusión. Tono técnico sin hype. 1.200-1.500 palabras.'
 humanReviewed: false
+correctionNote: '25 dic 2026: actualizado con la salida a la venta de los equipos. Se han corregido las citas de Jensen Huang y Satya Nadella, mal traducidas, y se han retirado dos afirmaciones sin respaldo: que doblaba el rendimiento de la generación anterior y que DLSS 4.5 Ray Reconstruction estaba disponible desde el primer día. Pendiente de revisión humana.'
 heroImage: '../../assets/post/nvidia-rtx-spark-windows-agentes.png'
 sourceQuality: 'Alta'
-confidenceLevel: 'Alta'
+confidenceLevel: 'Media'
 claimsReviewed:
-  - '1 petaflop de rendimiento IA'
-  - '6.144 núcleos CUDA (Blackwell RTX)'
-  - 'CPU NVIDIA Grace 20 núcleos con MediaTek'
-  - 'Hasta 128GB de memoria unificada'
-  - 'Ejecuta LLMs de 120B parámetros con contexto de 1M tokens'
-  - 'Laptops desde 14mm de grosor / 3 libras'
-  - 'Disponibilidad otoño 2026: ASUS, Dell, HP, Lenovo, Microsoft Surface, MSI'
-  - '100+ socios de software'
+  - 'Hasta 1 petaflop de rendimiento de IA en FP4, según NVIDIA'
+  - 'GPU Blackwell RTX con 6.144 núcleos CUDA y CPU Grace de 20 núcleos'
+  - 'Hasta 128 GB de memoria unificada'
+  - 'Portátiles a la venta de ASUS, Dell, HP, Lenovo, Microsoft y MSI, desde 2.599 dólares en EE. UU.'
+  - 'Sobremesas compactos a la venta de ASUS, Dell y MSI'
 ---
 *Captura de pantalla de [NVIDIA](https://nvidia.com).*
 
 
-Durante décadas, ejecutar un modelo de lenguaje serio en un portátil significaba una de dos cosas: recortar el modelo hasta hacerlo casi irrelevante, o depender de una API remota con sus latencias, costes por token y política de privacidad de un tercero. NVIDIA y Microsoft anunciaron el 31 de mayo de 2026 una alternativa concreta: **RTX Spark**, un superchip diseñado específicamente para ejecutar [agentes de IA](/que-son-los-agentes-de-ia/) de forma local en portátiles Windows. No es un concepto ni una hoja de ruta — hay OEMs con fecha y software adaptado.
+NVIDIA y Microsoft anunciaron el 31 de mayo de 2026 **RTX Spark**, un superchip diseñado para ejecutar [agentes de IA](/que-son-los-agentes-de-ia/) en ordenadores con Windows sin depender siempre de un servicio en la nube.
+
+**Actualización, diciembre de 2026.** Los equipos ya se venden. Los portátiles de ASUS, Dell, HP, Lenovo, Microsoft y MSI [cuestan desde 2.599 dólares](https://itbrief.co.uk/story/nvidia-starts-selling-rtx-spark-laptops-from-usd-2-599) en Estados Unidos. También hay [sobremesas compactos](https://blogs.nvidia.com/blog/rtx-spark-desktop-local-ai-available-now) de ASUS, Dell y MSI.
 
 ## El hardware: qué hay dentro de RTX Spark
 
-RTX Spark no es una GPU de portátil mejorada. Es una integración completa en un único chip: GPU Blackwell RTX, CPU NVIDIA Grace y hasta 128 GB de memoria unificada compartida entre ambas mediante NVLink-C2C, que elimina el overhead de copiar datos entre GPU y CPU.
+RTX Spark combina una GPU Blackwell RTX y una CPU NVIDIA Grace, conectadas mediante NVLink-C2C, con hasta 128 GB de memoria unificada. Estos son los datos del [anuncio de NVIDIA](https://nvidianews.nvidia.com/news/nvidia-microsoft-windows-pcs-agents-rtx-spark):
 
 | Componente | Especificación | Significado práctico |
 |---|---|---|
-| GPU | Blackwell RTX, 6.144 núcleos CUDA | Arquitectura de servidor en formato portátil |
-| CPU | Grace 20 núcleos (diseño con MediaTek) | Primera CPU propia de NVIDIA en PC |
-| Memoria | Hasta 128 GB unificada | GPU y CPU comparten el mismo pool sin copias |
-| Rendimiento IA | 1 petaflop (FP4) | 2× generación anterior de chips RTX |
-| Factor de forma | 14 mm de grosor, desde 1,4 kg | Portátil fino sin sacrificar potencia |
+| GPU | Blackwell RTX, 6.144 núcleos CUDA | Compatible con el software CUDA y RTX |
+| CPU | Grace 20 núcleos (diseño con MediaTek) | Procesador con arquitectura Arm |
+| Memoria | Hasta 128 GB unificada | GPU y CPU comparten la misma memoria |
+| Rendimiento IA | Hasta 1 petaflop (FP4) | Máximo teórico con baja precisión numérica |
+| Factor de forma | Desde 14 mm y unos 1,4 kg | Portátiles de 14 a 16 pulgadas |
 
-En términos concretos, RTX Spark puede ejecutar LLMs de **120 mil millones de parámetros con una ventana de contexto de 1 millón de tokens**, renderizar escenas 3D de más de 90 GB, editar video 12K 4:2:2 y correr juegos AAA a 1440p con más de 100 fotogramas por segundo — todo en el mismo dispositivo. Para entender por qué la ventana de contexto de 1 millón de tokens importa en tareas agenticas, vale la pena ver [cómo funciona el contexto en los LLM](/como-funciona-el-contexto-en-los-llm/).
+Según NVIDIA, RTX Spark puede ejecutar LLMs de **120 mil millones de parámetros con una ventana de contexto de 1 millón de tokens**, renderizar escenas 3D de más de 90 GB, editar video 12K 4:2:2 y correr juegos AAA a 1440p con más de 100 fotogramas por segundo, con ayuda de DLSS. Son cifras máximas del fabricante: no todas las configuraciones llevan 128 GB de memoria, y un modelo que cabe en el equipo no siempre responde con rapidez. Para entender por qué la ventana de contexto de 1 millón de tokens importa en tareas agenticas, vale la pena ver [cómo funciona el contexto en los LLM](/como-funciona-el-contexto-en-los-llm/).
 
 ## Agentes en local: OpenShell y el control del usuario
 
-La propuesta técnica de RTX Spark no es solo potencia bruta — es infraestructura segura para agentes. NVIDIA introduce **OpenShell**, una capa de ejecución que controla qué capacidades puede ejercer un agente en el sistema: qué archivos puede leer, a qué servicios puede conectarse, qué acciones puede invocar.
+NVIDIA acompaña el chip con **OpenShell**, un entorno de ejecución en el que el usuario define qué puede y qué no puede hacer un agente. Se apoya en nuevas funciones de Windows para identificar y aislar agentes.
 
-El funcionamiento es por solicitud de permisos: el agente declara las capacidades que necesita, el usuario aprueba o deniega. Si una consulta implica datos sensibles, OpenShell enruta esa operación al modelo local; si puede resolverse con un modelo en nube más potente, permite la delegación según la política configurada por el usuario. El control es explícito y granular, no un checkbox de privacidad en los ajustes.
+OpenShell también puede dirigir consultas a modelos locales según la política de privacidad del usuario y ocultar datos personales en las que se envían a la nube. Es la descripción de NVIDIA; no hemos probado el sistema ni hemos revisado auditorías independientes.
 
-Esto resuelve el problema real de los agentes en producción: no es solo si el modelo puede hacer algo, sino quién decide cuándo lo hace. Proyectos open-source como **Hermes** de Nous Research y **OpenClaw** ya están optimizados para correr sobre RTX Spark desde el lanzamiento.
+Proyectos de código abierto como **Hermes Agent**, de Nous Research, y **OpenClaw** anunciaron que lo adoptarían en sus aplicaciones para Windows.
 
-## Ecosistema: software, OEMs y disponibilidad
+## Programas y equipos disponibles
 
-El hardware es condición necesaria pero no suficiente. Lo que convierte RTX Spark en una plataforma viable es el compromiso del ecosistema.
+Adobe anunció que rediseñaría **Photoshop y Premiere** para RTX Spark, con un rendimiento de hasta el doble en IA y gráficos según NVIDIA. La adaptación llega por partes: en noviembre, Premiere ya aceleraba varias funciones de edición con IA y Photoshop, la herramienta de eliminación, mientras que su nuevo motor de imagen se había mostrado como avance.
 
-**Software:**
+Blackmagic Design, Blender, ComfyUI y OTOY también apoyan la plataforma, junto con estudios de videojuegos como KRAFTON, Remedy y Riot Games. NVIDIA habla de más de 1.000 juegos y aplicaciones con tecnología RTX, una cifra que abarca todo su ecosistema.
 
-Adobe ha rediseñado **Photoshop y Premiere** con TensorRT nativo para RTX Spark, lo que se traduce en aceleración directa de todas las operaciones de IA de la suite sin instalación adicional. Blackmagic Design, Blender, ComfyUI y OTOY también anunciaron optimizaciones específicas. En gaming, KRAFTON, NetEase, Remedy, Riot Games y Xbox forman parte del lanzamiento, con más de **1.000 juegos y aplicaciones** con soporte RTX confirmado. DLSS 4.5 con Ray Reconstruction está disponible desde el primer día.
+Los portátiles se pusieron a la venta en octubre. [El precio y la configuración varían por región](https://www.back2gaming.com/news/nvidia-rtx-spark-laptops-now-available-from-six-brands-with-new-local-ai-models-and-resource-controls/), así que conviene comprobar la memoria de cada modelo. En sobremesa, NVIDIA anunció para más adelante equipos de Acer, GIGABYTE, HP y Microsoft.
 
-**OEMs — otoño 2026:**
+> *«Durante cuarenta años, has abierto aplicaciones. Clic. Escribir. Con RTX Spark y Microsoft Windows, tú pides y el PC hace el trabajo».*
+> — Jensen Huang, entonces consejero delegado de NVIDIA
 
-Los portátiles RTX Spark estarán disponibles de ASUS, Dell, HP, Lenovo, Microsoft Surface y MSI en otoño de 2026. Acer y GIGABYTE han confirmado que se suman próximamente. Más de **100 empresas de software** están comprometidas con el ecosistema en el lanzamiento.
-
-> *"Para cuarenta años lanzabas apps. Con RTX Spark, preguntas y la PC hace el trabajo."*
-> — Jensen Huang, CEO NVIDIA
-
-> *"RTX Spark marca un avance real hacia entregar inteligencia a cada hogar y escritorio."*
-> — Satya Nadella, CEO Microsoft
+> *«Nuestro objetivo es llevar inteligencia sin límites de uso a cada hogar y cada escritorio con Windows. RTX Spark supone un verdadero avance hacia esa visión».*
+> — Satya Nadella, consejero delegado de Microsoft
 
 ## ¿Local o nube? La decisión práctica
 
-RTX Spark no elimina la nube — cambia el mapa de decisión. Estas son las situaciones donde tiene sentido cada opción:
+La opción más adecuada depende de los datos, el uso y el presupuesto:
 
 **RTX Spark (local):**
-- Datos que no pueden salir del dispositivo (legal, médico, corporativo)
+- Datos que no deben salir del dispositivo, siempre que el agente no use servicios externos
 - Loops agenticos donde la latencia de red degrada la experiencia
-- Modelos medianos-grandes (hasta 120B) con uso intensivo sin coste por token
+- Uso intensivo de modelos que quepan en memoria, sin pagar por token
 - Aplicaciones offline o en entornos con conectividad limitada
 
 **Nube:**
@@ -82,13 +79,17 @@ RTX Spark no elimina la nube — cambia el mapa de decisión. Estas son las situ
 - Sin inversión upfront en hardware
 - Desarrollo y experimentación antes de comprometerse con un modelo específico
 
-La decisión no es ideológica — es operativa. RTX Spark añade una opción que antes simplemente no existía en ese factor de forma.
+Ejecutar un modelo en local evita el coste por token, pero no el del equipo ni el de la electricidad.
 
 ## Conclusión
 
-RTX Spark es infraestructura, no marketing. El chip existe, los OEMs tienen fecha, el software está adaptado. La pregunta que queda abierta es cuánto tardan las aplicaciones en aprovechar bien lo que ofrece — la brecha entre el hardware disponible y el software que lo explota ha existido en cada ciclo de NVIDIA.
+RTX Spark ha pasado de anuncio a producto. Su mayor atractivo es la cantidad de memoria disponible para modelos locales en un equipo con Windows. Antes de comprarlo conviene buscar pruebas independientes con el modelo y los programas que se vayan a usar, porque casi todas las cifras de este artículo proceden de NVIDIA o de sus socios.
 
-Para developers que trabajan con agentes, el cambio más relevante no son los petaflops: es **OpenShell** y la arquitectura de permisos que establece. Define cómo se construirán los agentes de confianza en dispositivos personales, y eso tendrá impacto más allá de los portátiles con RTX Spark.
+Para quienes desarrollan agentes, los controles de permisos importan tanto como la potencia. Un agente local también puede borrar archivos o enviar datos si se le da acceso.
 
-Sources:
-- [NVIDIA and Microsoft Reinvent Windows PCs for the Age of Personal AI](https://nvidianews.nvidia.com/news/nvidia-microsoft-windows-pcs-agents-rtx-spark)
+## Fuentes
+
+- [NVIDIA and Microsoft Reinvent Windows PCs for the Age of Personal AI — NVIDIA](https://nvidianews.nvidia.com/news/nvidia-microsoft-windows-pcs-agents-rtx-spark)
+- [RTX Spark Compact Desktops Out Now — NVIDIA](https://blogs.nvidia.com/blog/rtx-spark-desktop-local-ai-available-now)
+- [NVIDIA starts selling RTX Spark laptops from USD 2,599 — IT Brief](https://itbrief.co.uk/story/nvidia-starts-selling-rtx-spark-laptops-from-usd-2-599)
+- [RTX Spark laptops now available from six brands — Back2Gaming](https://www.back2gaming.com/news/nvidia-rtx-spark-laptops-now-available-from-six-brands-with-new-local-ai-models-and-resource-controls/)

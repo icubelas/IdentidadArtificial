@@ -1,216 +1,163 @@
 ---
-title: 'Cómo convertir tu GPT personalizado en una Skill reutilizable'
-description: 'Aprende a transformar las instrucciones y el método de tu GPT personalizado en una Skill que puedas reutilizar en conversaciones y proyectos.'
+title: 'Cómo convertir un GPT personalizado en una Skill'
+description: 'Los GPT personalizados ya se han retirado. Aprende a pasar sus instrucciones, documentos y ejemplos a una Skill, a instalarla y a comprobar que funciona.'
 pubDate: 2026-09-17
+updatedAt: 2026-12-25
 herramienta: 'General'
 dificultad: 'Intermedio'
-learningOutcome: 'Extraer el método de trabajo de un GPT personalizado y organizarlo como una Skill con instrucciones, referencias, ejemplos y pruebas.'
-prerequisites: ["Un GPT personalizado que ya hayas probado y quieras reutilizar.", "Una herramienta compatible con Skills o instrucciones de proyecto.", "Un editor de texto para crear los archivos de la Skill."]
+learningOutcome: 'Organizar las instrucciones de un antiguo GPT como una Skill con referencias, ejemplos y pruebas.'
+prerequisites: ["Las instrucciones de tu antiguo GPT o ejemplos de conversaciones con él.", "Una herramienta compatible con Skills.", "Un editor de texto para crear los archivos de la Skill."]
 tiempoEstimado: '15 minutos'
 generatedBy: 'gpt-5'
 generatedAt: '2026-09-17T20:00:00Z'
 promptBase: 'Crear un tutorial práctico en español para convertir un GPT personalizado elegido por el lector en una Skill reutilizable en conversaciones y proyectos, con una plantilla neutra, límites claros y validación paso a paso.'
 humanReviewed: false
 heroImage: '../../assets/post/convert-gpt-to-skill-hero.png'
+correctionNote: 'La versión anterior pedía abrir la configuración del GPT, algo que ya no es posible en la mayoría de cuentas desde su retirada el 11 de diciembre de 2026. También se ha ajustado la estructura de archivos a la especificación de Agent Skills.'
 ---
 
 *Imagen generada con IA.*
 
-Un GPT personalizado puede resolver muy bien una tarea, pero normalmente vive dentro de una configuración concreta. Una Skill permite extraer su método de trabajo y llevarlo a las conversaciones y proyectos que admitan ese formato. En este tutorial aprenderás a convertir **tu propio GPT**, sea cual sea su función, en un conjunto de instrucciones reutilizable y fácil de mantener.
+> **Los GPT personalizados se retiraron el 11 de diciembre de 2026.** La medida afecta a todos los planes de ChatGPT. OpenAI solo contempla dos excepciones, ambas hasta el 28 de febrero de 2027: los espacios FedRAMP y las organizaciones Enterprise con un aplazamiento aprobado. Lo explica en su [página sobre la retirada](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq).
 
-La conversión no es un botón automático. No copias el modelo, la interfaz ni toda la memoria del GPT: identificas qué instrucciones hacen que funcione, qué información necesita y qué resultado debe producir.
+Una Skill es una carpeta con instrucciones que un asistente consulta cuando una tarea lo requiere. Puede conservar el método de trabajo de un antiguo GPT: sus pasos, sus criterios y sus documentos. Este tutorial explica cómo escribirla a partir de lo que guardes. Si todavía dudas entre una Skill y otra opción, empieza por [qué elegir tras la retirada](/tutoriales/gpt-personalizado-vs-skill-cual-elegir/).
 
-## Qué vas a convertir
+## Qué puedes recuperar hoy
 
-Antes de crear archivos, separa las piezas que suelen mezclarse dentro de un GPT personalizado:
+Depende de tu caso:
 
-| Parte del GPT | Equivalente habitual en una Skill | Qué debes revisar |
+- **Lo migraste antes del 11 de diciembre.** Usa el plugin que lo sustituye. La herramienta de OpenAI convertía las instrucciones en una Skill y los documentos en archivos de referencia.
+- **Tu organización Enterprise tiene un aplazamiento aprobado.** La migración desde ChatGPT sigue disponible hasta el 28 de febrero de 2027. Consulta a quien administre el espacio de trabajo.
+- **No lo migraste.** El enlace del GPT muestra que no se encuentra. Las conversaciones antiguas siguen en el historial y pueden ayudarte a reconstruir el método, junto con las instrucciones y archivos que conserves en tu equipo.
+
+La [página de OpenAI](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq) no describe ninguna forma de recuperar las instrucciones o los archivos de un GPT retirado sin migrar. Tampoco permite mover sus conversaciones a un proyecto.
+
+## Qué parte va en cada sitio
+
+| En el GPT | En la Skill | Qué revisar |
 |---|---|---|
-| Instrucciones | `SKILL.md` | Rol, pasos, formato de salida y límites |
-| Documentos de conocimiento | `references/` | Qué documentos son estables y cuáles deben actualizarse |
-| Ejemplos de conversaciones | `examples/` | Entradas y salidas que muestran el comportamiento esperado |
-| Acciones externas | `scripts/` o integraciones | Qué depende de una API, una cuenta o un permiso |
-| Nombre y descripción | Metadatos de la Skill | Cuándo debe activarse y cuándo no |
+| Nombre y descripción | Cabecera de `SKILL.md` | Qué hace y cuándo debe usarse |
+| Instrucciones | Cuerpo de `SKILL.md` | Pasos, formato y límites |
+| Documentos | `references/` | Que estén vigentes y se puedan compartir |
+| Ejemplos | `references/` o el propio `SKILL.md` | Que no contengan datos personales |
+| Acciones externas | Una integración aparte | Hay que rehacerlas; no se trasladan |
 
-Esta separación es importante porque una Skill no sustituye automáticamente a las conexiones, acciones o archivos privados del GPT. Si el GPT consulta una base de datos o llama a una API, tendrás que reconstruir esa parte en el entorno de destino o dejarla documentada como requisito.
+El modelo que usaba el GPT tampoco se conserva. La Skill trabajará con el que esté activo en cada momento.
 
-## Paso 1: elige un GPT que ya funcione
+## Paso 1: reúne el material
 
-No empieces con un GPT experimental. Elige uno que hayas utilizado varias veces y cuyo resultado puedas reconocer como bueno.
+Junta en un documento las instrucciones, los archivos y tres o cuatro resultados que te parecieran buenos. Si has perdido las instrucciones, dedúcelas de esos resultados: qué recibía el GPT, qué comprobaba y cómo presentaba la respuesta.
 
-Puede ser un asistente para:
+Elige un solo trabajo. La [guía de OpenAI](https://learn.chatgpt.com/docs/build-skills) recomienda que cada Skill se ocupe de una tarea. Si tu GPT revisaba textos y además planificaba publicaciones, crea dos.
 
-- revisar textos;
-- resumir documentos;
-- analizar datos;
-- preparar publicaciones;
-- revisar código;
-- investigar un tema siguiendo unas fuentes concretas.
+## Paso 2: separa el método de los datos
 
-El criterio no es que el GPT sea complejo. Es que tenga un **método repetible**. Si cada conversación acaba de una forma completamente distinta, todavía necesitas aclarar el flujo antes de convertirlo en una Skill.
+Clasifica cada frase de las instrucciones:
 
-Abre la configuración del GPT y copia sus instrucciones a un documento temporal. No copies todavía todo lo demás. El objetivo de este primer paso es ver qué comportamiento estás intentando conservar.
+1. **Proceso:** qué hacer y en qué orden.
+2. **Salida:** cómo presentar el resultado.
+3. **Límites:** qué no hacer y cuándo preguntar.
+4. **Información:** precios, normas, catálogos o cualquier dato que pueda cambiar.
 
-## Paso 2: separa el método del contexto
+Las tres primeras irán en `SKILL.md`. La cuarta, en archivos de referencia que puedas actualizar sin tocar lo demás.
 
-Lee las instrucciones y marca cada frase con una de estas cuatro etiquetas:
+## Paso 3: crea la carpeta
 
-1. **Rol:** quién debe ser el asistente y para qué sirve.
-2. **Proceso:** qué pasos debe seguir para completar la tarea.
-3. **Salida:** cómo debe presentar el resultado.
-4. **Límites:** qué no debe hacer, cuándo debe pedir datos y cuándo debe reconocer incertidumbre.
-
-Después, separa el contexto que puede cambiar. Una guía editorial, una política interna o un catálogo no deberían quedar mezclados con las instrucciones principales si van a actualizarse con frecuencia. Guárdalos como referencias independientes.
-
-Una buena prueba es esta: si mañana cambias el documento de referencia, ¿tendrías que reescribir el comportamiento de la Skill? Si la respuesta es no, ese documento pertenece a `references/`, no al núcleo de `SKILL.md`.
-
-## Paso 3: define el contrato de la Skill
-
-Una Skill funciona mejor cuando deja claro qué recibe y qué devuelve. Escribe este contrato en lenguaje normal antes de redactar instrucciones detalladas:
+Lo mínimo es un archivo `SKILL.md`. Añade `references/` si tienes documentos:
 
 ```text
-Entrada: un texto que necesita revisión.
-Proceso: detectar problemas, clasificarlos y proponer cambios.
-Salida: una lista de hallazgos con explicación breve y una versión corregida.
-Límite: no inventar datos que no aparezcan en el texto original.
-```
-
-Si tu GPT hace varias tareas, empieza por la más frecuente. Una Skill demasiado amplia suele terminar siendo una colección de recomendaciones vagas. Siempre puedes crear una segunda Skill cuando exista otro flujo con entradas o resultados diferentes.
-
-## Paso 4: crea la estructura de archivos
-
-La estructura mínima puede ser un único `SKILL.md`:
-
-```text
-mi-skill/
-└── SKILL.md
-```
-
-Cuando el GPT depende de documentos o ejemplos, amplíala:
-
-```text
-mi-skill/
+revisar-borradores/
 ├── SKILL.md
-├── references/
-│   └── criterios.md
-└── examples/
-    └── caso-basico.md
+└── references/
+    └── criterios.md
 ```
 
-No crees carpetas por adelantado para aparentar complejidad. Añádelas cuando exista un archivo concreto que necesites consultar. Si incluyes scripts, documenta qué hacen, qué permisos necesitan y qué datos envían fuera de tu equipo.
+La [especificación](https://agentskills.io/specification) pone condiciones al nombre:
 
-## Paso 5: escribe `SKILL.md`
+- solo minúsculas sin tildes, números y guiones;
+- 64 caracteres como máximo;
+- sin guiones al principio, al final ni seguidos;
+- el mismo que la carpeta.
 
-Usa este esquema como punto de partida. Sustituye los textos entre corchetes por información de tu propio GPT:
+También puede haber una carpeta `scripts/` con programas. Úsala solo si entiendes qué hacen y qué permisos necesitan.
+
+## Paso 4: escribe `SKILL.md`
+
+Este ejemplo sirve de punto de partida:
 
 ```markdown
 ---
-name: nombre-descriptivo-de-la-skill
-description: Qué tarea resuelve y en qué situaciones debe usarse.
+name: revisar-borradores
+description: Revisa borradores en español y señala problemas de claridad, estructura y tono. Úsala cuando alguien pida corregir o mejorar un texto antes de publicarlo.
 ---
 
-# Nombre de la Skill
+# Revisar borradores
 
-## Propósito
+## Pasos
 
-Explica en dos o tres frases qué problema resuelve.
+1. Comprueba que has recibido el texto completo. Si falta, pídelo.
+2. Consulta `references/criterios.md`.
+3. Señala los problemas por orden de importancia.
+4. Propón una versión corregida.
 
-## Cuándo usarla
+## Resultado
 
-- Tipo de petición 1
-- Tipo de petición 2
+Una lista con el fragmento, el problema y el cambio propuesto. Después, el texto corregido.
 
-## Cuándo no usarla
+## Límites
 
-- Petición fuera de su alcance
-- Caso que necesita una herramienta o permiso distinto
-
-## Flujo de trabajo
-
-1. Comprueba que la entrada contiene los datos necesarios.
-2. Sigue el proceso principal en este orden.
-3. Verifica el resultado antes de entregarlo.
-
-## Formato de salida
-
-Describe los apartados, el nivel de detalle y el formato esperado.
-
-## Límites y seguridad
-
-Indica qué no debe inventar, qué datos debe tratar como privados y cuándo debe pedir confirmación.
+- No añadas datos que no estén en el original.
+- Si una afirmación necesita comprobarse, indícalo.
+- No cambies citas literales.
 ```
 
-La descripción merece especial atención. Debe explicar **cuándo activar la Skill**, no solo repetir su nombre. Una descripción como "ayuda con textos" es demasiado amplia. "Revisa borradores en español y devuelve problemas concretos de claridad, estructura y tono" permite distinguir mejor esta Skill de otras.
+La descripción decide cuándo se activa la Skill, por eso debe decir qué hace y en qué situaciones. «Ayuda con textos» es demasiado vaga. La especificación admite hasta 1.024 caracteres y recomienda mantener el archivo por debajo de 500 líneas, con los detalles en las referencias.
 
-## Paso 6: traslada referencias y ejemplos
+Antes de continuar, elimina contraseñas, claves y datos personales de toda la carpeta.
 
-Si tu GPT utilizaba archivos de conocimiento, no los pegues todos dentro de `SKILL.md`. Colócalos en `references/` y explica en la Skill cuándo consultarlos.
+## Paso 5: instálala
 
-```markdown
-## Referencias
+### En ChatGPT
 
-Cuando la petición dependa de criterios editoriales, consulta
-`references/criterios.md`. Si la referencia no contiene la respuesta,
-indica la incertidumbre en lugar de completar el dato por tu cuenta.
-```
+En espacios Business, Enterprise, Healthcare y Edu admitidos:
 
-Los ejemplos cumplen otra función: enseñan la forma de responder. Incluye al menos un caso normal y, si es posible, uno incompleto o ambiguo. Un ejemplo útil muestra la entrada, el proceso relevante y la salida esperada; no necesita ser una conversación interminable.
+1. Abre **Plugins** en la barra lateral y entra en la pestaña **Skills**.
+2. Pulsa **Add** y elige **Upload from your computer**.
+3. Espera a que termine el análisis. Puede quedar pendiente de revisión o bloqueada.
 
-Elimina antes cualquier dato personal, contraseña, token, documento privado o información que no quieras distribuir junto con la Skill.
+Otra posibilidad es usar Skills independientes en la aplicación de escritorio o en Codex, como explica su [documentación](https://learn.chatgpt.com/docs/build-skills). Para la web y el móvil deben ir dentro de un plugin.
 
-## Paso 7: úsala en conversaciones y proyectos
+### En Claude
 
-Instala o carga la Skill siguiendo el procedimiento de la herramienta que utilices. Algunas herramientas permiten invocarla desde una conversación; otras permiten asociarla a un proyecto para que esté disponible junto con sus archivos e instrucciones.
+1. Activa la ejecución de código en **Settings > Capabilities**.
+2. Comprime la carpeta en un archivo ZIP.
+3. En la barra lateral, abre **Plugins**, pulsa **Add** y después **Upload plugin**.
 
-La ventaja práctica es que el método deja de estar encerrado en el GPT original. Puedes iniciar una conversación nueva, aportar el contexto de esa tarea y pedir que se aplique la Skill. En un proyecto, puedes combinarla con sus documentos, convenciones y objetivos.
+Si en tu cuenta aparece **Customize** en lugar de Plugins, la ruta es **Customize > Skills > + > Create skill > Upload a skill**. Los pasos proceden de la [ayuda de Anthropic](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
-La disponibilidad exacta no es universal. Si tu herramienta no admite Skills, puedes conservar el mismo contenido como instrucciones de proyecto o como plantilla de prompt, pero no debes asumir que una carpeta `SKILL.md` se activará por sí sola.
+### Si tu herramienta no admite Skills
 
-Una Skill tampoco convierte automáticamente un GPT en un agente con acceso a herramientas. Si el GPT original tenía una acción externa, necesitarás una integración equivalente y sus permisos correspondientes.
+Puedes usar el mismo texto como instrucciones de un proyecto. El tutorial sobre [proyectos con un MD maestro](/tutoriales/personalizar-gpt-documentos-md-maestro/) muestra cómo hacerlo. Subir una carpeta con un `SKILL.md` a una conversación cualquiera no garantiza que se active.
 
-## Paso 8: comprueba que la conversión funciona
+## Paso 6: compruébala
 
-Prueba la Skill con tres tipos de petición:
+Prueba al menos estos cuatro casos:
 
-1. **Caso habitual:** la entrada contiene toda la información necesaria.
-2. **Caso incompleto:** falta un dato y la Skill debería pedirlo.
-3. **Caso fuera de alcance:** la petición se parece a la tarea, pero no pertenece a ella.
+1. **Habitual:** la petición trae todo lo necesario.
+2. **Incompleto:** falta un dato y debería pedirlo.
+3. **Ajeno:** se parece a la tarea, pero la Skill no debería activarse.
+4. **Sin respuesta:** la referencia no contiene la información y debería decirlo.
 
-Compara las respuestas con las del GPT original. No busques que sean idénticas palabra por palabra. Comprueba que mantienen el mismo criterio, formato, nivel de precisión y límites.
+Compara los resultados con los buenos ejemplos que guardaste. No serán idénticos. Lo importante es que respete los pasos, el formato y los límites.
 
-Si falla, corrige una sola cosa cada vez. Primero revisa la descripción y el flujo; después el formato de salida; por último, las referencias y los ejemplos. Añadir más texto sin diagnosticar el problema suele hacer que la Skill sea más difícil de seguir.
+Si no se activa, revisa la descripción. Si se activa y se equivoca, corrige el paso concreto y vuelve a probar. Guarda estos casos: te servirán cada vez que cambies algo.
 
-## Qué no conviene trasladar
-
-Hay cuatro errores frecuentes:
-
-- **Copiar todas las instrucciones sin ordenarlas.** El asistente no sabe qué regla tiene prioridad.
-- **Convertir el conocimiento cambiante en instrucciones permanentes.** Una referencia desactualizada puede contaminar todas las respuestas.
-- **Prometer acciones que no existen.** Una Skill puede describir una integración, pero no crear por sí sola las credenciales ni los permisos.
-- **Hacerla universal.** Cuanto más amplio es el propósito, menos consistente suele ser el resultado.
-
-Recuerda también que un GPT y una Skill tienen ciclos de vida diferentes. El GPT puede ser una experiencia completa para otras personas. La Skill es una pieza de trabajo que quieres reutilizar, mantener y combinar con otros contextos.
-
-## Mantenimiento
-
-Cuando la Skill ya funcione, guárdala junto con una pequeña lista de pruebas. Cada modificación importante debería responder a una de estas preguntas:
-
-- ¿Qué comportamiento estoy corrigiendo?
-- ¿Qué ejemplo demuestra que la corrección funciona?
-- ¿Qué referencia ha cambiado?
-- ¿Sigue siendo correcto el ámbito de activación?
-
-Pon una versión en los cambios importantes y evita modificar a la vez las instrucciones, las referencias y los ejemplos sin volver a probar los tres casos anteriores.
-
-## Conclusión
-
-Convertir un GPT personalizado en una Skill consiste en extraer su método, no en copiar ciegamente su configuración. Cuando separas proceso, contexto, referencias y límites, obtienes una herramienta más fácil de activar en conversaciones, incorporar a proyectos y mejorar con el tiempo.
-
-El mejor candidato es el GPT que ya utilizas y que resuelve una tarea concreta de forma repetible. Empieza con un solo flujo, prueba sus límites y amplíalo solo cuando tengas evidencia de que la primera versión funciona.
-
-Para comparar cuándo conviene crear un GPT y cuándo una Skill, consulta [GPT personalizado frente a Skill: cuál elegir](/tutoriales/gpt-personalizado-vs-skill-cual-elegir/). Si tu Skill va a trabajar con herramientas externas, [qué son los agentes de IA](/que-son-los-agentes-de-ia/) explica la diferencia entre seguir instrucciones y actuar sobre un entorno.
+Una Skill da instrucciones, pero no concede acceso a otros servicios. Si la tarea requiere leer un correo o modificar una base de datos, harán falta una conexión y permisos. El artículo sobre [qué son los agentes de IA](/que-son-los-agentes-de-ia/) explica qué cambia cuando el asistente puede actuar.
 
 ## Fuentes
 
-- [Skills — OpenAI Codex](https://developers.openai.com/codex/skills/)
-- [Building effective agents — Anthropic](https://www.anthropic.com/research/building-effective-agents)
+- [Custom GPT retirement and migration FAQ — OpenAI](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)
+- [Skills in ChatGPT — OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+- [Build skills — OpenAI](https://learn.chatgpt.com/docs/build-skills)
+- [Use Skills in Claude — Anthropic](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+- [Specification — Agent Skills](https://agentskills.io/specification)

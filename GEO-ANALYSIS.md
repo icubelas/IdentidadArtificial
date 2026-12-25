@@ -159,7 +159,7 @@ Sin issues técnicos. Los crawlers AI (que no ejecutan JS) reciben HTML completo
 | `WebSite` + `SearchAction` | ✅ En homepage |
 | `Blog` con `BlogPosting` | ✅ En homepage (últimos 5 posts) |
 | `CollectionPage` + `ItemList` | ✅ En categorías, tags y archivo |
-| `TechArticle` | ✅ En /como-funciona/ |
+| `WebPage` | ✅ En /como-funciona/ (antes `TechArticle`) |
 | `Dataset` | ✅ En /mapa-ia/ y /radar/ |
 
 ### Gaps pendientes

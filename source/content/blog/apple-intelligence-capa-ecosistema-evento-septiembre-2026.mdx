@@ -1,7 +1,9 @@
 ---
-title: 'Apple Intelligence: ¿una capa del ecosistema antes del evento de septiembre?'
-description: 'Antes del evento de Apple del 9 de septiembre, analizamos qué está confirmado sobre Siri AI, iOS 27, hardware, Apple Intelligence y el bloqueo de la UE.'
+title: 'Apple Intelligence y Siri AI: qué se filtró, qué se anunció y qué llegó'
+seoTitle: 'Apple Intelligence y Siri AI: qué llegó y falta en España'
+description: 'Del acuerdo con Gemini a iOS 27.3: qué se filtró sobre Apple Intelligence, qué se anunció en la WWDC y por qué Siri AI sigue sin llegar al iPhone en España.'
 pubDate: 2026-09-07
+updatedAt: 2026-12-25
 category: 'Inteligencia Artificial'
 tags: ['apple', 'apple-intelligence', 'siri', 'ios-27', 'agentes-ia']
 generatedBy: 'gpt-5'
@@ -11,103 +13,109 @@ humanReviewed: false
 heroImage: '../../assets/post/apple-intelligence-ecosistema-septiembre-2026.png'
 sourceQuality: 'Alta'
 confidenceLevel: 'Media'
-claimsReviewed: ['Apple ha confirmado el evento del 9 de septiembre, no sus productos', 'Siri AI será beta en inglés y no estará inicialmente en iPhone, iPad ni Apple Watch de la UE', 'iOS 27 amplía Foundation Models, App Intents y Private Cloud Compute para desarrolladores']
+correctionNote: 'Este artículo se publicó antes del evento del 9 de septiembre y reúne ahora dos piezas anteriores sobre Gemini y la WWDC. Corrige dos afirmaciones de aquellas: la primera beta de iOS 26.4 no trajo la nueva Siri, y parte de Apple Intelligence sí se ejecuta en centros de datos de Google, dentro de Private Cloud Compute.'
+claimsReviewed: ['Siri AI llegó en beta con iOS 27 el 14 de septiembre de 2026, solo en inglés', 'Siri AI admite español, pero no está disponible en iPhone, iPad ni Apple Watch en la UE', 'Apple ejecuta parte de Private Cloud Compute en Google Cloud con GPU de NVIDIA', 'El iPhone 18 Pro y el iPhone Duo se presentaron el 9 de septiembre con el chip A20 Pro']
 ---
 
 *Imagen generada con IA.*
 
-El **evento de Apple del 9 de septiembre de 2026** está confirmado, pero Apple no ha dicho qué productos presentará. Lo más interesante no depende ya de un rumor de iPhone: en junio la compañía enseñó iOS 27 y Siri AI como una arquitectura capaz de usar contexto personal, leer lo que aparece en pantalla y activar acciones de apps. La cuestión es si el hardware de 2026 hará que esas funciones dejen de parecer piezas sueltas.
+**Siri AI ya existe y habla español, pero no funciona en los iPhone de España.** Llegó en beta con iOS 27 el 14 de septiembre de 2026, solo en inglés, y después sumó más idiomas. En la Unión Europea sigue limitada al Mac y a Vision Pro. Entre las primeras filtraciones sobre el acuerdo con Google y esa situación ha pasado algo más de un año, con aciertos, rumores fallidos y una pregunta abierta sobre Europa.
 
-Hay razones para pensar que Apple va en esa dirección. Ya ha unido modelos locales, un servicio privado para peticiones pesadas, un orquestador del sistema y APIs con las que las apps describen sus datos y acciones. Aun así, Siri AI seguirá en beta, empezará en inglés y no estará de salida en iPhone, iPad ni Apple Watch en España. El evento puede aportar contexto, pero no resolverá por sí solo esa distancia entre la arquitectura y el producto disponible.
+Este artículo separa las tres fases: lo que se filtró, lo que Apple anunció en la WWDC y lo que ha llegado a los dispositivos. La información está comprobada a 25 de diciembre de 2026.
 
-## El 9 de septiembre está confirmado; los dispositivos, no
+## Resumen: qué puedes usar en España
 
-**Confirmado.** Apple ha convocado un evento especial para el 9 de septiembre a las 10:00 PT. La convocatoria "Surprise and shine" no menciona iPhone, Watch, AirPods ni Apple Intelligence. Decir ahora que Apple presentará un iPhone 18 Pro o un plegable sería tratar una expectativa de la prensa como un anuncio oficial.
+| Función | iPhone, iPad y Apple Watch | Mac y Vision Pro |
+|---|---|---|
+| Apple Intelligence en español | Sí en iPhone e iPad compatibles; en el Watch, algunas funciones con un iPhone compatible cerca | Sí, con hardware compatible |
+| Siri AI | No disponible en la UE | En beta, con un idioma compatible |
+| Más uso con iCloud+ | No disponible en la UE | No disponible en la UE |
 
-**Filtración con apoyo de varias fuentes.** Los resúmenes de Mark Gurman en Bloomberg, recogidos por MacRumors, y el seguimiento de la cadena de suministro sitúan juntos al iPhone 18 Pro, al iPhone 18 Pro Max y al primer plegable de Apple. MacRumors también ve probables Apple Watch Series 12, Apple Watch Ultra 4 y AirPods 5. Ming-Chi Kuo ya apuntó en diciembre de 2025 a un plegable en 2026, aunque advirtió de problemas de producción. La coincidencia hace creíble esa familia de productos, no la confirma.
+Los datos proceden de la [página española de Apple Intelligence](https://www.apple.com/es/apple-intelligence/), de los [requisitos publicados por Apple](https://support.apple.com/es-es/121115) y de su [explicación de los límites de iCloud+](https://support.apple.com/en-gb/127901).
 
-**Rumores de base débil.** Algunos calendarios incluyen un hub doméstico, un Apple TV nuevo o mejoras concretas en AirPods. Apple no ha dado pruebas de que vayan a aparecer en este evento, ni de que ejecuten Apple Intelligence por su cuenta. Construir una teoría sobre un "hogar inteligente agéntico" a partir de eso sería ir demasiado lejos.
+## Lo que se filtró: Gemini, 1.000 millones y un calendario fallido
 
-No hace falta acertar una quiniela de especificaciones. Basta con comprobar si los productos que podrían llegar encajan con una plataforma de IA que Apple ya ha documentado.
+En noviembre de 2025, 9to5Mac recogió una información de Bloomberg según la cual Apple pagaría [unos 1.000 millones de dólares al año](https://9to5mac.com/2025/11/05/google-gemini-1-billion-deal-apple-siri/) por un modelo Gemini a medida, de 1,2 billones de parámetros. Ese modelo se encargaría de resumir información y de planificar tareas complejas en Siri. Apple nunca ha confirmado ni el importe ni el tamaño.
 
-## iOS 27 cambia más la plataforma que la interfaz
+El acuerdo sí es oficial. El 12 de enero de 2026, ambas empresas anunciaron una colaboración plurianual para que los futuros modelos de Apple se apoyen en Gemini y en tecnología de nube de Google. Apple [no quiso comentar las condiciones](https://www.cnbc.com/2026/01/12/apple-google-ai-siri-gemini.html). En marzo, The Information añadió que Apple tenía [acceso completo al modelo](https://9to5mac.com/2026/03/25/new-details-on-apple-google-ai-deal-revealed-including-gemini-changes-report/) para entrenar a partir de él versiones más pequeñas, una técnica llamada destilación.
 
-**Confirmado.** iOS 27 no añade solo una interfaz nueva a Siri. Apple ha ampliado el [Foundation Models framework](https://developer.apple.com/ios/whats-new/), una API de Swift que permite a una app usar el mismo modelo local de Apple Intelligence. En 2026 suma prompts con imagen, herramientas de Vision como OCR y lectores de códigos, y perfiles dinámicos para cambiar modelo, herramientas e instrucciones durante una sesión.
+El calendario salió peor. La prensa esperaba la nueva Siri en iOS 26.4, pero [su primera beta llegó sin ella](https://www.macrumors.com/2026/02/17/ios-26-4-no-new-siri-features/) y Bloomberg habló de respuestas lentas y consultas mal procesadas. Apple solo se había comprometido con 2026.
 
-En términos prácticos, un desarrollador puede crear una tarea que interprete una captura, extraiga texto y use una herramienta local sin enviar la imagen a un servidor por defecto. **Inferencia local** significa precisamente eso: el modelo calcula en el dispositivo, cerca de los datos. Reduce latencia y exposición de información, aunque limita el tamaño y la complejidad del modelo que cabe dentro de la energía, memoria y temperatura de un teléfono.
+## Lo que se anunció en la WWDC de junio
 
-Cuando el modelo local se queda corto, entra **Private Cloud Compute (PCC)**. Es la infraestructura de Apple para ejecutar solicitudes complejas en servidores. Apple afirma que los datos se usan para esa petición y no se almacenan ni quedan accesibles para la compañía. Ha publicado imágenes de software y documentación para que investigadores auditen esa promesa. No elimina el riesgo por decreto, pero permite revisar más cosas que un servicio que pide confiar sin más en su servidor.
+El 8 de junio, Apple presentó [Siri AI](https://www.apple.com/newsroom/2026/06/apple-introduces-siri-ai-a-profoundly-more-capable-and-personal-assistant/) con estas capacidades:
 
-En 2026, PCC deja de servir únicamente a funciones de Apple. El framework permite acceder a un modelo de servidor de Apple y admite proveedores que implementen su protocolo `LanguageModel`. Apple ha confirmado que colaboró con Google para usar tecnologías de Gemini en la nueva generación de Apple Foundation Models y que amplía PCC a centros de datos de Google y NVIDIA. Eso no significa que cada consulta de Siri vaya a Gemini ni que un desarrollador reciba directamente una API de Gemini. Apple no ha explicado cómo reparte las peticiones ni ha publicado el tamaño de sus modelos.
+- **Contexto personal:** busca información en mensajes, correos, fotos y otras apps.
+- **Conciencia de pantalla:** responde sobre lo que el usuario está viendo.
+- **App propia:** guarda las conversaciones y las sincroniza por iCloud entre dispositivos.
+- **Web y acciones:** consulta información actualizada y ejecuta acciones en aplicaciones.
 
-## Siri AI: más cerca de un agente, todavía lejos de la autonomía general
+El [anuncio general](https://www.apple.com/newsroom/2026/06/apple-unveils-next-generation-of-apple-intelligence-siri-ai-and-more/) incluyó además Notify Me, que vigila cambios en una página desde Safari, y Spatial Reframing, que ajusta el encuadre de una foto ya hecha. Apple avisó entonces de que Siri AI saldría en beta, en inglés, y de que no estaría de entrada en los móviles de la UE.
 
-**Confirmado.** Siri AI puede buscar en mensajes, correo y fotos con contexto personal; responder sobre lo que aparece en pantalla; consultar la web; y hacer más acciones entre apps. Apple muestra, por ejemplo, cómo localizar una recomendación recibida por Mensajes, recuperar una reserva de un correo antiguo o crear una nota desde una conversación visible.
+### Dónde se procesan los datos
 
-La palabra importante es "acciones". Con [App Intents](https://developer.apple.com/documentation/updates/appintents), los desarrolladores describen acciones y entidades de su aplicación de forma estructurada para que Siri y Apple Intelligence puedan encontrarlas. iOS 27 añade esquemas para integrar esas intenciones, `SyncableEntity` para mantener una entidad entre dispositivos y requisitos de confirmación para operaciones sensibles o destructivas. No es que el modelo pulse botones a ciegas: el sistema intenta ofrecer herramientas con contratos y permisos definidos.
+Apple Intelligence combina dos niveles. Las tareas que caben en el dispositivo se resuelven allí. Las más pesadas van a **Private Cloud Compute (PCC)**, un sistema de servidores que, según Apple, usa los datos solo para atender la petición.
 
-Siri AI puede considerarse un **agente acotado**: recibe una intención, recupera contexto, elige herramientas y puede encadenar acciones dentro de los límites del sistema. No hay evidencia pública de que persista objetivos, navegue sin supervisión por servicios arbitrarios o actúe sin confirmación en tareas de riesgo. Apple tampoco ha publicado tasas de éxito, evaluaciones independientes de fiabilidad ni el alcance exacto de las acciones de terceros. Por ahora, es más preciso hablar de un asistente que orquesta tareas, no de un sustituto de un operador humano.
+Las filtraciones decían que Gemini correría en servidores de Apple. La realidad es más amplia: Apple ha explicado que [extiende PCC a Google Cloud](https://security.apple.com/blog/expanding-pcc/), con GPU de NVIDIA, para las tareas más exigentes, y que es la primera vez que aplica ese sistema en centros de datos de terceros. Afirma que conserva el control del software, que sus dispositivos solo confían en versiones aprobadas por ella y que publicará los binarios para que otros los inspeccionen. Son garantías descritas por el fabricante; su valor depende de que investigadores externos las comprueben.
 
-La diferencia frente a ChatGPT, Gemini u otros agentes no tiene por qué estar en la calidad del modelo. Es una diferencia de arquitectura. Un agente convencional necesita conectores, autorización y APIs de servicios distintos. Apple controla el sistema operativo, el índice local, los permisos, las APIs de acciones y buena parte de las apps donde vive el contexto. Esa ventaja solo existe cuando la integración está disponible y el usuario la autoriza. No demuestra que Siri vaya a razonar mejor que los modelos externos.
+Tampoco significa que cada consulta de Siri vaya a Gemini. Apple no detalla qué parte de las peticiones resuelve cada modelo.
 
-Para situar la mecánica de estas herramientas, [qué son los agentes de IA](/que-son-los-agentes-de-ia/) explica el ciclo observar-decidir-actuar; y [el análisis de Siri AI en la WWDC 2026](/siri-ai-wwdc-2026-apple-intelligence-nueva-generacion/) detalla el anuncio de junio.
+### Un agente, pero acotado
 
-## El hardware importa por la memoria, la energía y el umbral de cómputo
+Para actuar dentro de otras aplicaciones, Siri se apoya en [App Intents](https://developer.apple.com/documentation/updates/appintents), un sistema con el que cada desarrollador describe las acciones y los datos que su app ofrece. El asistente recibe herramientas definidas en vez de pulsar botones a ciegas. Los desarrolladores pueden usar además el modelo local de Apple mediante [Foundation Models](https://developer.apple.com/ios/whats-new/).
 
-Un **Neural Engine** es el bloque del chip especializado en cálculos de redes neuronales. No vuelve más inteligente a un modelo por sí mismo. Permite ejecutar más operaciones con menos consumo que una CPU generalista. Para una IA personal también cuentan la RAM, donde residen el modelo y el contexto durante la ejecución, la GPU, el ancho de banda de memoria y la disipación térmica. Si alguno de esos recursos se queda corto, la función se simplifica, tarda más o se desplaza a la nube.
+Eso lo acerca a un [agente de IA](/que-son-los-agentes-de-ia/): interpreta una petición, reúne contexto y elige una herramienta. Apple no ha publicado tasas de acierto que permitan compararlo con otros asistentes. Y encontrar un correo antiguo no equivale a razonar bien sobre él, una diferencia que explicamos en [qué es RAG](/que-es-rag-generacion-aumentada-por-recuperacion/).
 
-**Confirmado, pero no para los próximos iPhone.** Apple acaba de presentar en los Mac el M6 con un Neural Engine dual de 16 núcleos, al que los frameworks del sistema pueden acceder de forma simultánea. Indica que Apple está elevando el presupuesto de cómputo para IA en Apple Silicon, pero no revela cómo será el supuesto A20 Pro.
+## El evento de septiembre: qué rumores acertaron
 
-**Filtración de confianza media.** Informaciones atribuidas a la cadena de suministro y a analistas como Jeff Pu apuntan a un A20 Pro de 2 nm y 12 GB de RAM en los Pro y en el plegable. El salto de proceso podría favorecer eficiencia y autonomía, dos condiciones útiles para inferencia sostenida en local; no prueba una función exclusiva de IA ni permite adelantar rendimiento de Siri. Apple no ha confirmado ni el nombre A20 Pro, ni sus núcleos, ni la RAM, ni las cifras de Neural Engine.
+Antes del 9 de septiembre había tres grupos de rumores. Este fue el resultado, según el [resumen de MacRumors](https://www.macrumors.com/2026/09/09/apple-september-2026-event-recap/) y los comunicados de Apple:
 
-No sabemos si Apple ha diseñado el hardware de septiembre *para* Apple Intelligence. Sí sabemos que el software de 2026 escala del modelo local a PCC y que esa arquitectura se beneficia de más memoria, potencia eficiente y conectividad. Si los rumores sobre el silicio se cumplen, encajarán con ella. También beneficiarían a la cámara, los juegos y la batería.
+| Rumor previo | Resultado |
+|---|---|
+| iPhone 18 Pro con chip A20 Pro de 2 nm | Confirmado: a la venta el 18 de septiembre |
+| Primer iPhone plegable, de unas 5,5 y 7,8 pulgadas | Confirmado como iPhone Duo, con pantallas de 5,4 y 7,6 pulgadas; a la venta el 23 de octubre |
+| Apple Watch Series 12, Ultra 4 y AirPods 5 | Confirmados |
+| Hub doméstico o Apple TV nuevo | No figuran en el resumen del evento |
 
-## Un plegable ampliaría el contexto visible, no las capacidades confirmadas
+Para la IA, el dato relevante es el chip. El [A20 Pro](https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/) lleva un Neural Engine doble de 16 núcleos, el bloque dedicado a cálculos de redes neuronales. Apple dice que duplica la capacidad de procesamiento de IA del A19 Pro y que el ancho de banda de memoria sube un 50 %. Son cifras del fabricante, y Apple no ofrece una medida de cuánto mejora Siri con ellas.
 
-El posible plegable concentra buena parte de la especulación. Kuo ha dicho que una pantalla mayor ayuda a mostrar contenido multimodal. Los rumores más repetidos describen un formato tipo libro, de unas 5,5 pulgadas cerrado y 7,8 abierto. Apple no ha confirmado el dispositivo, esas medidas ni una interfaz específica de iOS 27.
+El [iPhone Duo](https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/) añade algo que ningún iPhone tenía: dos apps a la vez en pantalla dividida. Usa el mismo chip y cuesta desde 1.999 dólares en Estados Unidos. La pantalla grande da más espacio para trabajar con el asistente, pero no cambia la restricción europea: Siri AI tampoco funciona en un Duo en la UE.
 
-**Hipótesis.** Una superficie de tableta puede hacer más útil la conciencia de pantalla: una app en un panel, una reserva o documento en otro, y una petición a Siri que relacione ambos. También daría más espacio para revisar una acción propuesta, trabajar con varias apps y editar contenido. Pero una pantalla grande no concede permisos a Siri ni mejora automáticamente los modelos. Hasta que Apple muestre ventanas simultáneas, continuidad entre pantalla exterior e interior y qué contenido puede ver el asistente, la relación entre plegable e IA sigue siendo una interpretación.
+## Lo que ha llegado: idiomas, lista de espera y límites
 
-## Una arquitectura distribuida, con un centro de gravedad claro
+El despliegue ha sido gradual:
 
-Apple describe Siri AI como integrada en iPhone, iPad, Mac, Watch y Vision Pro. La conversación puede sincronizarse de forma privada por iCloud. El modelo local y PCC están disponibles en varias plataformas, y App Intents puede marcar entidades como sincronizables entre dispositivos. La arquitectura potencial se parece a esto:
+- **14 de septiembre, iOS 27:** [Siri AI sale en beta y en inglés](https://thenextweb.com/news/apple-ios-27-siri-ai-release-icloud-plus-child-safety). Había que apuntarse a una lista de espera desde Ajustes.
+- **Finales de octubre, iOS 27.2:** [se añaden español, francés, japonés, coreano y portugués](https://9to5mac.com/2026/11/03/ios-27-3-expands-siri-ai-to-these-new-languages/).
+- **Mediados de diciembre, iOS 27.3:** [llegan chino tradicional, noruego, turco y vietnamita](https://www.trendingtopics.eu/siri-ai-27-3-eu-iphones-apple-watch/). El alemán sigue pendiente, aunque Apple Intelligence sí lo admite.
 
-```text
-iPhone / iPad / Mac / Vision Pro ── modelo local + contexto + App Intents
-                │
-                ├── PCC ── modelo de servidor para tareas complejas
-                │
-Apple Watch ────┘ depende de un iPhone compatible cercano para Apple Intelligence
-```
+También hay topes de uso. Siri AI y otras funciones que dependen de servidores tienen un límite diario que Apple no concreta en número de peticiones. Desde la versión 27.3, los planes de iCloud+ de 200 GB o más [lo multiplican entre 2 y 20 veces](https://support.apple.com/en-gb/127901), pero esa ampliación no se ofrece en la UE.
 
-No todos los dispositivos hacen lo mismo. El Watch depende de un iPhone compatible cercano para Apple Intelligence. Apple no ha anunciado que AirPods ejecuten modelos ni que el hogar tenga un agente propio. El iPhone parece el centro móvil de identidad, sensores, conectividad y datos de uso; Mac y Vision Pro pueden aportar pantalla, memoria y cómputo. Eso limita la idea de una inteligencia "en todas partes", aunque deja en pie la de una capa compartida de permisos, contexto y acciones.
+## Por qué Siri AI no está en los iPhone europeos
 
-## España y la UE: lo que un comprador podrá usar de verdad
+Apple atribuye el bloqueo a la Ley de Mercados Digitales (DMA). [Su versión](https://www.apple.com/newsroom/2026/06/due-to-dma-siri-ai-delayed-in-eu-for-ios-27-and-ipados-27/) es que la norma le obligaría a dar a otros asistentes un acceso amplio al dispositivo, con riesgos de seguridad, y que Bruselas no aceptó sus propuestas. La Comisión lo ve de otra forma. Su portavoz Thomas Regnier dijo en junio que la decisión de no lanzar Siri AI en la UE es [«de Apple y solo de Apple»](https://www.trendingtopics.eu/siri-ai-27-3-eu-iphones-apple-watch/).
 
-En España hay que separar Apple Intelligence de Siri AI. **Apple Intelligence incluye español** entre sus idiomas compatibles y exige hardware compatible. Apple publica como requisitos actuales un iPhone 15 Pro o posterior, un iPhone 16 o posterior, un iPad mini A17 Pro o un iPad o Mac con Apple Silicon, Vision Pro y determinados Watch ligados a un iPhone compatible. Cada función puede variar por idioma y región.
+A mediados de diciembre, Apple decía que trabajaba con la UE en una solución, sin dar fecha. No hemos encontrado ningún acuerdo posterior.
 
-**Siri AI es la excepción.** Apple confirma que estará en beta más adelante en 2026 en dispositivos configurados en inglés, y que añadirá idiomas después. Al principio no estará disponible en iOS, iPadOS ni watchOS dentro de la UE, incluida España. Los usuarios de Mac y Vision Pro de la UE podrán usar Siri AI con un idioma compatible. Apple no da fecha para iPhone, iPad o Watch europeos y atribuye el retraso a las exigencias de interoperabilidad del DMA.
+Para quien compre un iPhone en España, la consecuencia es concreta. Tendrá las funciones de Apple Intelligence disponibles en español, como la [edición avanzada de fotos o el nuevo Image Playground](https://support.apple.com/es-es/121115), pero no la nueva Siri. Conviene decidir la compra por lo que el teléfono hace hoy.
 
-Por eso, quien compre en España un hipotético iPhone 18 no debería contar con Siri AI al instalar iOS 27. Podrá usar las funciones de Apple Intelligence que Apple habilite para español, su región y su modelo. No tendrá en el móvil las nuevas capacidades de contexto personal, pantalla y acciones de Siri hasta que Apple cambie esa disponibilidad. No es un matiz de marketing: cambia la experiencia en la que se apoya la tesis del artículo.
+## ¿Es ya una capa común del ecosistema?
 
-## Veredicto: una dirección real, una demostración pendiente
+La arquitectura existe: modelos locales, servidores con garantías auditables, acciones descritas por las apps y conversaciones sincronizadas. En septiembre faltaba el hardware y saber cuándo llegaría la beta; ambas cosas se han resuelto.
 
-La tesis tiene sentido como lectura de la estrategia, pero no como conclusión sobre el evento. La evidencia sólida está en el software: Apple ha conectado modelos locales, PCC, contexto, App Intents y sincronización de entidades entre plataformas. Es una base más coherente para una capa inteligente del ecosistema que una suma de filtros de fotos y resúmenes aislados.
-
-Faltan una lista oficial de dispositivos, datos de fiabilidad de Siri AI, detalles del silicio móvil, compatibilidad de terceros y una ruta para la UE. El 9 de septiembre puede enseñar el hardware que dé cuerpo a esa arquitectura. No puede convertir una beta limitada y ausente de los móviles españoles en un sistema ya desplegado.
-
-Para comparar esta promesa con otro tipo de integración, [Apple Intelligence y el acuerdo con Gemini](/apple-intelligence-google-gemini-siri-filtraciones-2026/) explica qué ha confirmado Apple sobre la colaboración; y [cómo funciona RAG](/que-es-rag-generacion-aumentada-por-recuperacion/) ayuda a distinguir recuperar contexto de razonar sobre él.
+Quedan tres huecos. No hay datos independientes de fiabilidad, el asistente sigue en beta con límites diarios poco transparentes y los móviles europeos están fuera. Mientras eso no cambie, en España la capa común funciona a medias: el Mac puede usar Siri AI y el iPhone que tiene al lado, no.
 
 ## Fuentes
 
-- [Apple: invitación oficial al evento del 9 de septiembre](https://developer.apple.com/news/?id=s6spdug0)
-- [Apple: WWDC26 y la siguiente generación de Apple Intelligence](https://www.apple.com/es/newsroom/2026/06/apple-unveils-next-generation-of-apple-intelligence-siri-ai-and-more/)
-- [Apple: presentación técnica de Siri AI](https://www.apple.com/newsroom/2026/06/apple-introduces-siri-ai-a-profoundly-more-capable-and-personal-assistant/)
-- [Apple Developer: novedades de iOS 27 y Foundation Models](https://developer.apple.com/ios/whats-new/)
-- [Apple Developer: cambios de App Intents](https://developer.apple.com/documentation/updates/appintents)
-- [Apple Security: expansión de Private Cloud Compute y colaboración con Google y NVIDIA](https://security.apple.com/blog/expanding-pcc/)
-- [Apple: retraso de Siri AI en la UE por el DMA](https://www.apple.com/newsroom/2026/06/due-to-dma-siri-ai-delayed-in-eu-for-ios-27-and-ipados-27/)
+- [Apple: presentación de Siri AI](https://www.apple.com/newsroom/2026/06/apple-introduces-siri-ai-a-profoundly-more-capable-and-personal-assistant/) y [nueva generación de Apple Intelligence](https://www.apple.com/newsroom/2026/06/apple-unveils-next-generation-of-apple-intelligence-siri-ai-and-more/)
+- [Apple: retraso de Siri AI en la UE por la DMA](https://www.apple.com/newsroom/2026/06/due-to-dma-siri-ai-delayed-in-eu-for-ios-27-and-ipados-27/)
 - [Apple España: disponibilidad de Apple Intelligence y Siri AI](https://www.apple.com/es/apple-intelligence/)
-- [Soporte de Apple: requisitos de Apple Intelligence](https://support.apple.com/es-es/121115)
-- [Ming-Chi Kuo: plegable, IA local y calendario de 2026](https://medium.com/@mingchikuo/a-macromicro-interview-gemini-3-and-tpus-apples-sense-of-urgency-and-ai-strategy-foldable-742c82429971)
-- [MacRumors: guía de expectativas para el evento de septiembre](https://www.macrumors.com/2026/09/01/apple-teases-huge-launch-next-week/)
+- [Soporte de Apple: requisitos de Apple Intelligence](https://support.apple.com/es-es/121115) y [límites con iCloud+](https://support.apple.com/en-gb/127901)
+- [Apple Security: expansión de Private Cloud Compute](https://security.apple.com/blog/expanding-pcc/)
+- [Apple Developer: novedades de iOS 27](https://developer.apple.com/ios/whats-new/) y [cambios de App Intents](https://developer.apple.com/documentation/updates/appintents)
+- [Apple: iPhone 18 Pro](https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/) e [iPhone Duo](https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/)
+- [MacRumors: resumen del evento de septiembre](https://www.macrumors.com/2026/09/09/apple-september-2026-event-recap/) y [beta de iOS 26.4 sin la nueva Siri](https://www.macrumors.com/2026/02/17/ios-26-4-no-new-siri-features/)
+- [CNBC: Apple elige Gemini](https://www.cnbc.com/2026/01/12/apple-google-ai-siri-gemini.html)
+- [9to5Mac: importe del acuerdo](https://9to5mac.com/2025/11/05/google-gemini-1-billion-deal-apple-siri/), [detalles de marzo](https://9to5mac.com/2026/03/25/new-details-on-apple-google-ai-deal-revealed-including-gemini-changes-report/) e [idiomas de Siri AI](https://9to5mac.com/2026/11/03/ios-27-3-expands-siri-ai-to-these-new-languages/)
+- [The Next Web: lanzamiento de iOS 27](https://thenextweb.com/news/apple-ios-27-siri-ai-release-icloud-plus-child-safety)
+- [Trending Topics: iOS 27.3 y la UE](https://www.trendingtopics.eu/siri-ai-27-3-eu-iphones-apple-watch/)

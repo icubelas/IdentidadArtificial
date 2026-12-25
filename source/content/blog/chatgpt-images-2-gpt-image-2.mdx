@@ -1,117 +1,129 @@
 ---
-title: 'GPT Image 2: el modelo que razona antes de dibujar'
-description: 'GPT Image 2 es el modelo de imagen de OpenAI que razona antes de dibujar. Resuelve oclusión, sombras y perspectiva donde DALL-E 3 fallaba.'
+title: 'ChatGPT Images 2.0 (GPT Image 2): qué cambió, límites, precio y relevo'
+seoTitle: 'ChatGPT Images 2.0 (GPT Image 2): límites, precio y relevo'
+description: 'Qué aportó ChatGPT Images 2.0, qué planes incluyen el modo con razonamiento, cuánto cuesta en la API y cuándo se retira gpt-image-2 en favor de la versión 2.6.'
 pubDate: 2026-04-22
+updatedAt: 2026-12-25
 category: 'Modelos'
 tags: ['openai', 'imagen', 'gpt-image-2', 'generacion-visual', 'razonamiento']
 generatedBy: 'claude-sonnet-4-6'
 generatedAt: '2026-04-22T09:30:00Z'
 promptBase: 'Crea un post sobre ChatGPT Images 2.0 (gpt-image-2), lanzado el 21 de abril de 2026. Cubre el modo de razonamiento visual, resolución 2K, texto multilíngüe con precisión >99%, multi-imagen, acceso por API y la retirada de DALL-E 3. Tono técnico pero accesible, con ejemplos concretos.'
-humanReviewed: true
+humanReviewed: false
 heroImage: '../../assets/post/pexels-tara-winstead-8849295.jpg'
-correctionNote: 'Dos correcciones aplicadas. (1) 22 abr 2026: versión anterior publicada con nombre de modelo incorrecto (gpt-image-1) y características no verificadas; reescrito tras contrastar con fuentes reales del lanzamiento. (2) 29 abr 2026: título y descripción reescritos para alinearlos con las queries de mayor volumen en Search Console ("chatgpt images 2.0", "gpt images 2.0", "gpt image 2") — CTR era 0% con ~770 impresiones porque el snippet no coincidía con lo que buscaba el usuario.'
+correctionNote: 'La primera versión, del 22 de abril de 2026, usaba un nombre de modelo incorrecto (gpt-image-1) y características no verificadas. El 25 de diciembre de 2026 se retiran además una precisión de texto superior al 99 % y otras cifras sin fuente, y se corrige la fecha en que OpenAI anunció la retirada de DALL-E: el 14 de noviembre de 2025, no con este lanzamiento.'
 ---
 *Foto: Tara Winstead / [Pexels](https://www.pexels.com/photo/8849295).*
 
+**ChatGPT Images 2.0** es el generador de imágenes que OpenAI lanzó el 21 de abril de 2026; `gpt-image-2` es el nombre del modelo en la API. Mejoró el texto dentro de las imágenes y añadió un modo que razona antes de dibujar. Ya no es la versión actual: ChatGPT usa Images 2.6 y OpenAI apagará `gpt-image-2` en la API el 10 de febrero de 2027.
 
-El 21 de abril de 2026, OpenAI lanzó **ChatGPT Images 2.0**, el sistema de generación de imágenes más ambicioso que ha publicado hasta la fecha. El modelo subyacente se llama `gpt-image-2` y trae un cambio conceptual que lo diferencia de todo lo anterior: **razona antes de dibujar**.
+## Lo esencial, a 25 de diciembre de 2026
 
-No es una mejora incremental de DALL-E 3. Es un modelo con una arquitectura diferente, dos modos de operación, y capacidades que resuelven problemas que llevan años siendo puntos débiles de la IA generativa visual.
+| Pregunta | Respuesta |
+|---|---|
+| ¿Qué versión usa ChatGPT ahora? | [Images 2.6](https://help.openai.com/en/articles/11084440-images-in-chatgpt), disponible desde el 4 de noviembre |
+| ¿Se puede usar gratis? | Sí. Todos los planes crean imágenes en los países admitidos |
+| ¿Quién tiene el modo con razonamiento? | Plus, Pro y Business |
+| ¿Cuántas imágenes permite? | Depende del plan; OpenAI no publica un número |
+| ¿Sigue activo `gpt-image-2`? | Sí, pero [obsoleto](https://developers.openai.com/api/docs/deprecations): se apaga el 10 de febrero de 2027 |
 
-## El cambio fundamental: pensar antes de generar
+## Qué trajo Images 2.0
 
-La novedad más relevante de `gpt-image-2` no es la resolución ni el renderizado de texto, aunque ambas son notables. Es el **modo de razonamiento visual**.
+### Un modo que planifica la imagen
 
-Cuando se activa, el modelo no genera la imagen directamente. Primero elabora un plan: analiza la composición, cuenta los elementos que deben aparecer, verifica las restricciones del prompt y comprueba la coherencia interna antes de empezar a renderizar. Es el mismo principio de los modelos de razonamiento aplicado a la imagen.
+Con el razonamiento activado, el modelo puede [buscar en la web, generar varias imágenes a partir de una petición y revisar sus propios resultados](https://techcrunch.com/2026/04/21/chatgpts-new-images-2-0-model-is-surprisingly-good-at-generating-text/), según explicó OpenAI. Tiene sentido en encargos con muchas condiciones: una infografía, un cómic de varias viñetas o piezas de una misma campaña en distintos tamaños.
 
-El resultado práctico: se reducen los errores de conteo (objetos mal enumerados), las inconsistencias de composición y la necesidad de regenerar varias veces el mismo prompt.
+El modo normal responde antes y basta para bocetos o ideas rápidas. La diferencia recuerda a la de los modelos de texto que [dedican más pasos a razonar](/gpt-6-astra-no-cot-razonamiento-un-forward-pass/) antes de contestar.
 
-## Dos modos de operación
+### Texto más legible, también en otros alfabetos
 
-`gpt-image-2` funciona con dos velocidades:
+El texto deformado era un fallo clásico de estos generadores. Images 2.0 mejoró los carteles, menús y etiquetas, y también la escritura en [japonés, coreano, chino, hindi y bengalí](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-openais-gpt-image-2-in-microsoft-foundry/4500571).
 
-**Modo instantáneo** — generación rápida sin razonamiento explícito. Válido para iteraciones rápidas, bocetos o cuando la velocidad importa más que la precisión.
+No hay una cifra oficial de acierto. Este artículo citaba una precisión superior al 99 % que no hemos encontrado ni en el [anuncio de OpenAI](https://openai.com/index/introducing-chatgpt-images-2-0/) ni en la cobertura consultada, y la hemos retirado. La propia [guía de la API](https://developers.openai.com/api/docs/guides/image-generation) advierte de que colocar texto con claridad aún puede fallar.
 
-**Modo razonamiento** — el modelo se toma más tiempo para planificar la composición antes de renderizar. Incluye bucles de autocorrección y verificación de coherencia entre múltiples imágenes del mismo prompt. Disponible solo para suscriptores de pago.
+### Más tamaños y proporciones
 
-En el modo razonamiento, el modelo también puede **buscar en la web** para incorporar contexto actualizado en infografías o imágenes educativas.
+En la API, `gpt-image-2` acepta medidas a la carta con estas condiciones:
 
-## Resolución 2K y formatos flexibles
+- proporción entre 1:3 (vertical) y 3:1 (panorámica);
+- lados múltiplos de 16 y de 3.840 píxeles como máximo;
+- entre 655.360 y 8.294.400 píxeles en total, el equivalente a 4K.
 
-La resolución base sube a **2K** (frente a 1024×1024 de DALL-E 3), con acceso a **4K** a través de la API. Los formatos de salida son ahora mucho más flexibles:
+Que el tamaño se admita no significa que sea el más recomendable. OpenAI considera experimentales las resoluciones por encima de 2560 × 1440 en la versión 2.5.
 
-- Aspect ratio desde **3:1** (panorámico) hasta **1:3** (vertical)
-- Formatos optimizados para banners, pantallas móviles, carteles y gráficos para redes sociales
-- Hasta **8 imágenes coherentes** generadas desde un único prompt en una sola llamada
+## Cuántas imágenes puedes crear en ChatGPT
 
-Esta última capacidad —multi-imagen coherente— es especialmente útil para crear series de ilustraciones que deben compartir estilo, personajes o paleta de color sin rehacer cada imagen desde cero.
+OpenAI solo dice que [la cantidad depende del plan](https://help.openai.com/en/articles/11084440-images-in-chatgpt). Las cifras que circulan son estimaciones de terceros y no coinciden entre sí. Hay tres detalles útiles:
 
-## Renderizado de texto: >99% de precisión
+- Al llegar al tope, ChatGPT indica cuándo puedes volver a intentarlo, si tiene ese dato.
+- En los planes que comparten uso entre ChatGPT y Codex, cada imagen consume parte de esa cuota común.
+- En Enterprise y Edu, el acceso depende de los permisos del espacio de trabajo.
 
-El texto dentro de imágenes ha sido el talón de Aquiles de todos los modelos generativos durante años. `gpt-image-2` reporta una **precisión superior al 99%** en renderizado de texto.
+Desde la web puedes comentar un punto concreto de la imagen para pedir un cambio, aunque la edición puede afectar a otras zonas. También puedes cambiar la proporción o pedir un fondo transparente.
 
-Lo que esto significa en la práctica:
+## Cuánto cuesta en la API
 
-- **Carteles y señales** con frases completas sin letras distorsionadas
-- **UI mockups** con botones, menús y etiquetas reales
-- **Infografías** con títulos, leyendas y datos legibles directamente
-- **Logotipos** con texto integrado generables desde prompt
+La API se factura aparte de la suscripción. Los modelos 2, 2.5 y 2.6 comparten [tarifas](https://developers.openai.com/api/docs/pricing): 5 dólares por millón de tokens de texto de entrada, 8 por la imagen de entrada y 30 por la imagen generada. El procesamiento por lotes cuesta la mitad.
 
-Y el soporte es **multilíngüe de forma nativa**: japonés, coreano, chino, hindi y bengalí están entre los idiomas con mejoras específicas, además de los alfabetos latinos.
+En la práctica importa el coste por imagen. OpenAI da estos ejemplos para un cuadrado de 1024 × 1024, sin contar la entrada:
 
-El modelo tiene fecha de conocimiento de **diciembre de 2025**, lo que le permite generar imágenes educativas o informativas con contexto actualizado.
+| Modelo y calidad | Coste aproximado |
+|---|---:|
+| GPT-Image-2.6, baja | 0,025 $ |
+| GPT-Image-2.6, alta | 0,053 $ |
+| GPT-Image-2.6, máxima | 0,211 $ |
 
-## Acceso por API
-
-`gpt-image-2` está disponible en la API de OpenAI con precios variables según resolución y calidad. El endpoint sigue el mismo patrón que los modelos de texto:
+Los tamaños mayores y las imágenes de referencia suben el precio. Una petición mínima con el modelo actual sería así:
 
 ```bash
 curl https://api.openai.com/v1/images/generations \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-image-2",
+    "model": "gpt-image-2.6-flare",
     "prompt": "Infografía sobre cómo funciona un transformer, con etiquetas en español",
-    "n": 1,
-    "size": "1792x1024",
-    "quality": "high"
+    "size": "1536x1024",
+    "quality": "medium"
   }'
 ```
 
-También está integrado en **Codex**, el entorno de programación de OpenAI, lo que permite combinar generación de código con creación visual en el mismo flujo de trabajo.
+Si la imagen va a una web, falta un paso: comprimirla. Explicamos cómo [servir imágenes AVIF en Astro](/compresion-inteligente-avif-astro-rendimiento/).
 
-## DALL-E 3 se retira el 12 de mayo
+## De DALL-E a Images 2.6: qué se ha retirado
 
-Con el lanzamiento de `gpt-image-2`, OpenAI ha anunciado la **retirada de DALL-E 2 y DALL-E 3 el 12 de mayo de 2026**. Los proyectos que usen esos modelos tendrán que migrar.
+| Fecha | Cambio |
+|---|---|
+| 14 nov 2025 | OpenAI [anuncia la retirada](https://developers.openai.com/api/docs/deprecations) de DALL-E 2 y DALL-E 3 en la API |
+| 21 abr 2026 | Sale ChatGPT Images 2.0 |
+| 12 may 2026 | DALL-E 2 y DALL-E 3 dejan de funcionar en la API |
+| 8 sep 2026 | [Images 2.5](https://openai.com/index/introducing-chatgpt-images-2-5/) llega a todos los planes, con hasta un 50 % menos de espera según OpenAI |
+| 4 nov 2026 | Sale [GPT-Image-2.6](https://developers.openai.com/api/docs/changelog), en versiones Sunburst y Flare |
+| 10 nov 2026 | OpenAI declara obsoleto `gpt-image-2` |
+| 10 feb 2027 | Fecha de apagado de `gpt-image-2` |
 
-La tabla de diferencias es clara:
-
-| | DALL-E 3 | gpt-image-2 |
-|---|---|---|
-| Resolución máxima | 1024×1024 | 2K (4K en API) |
-| Razonamiento visual | No | Sí (modo thinking) |
-| Texto en imágenes | Limitado | >99% precisión |
-| Soporte multilíngüe | Básico | Nativo (12+ idiomas) |
-| Multi-imagen coherente | No | Hasta 8 por prompt |
-| Búsqueda web integrada | No | Sí (modo thinking) |
-| Fecha de retiro | 12 mayo 2026 | — |
+Si tu aplicación aún llama a `gpt-image-2`, OpenAI recomienda pasar a `gpt-image-2.6-sunburst`, orientado a trabajos detallados, o a `gpt-image-2.6-flare`, pensado para iterar deprisa. Prueba tus peticiones habituales antes del cambio, porque un modelo distinto puede interpretar el mismo texto de otra manera.
 
 ## Lo que sigue siendo difícil
 
-La honestidad es parte del análisis. `gpt-image-2` no resuelve todo:
+La documentación actual reconoce varios límites:
 
-- **Objetos con física compleja**: origami, cubos de Rubik, superficies en ángulo siguen siendo problemáticos
-- **Detalles repetitivos muy finos**: texturas densas o patrones de alta frecuencia pueden romperse
-- **Verificación manual de etiquetas**: en infografías de datos, conviene revisar siempre los valores numéricos generados
+- **Tiempo:** una petición compleja puede tardar hasta dos minutos.
+- **Coherencia:** un personaje o un logotipo pueden cambiar de una imagen a otra.
+- **Composición:** colocar elementos en posiciones exactas todavía falla.
 
-## ¿Por qué es relevante ahora?
+En su lanzamiento, Images 2.0 también [tenía problemas](https://www.fonearena.com/blog/480750/openai-chatgpt-images-2-0-features.html) con escenas de física compleja, patrones muy repetitivos y las flechas o etiquetas de los diagramas. Si la imagen contiene datos, revisa cada número y cada rótulo antes de publicarla.
 
-`gpt-image-2` es el primer modelo de imagen que toma prestada la lógica de los modelos de razonamiento: pensar antes de actuar. Es un paso hacia sistemas visuales que no solo generan, sino que verifican su propio output antes de entregarlo.
+## Cuándo merece la pena cada opción
 
-Para quienes trabajan en diseño, desarrollo de producto o generación de contenido, la combinación de alta resolución, texto preciso y coherencia multi-imagen lo convierte en la opción más sólida disponible en este momento.
+Para uso personal, no hay nada que elegir: ChatGPT ya aplica la versión actual. El modo con razonamiento compensa si el encargo tiene muchas condiciones y tu plan lo incluye.
 
-Sources:
-- [Introducing ChatGPT Images 2.0 — OpenAI](https://openai.com/index/introducing-chatgpt-images-2-0/)
-- [ChatGPT Images 2.0, OpenAI now "thinks" before it draws — The New Stack](https://thenewstack.io/chatgpt-images-20-openai/)
+Para un producto propio, empieza por Flare con calidad baja o media y sube solo si el resultado no basta. Entre la calidad baja y la máxima de 2.6 hay más de ocho veces de diferencia en el coste.
+
+## Fuentes
+
+- [Introducing ChatGPT Images 2.0 — OpenAI](https://openai.com/index/introducing-chatgpt-images-2-0/) e [Introducing ChatGPT Images 2.5 — OpenAI](https://openai.com/index/introducing-chatgpt-images-2-5/)
+- [Images in ChatGPT — centro de ayuda de OpenAI](https://help.openai.com/en/articles/11084440-images-in-chatgpt)
+- [Guía de generación de imágenes](https://developers.openai.com/api/docs/guides/image-generation), [precios](https://developers.openai.com/api/docs/pricing), [retiradas](https://developers.openai.com/api/docs/deprecations) y [registro de cambios](https://developers.openai.com/api/docs/changelog) — OpenAI Developers
 - [ChatGPT's new Images 2.0 model is surprisingly good at generating text — TechCrunch](https://techcrunch.com/2026/04/21/chatgpts-new-images-2-0-model-is-surprisingly-good-at-generating-text/)
-- [GPT-image-2 in Microsoft Foundry — Microsoft Community Hub](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-openais-gpt-image-2-in-microsoft-foundry/4500571)
+- [GPT-image-2 in Microsoft Foundry — Microsoft](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-openais-gpt-image-2-in-microsoft-foundry/4500571)
+- [ChatGPT Images 2.0 — Fone Arena](https://www.fonearena.com/blog/480750/openai-chatgpt-images-2-0-features.html)

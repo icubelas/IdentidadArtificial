@@ -7,6 +7,8 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './source/content/blog' }),
   schema: ({ image }) => z.object({
     title: z.string(),
+    // Título para buscadores; el h1 y los datos estructurados usan title
+    seoTitle: z.string().max(60).optional(),
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
@@ -29,6 +31,8 @@ const tutoriales = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './source/content/tutoriales' }),
   schema: ({ image }) => z.object({
     title: z.string(),
+    // Título para buscadores; el h1 y los datos estructurados usan title
+    seoTitle: z.string().max(60).optional(),
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),

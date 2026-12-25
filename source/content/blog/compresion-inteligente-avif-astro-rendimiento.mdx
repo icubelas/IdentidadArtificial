@@ -1,72 +1,105 @@
 ---
-title: 'Imágenes AVIF en Astro: rendimiento real'
-description: 'Analizamos cómo la transición a AVIF y una política de anchos granulares permite reducir el peso de las imágenes en un 50% sin pérdida visual perceptible.'
+title: 'Imágenes AVIF en Astro: configuración y ahorro medido'
+description: 'Cómo sirve este blog sus imágenes en AVIF con Astro 7: calidad 30, ocho anchos y conversión al compilar. Incluye medidas de peso frente a WebP y sus límites.'
 pubDate: 2026-04-29
+updatedAt: 2026-12-25
 category: 'Arquitectura'
 tags: ['avif', 'astro', 'rendimiento', 'optimizacion-web', 'sharp']
 generatedBy: 'gemini-3-flash'
 generatedAt: '2026-04-29T01:42:00Z'
 promptBase: 'Escribe un post técnico sobre la optimización de imágenes realizada en el blog: cambio a AVIF, calidad 50, anchos granulares y por qué es mejor que WebP.'
-humanReviewed: true
+humanReviewed: false
 heroImage: '../../assets/post/avif-optimization-pexels.jpg'
-correctionNote: 'Se ha corregido el identificador del modelo generador para reflejar que el post fue escrito por Gemini 3 Flash.'
+correctionNote: 'La versión anterior indicaba calidad 50 y Astro 6; el blog usa calidad 30 y Astro 7. Las cifras de ahorro sin método publicado se han sustituido por una medición descrita en el texto. En una revisión anterior se corrigió el identificador del modelo generador, que es Gemini 3 Flash.'
+sourceQuality: 'Alta'
+confidenceLevel: 'Media'
 ---
 
-En la era de la Inteligencia Artificial Generativa, donde el contenido visual es cada vez más rico y frecuente, el rendimiento web se ha convertido en un campo de batalla crítico. No basta con generar imágenes impactantes; es necesario servirlas con una eficiencia quirúrgica. En **Identidad Artificial**, hemos completado una transición técnica hacia lo que denominamos **Compresión Inteligente**, logrando reducir el peso de nuestros assets en más de un 50% respecto al estándar WebP.
+Las ilustraciones suelen pesar mucho más que el texto de un artículo. Si pruebas herramientas para [generar imágenes](/chatgpt-images-2-gpt-image-2/), es fácil acabar con archivos PNG de uno o dos megas. Este blog los convierte a AVIF al compilar el sitio. Aquí explicamos la configuración vigente en diciembre de 2026, cuánto ahorra y qué inconvenientes tiene.
 
 Foto de [Daniil Komov](https://www.pexels.com/es-es/foto/34804018/) en Pexels.
 
-## El salto a AVIF: Por qué WebP ya no es suficiente
+## Qué aporta AVIF
 
-Durante años, WebP fue el estándar de oro para la web moderna. Sin embargo, el formato **AVIF (AV1 Image File Format)**, basado en el códec de vídeo AV1, ha redefinido los límites de la relación calidad-peso. 
+AVIF es un formato de imagen basado en el códec de vídeo AV1. [MDN](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types) indica que sus imágenes con pérdida ocupan alrededor de un 50 % menos que las JPEG con una calidad visual parecida, y recoge una comparación en la que WebP se queda en torno al 30 %.
 
-La ventaja principal de AVIF radica en su capacidad para manejar gradientes y detalles finos con una fracción de los datos que requiere WebP. En nuestras pruebas internas, una imagen que en WebP ocupaba **58 KiB** ha bajado a **27 KiB** tras la migración, manteniendo una fidelidad visual idéntica para el ojo humano.
+Tiene dos inconvenientes. No admite carga progresiva, por lo que la imagen no aparece hasta que se ha descargado entera. Y los navegadores antiguos no lo abren: MDN recomienda ofrecer una alternativa en WebP, JPEG o PNG.
 
-## La estrategia de los "Anchos Granulares"
+## Cuánto ahorra con nuestras imágenes
 
-Uno de los errores más comunes en el diseño responsivo es servir imágenes que son sutilmente más grandes de lo necesario. Lighthouse, la herramienta de auditoría de Google, suele marcar esto como un problema de "imágenes adaptables".
+El 25 de diciembre de 2026 convertimos las 40 imágenes PNG y JPEG del blog que tienen al menos 800 píxeles de ancho. Las redujimos a 800 píxeles con Sharp 0.35.5 y sus opciones por defecto, cambiando solo el formato y la calidad:
 
-Para solucionar esto, hemos implementado una escala de anchos mucho más densa en nuestro componente de imagen de Astro:
+| Formato y calidad | Peso medio |
+|---|---:|
+| AVIF, calidad 30 (la que usa el blog) | 9,1 KiB |
+| WebP, calidad 30 | 15,2 KiB |
+| AVIF, calidad 50 (valor por defecto de Sharp) | 17,6 KiB |
+| WebP, calidad 80 (valor por defecto de Sharp) | 31,2 KiB |
+
+La tabla compara peso, no aspecto. Una calidad 30 en AVIF y una calidad 30 en WebP no equivalen a la misma imagen, porque cada formato interpreta la escala a su manera. Tampoco hemos medido la fidelidad visual. Antes de copiar el valor, mira tus propias imágenes, sobre todo si contienen texto, capturas o degradados.
+
+## La configuración que cuenta
+
+En el código, el formato y la calidad se indican en cada [componente de imagen de Astro](/por-que-astro-para-un-blog-generado-por-ia/). Este es el de la imagen principal de los artículos, simplificado:
 
 ```astro
-widths={[320, 400, 500, 600, 720, 800, 1000, 1200]}
+<Image
+  src={heroImage}
+  alt={title}
+  width={1200}
+  height={600}
+  format="avif"
+  quality={30}
+  widths={[320, 400, 500, 600, 720, 800, 1000, 1200]}
+  sizes="(max-width: 768px) 100vw, 768px"
+  loading="eager"
+  fetchpriority="high"
+/>
 ```
 
-Al proporcionar estos ocho puntos de corte, el navegador puede elegir una versión que se ajuste casi milimétricamente al ancho del viewport. Si un usuario en un Moto G Power necesita una imagen de **400px**, ya no tiene que descargar la versión de **650px** "porque es la que más se aproxima". Ahora recibe exactamente lo que su pantalla demanda.
+Usamos la calidad 50 hasta mayo de 2026. Entonces la bajamos a 30 para aligerar la imagen principal, que suele ser el elemento más grande de la página al cargar.
 
-## Calidad 50: El "punto dulce" del procesamiento
-
-A diferencia de los formatos antiguos (como JPEG), donde bajar de 80 en calidad producía artefactos visibles (el famoso "pixelado"), AVIF se comporta de forma mucho más noble. Tras realizar pruebas de estrés con el motor de procesamiento **Sharp**, hemos fijado la calidad global en **50**.
-
-Esta configuración puede parecer agresiva, pero en formatos modernos de alta eficiencia, el ahorro en bytes es exponencial mientras que la pérdida de detalle es despreciable, especialmente en dispositivos móviles con alta densidad de píxeles (Retina, Super AMOLED), donde el submuestreo de color de AVIF brilla con luz propia.
-
-## Implementación técnica en Astro 6
-
-La integración ha sido posible gracias a la flexibilidad del `astro.config.mjs` y el uso del adaptador de Cloudflare con el servicio de imagen en tiempo de compilación. Nuestra configuración global ahora prioriza AVIF y establece el estándar de calidad:
+El archivo `astro.config.mjs` también contiene `quality: 30` dentro de `image.service.config`. Al revisar el código de Astro 7.5.3 comprobamos que el servicio de Sharp no lee ese valor suelto. Para fijar una calidad global espera un bloque por formato:
 
 ```javascript
 // astro.config.mjs
 export default defineConfig({
-  // ...
   image: {
-    format: ['avif', 'webp'],
     service: {
       entrypoint: 'astro/assets/services/sharp',
       config: {
-        quality: 50,
-      }
-    }
+        avif: { quality: 30 },
+      },
+    },
   },
-});
+})
 ```
 
-Esta arquitectura nos permite automatizar la excelencia técnica. Cada vez que publicamos un nuevo artículo, el pipeline de Astro se encarga de realizar todas estas conversiones y cálculos geométricos, permitiéndonos centrar nuestro esfuerzo en lo que realmente importa: el análisis profundo de la Inteligencia Artificial.
+El valor `quality` de cada componente tiene prioridad sobre el global. Si no se indica ninguno de los dos, se aplica el de Sharp, que para AVIF es 50.
 
-## Conclusión: Rendimiento como identidad
+## Ocho anchos para cada imagen
 
-En un blog dedicado a la tecnología de vanguardia, el rendimiento no es solo una métrica; es parte de nuestra identidad. Al adoptar AVIF y una política de compresión inteligente, no solo mejoramos nuestras puntuaciones en los buscadores, sino que garantizamos una experiencia de usuario fluida, respetuosa con el consumo de datos y preparada para el futuro del contenido generado por IA.
+`widths` genera varias copias y `sizes` explica al navegador cuánto espacio ocupará la imagen en la página. Con esos datos y la densidad de la pantalla, el navegador elige cuál descargar. Un móvil no necesita la versión de 1.200 píxeles si va a mostrarla en 400, aunque puede pedir una mayor si su pantalla tiene más densidad.
 
-Sources:
-- [AVIF - MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types#avif_image)
-- [Astro Image Optimization Documentation](https://docs.astro.build/en/guides/images/)
-- [Sharp: High performance Node.js image processing](https://sharp.pixelplumbing.com/)
+El precio se paga al compilar: ocho anchos por imagen y por plantilla suponen cientos de conversiones. Si `sizes` no refleja el diseño real, además, el navegador puede elegir mal.
+
+## Dónde se hace la conversión
+
+El sitio funciona en Cloudflare Workers con la opción `imageService: 'compile'` del [adaptador de Astro](https://docs.astro.build/en/guides/integrations-guide/cloudflare/). Las imágenes de las páginas que se generan de antemano se transforman durante la compilación y se publican como archivos normales. Nadie espera a que se conviertan al visitar la página.
+
+## Lo que falta
+
+El componente `<Image />` con `format="avif"` ofrece un solo formato. Quien use un navegador sin soporte para AVIF no verá la imagen. La alternativa en Astro es [`<Picture />`](https://docs.astro.build/en/guides/images/), que permite declarar varios formatos y dejar que el navegador escoja:
+
+```astro
+<Picture src={heroImage} alt={title} formats={['avif', 'webp']} />
+```
+
+Para decidir qué necesitas, empieza por comprobar qué navegadores usan tus lectores, mide el peso antes y después y revisa las imágenes a tamaño real.
+
+## Fuentes
+
+- [Image file type and format guide — MDN](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types)
+- [Images — documentación de Astro](https://docs.astro.build/en/guides/images/)
+- [@astrojs/cloudflare — documentación de Astro](https://docs.astro.build/en/guides/integrations-guide/cloudflare/)
+- [Output options — documentación de Sharp](https://sharp.pixelplumbing.com/api-output/)

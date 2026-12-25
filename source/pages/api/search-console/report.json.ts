@@ -85,7 +85,8 @@ export const GET: APIRoute = async ({ request }) => {
   ].filter(key => !env[key as keyof Env])
 
   if (missing.length > 0) {
-    return json({ error: 'Missing environment variables', missing }, 500)
+    console.error('Search Console: faltan variables de entorno:', missing.join(', '))
+    return json({ error: 'El informe no está disponible por un problema de configuración' }, 500)
   }
 
   try {
@@ -118,10 +119,8 @@ export const GET: APIRoute = async ({ request }) => {
       recommendations: buildRecommendations(pageQueryRows),
     })
   } catch (error) {
-    return json({
-      error: 'Search Console request failed',
-      detail: error instanceof Error ? error.message : 'Unknown error',
-    }, 502)
+    console.error('Search Console:', error instanceof Error ? error.message : 'Unknown error')
+    return json({ error: 'No se pudo obtener el informe de Search Console' }, 502)
   }
 }
 
@@ -228,7 +227,7 @@ async function querySearchConsole({
 
   if (!response.ok) {
     const detail = await response.text()
-    throw new Error(`Search Console query failed: ${response.status} ${detail}`)
+    throw new Error(`Search Console query failed: ${response.status} ${detail.slice(0, 500)}`)
   }
 
   return response.json()

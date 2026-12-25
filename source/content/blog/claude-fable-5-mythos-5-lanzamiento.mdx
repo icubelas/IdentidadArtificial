@@ -1,74 +1,78 @@
 ---
-title: 'Claude Fable 5 y Mythos 5: el salto de Anthropic a frontera'
-description: 'Anthropic lanza Claude Fable 5 (uso general) y Mythos 5 (acceso restringido): $10/$50 por millón de tokens, salvaguardas en inferencia y benchmarks.'
+title: 'Claude Fable 5 y Mythos 5: qué lanzó Anthropic'
+description: 'Anthropic lanzó Claude Fable 5 y Mythos 5 el 9 de junio de 2026: precios, benchmarks, salvaguardas, retención de datos y qué ocurrió después.'
 pubDate: 2026-06-09
+updatedAt: 2026-12-25
 category: 'Modelos'
 tags: ['claude', 'anthropic', 'fable', 'mythos', 'llm', 'agentes']
 generatedBy: 'claude-sonnet-4-6'
 generatedAt: '2026-06-09T12:00:00Z'
 promptBase: 'Crea un post sobre el lanzamiento de Claude Fable 5 y Claude Mythos 5 de Anthropic (9 junio 2026). Incluye capacidades, benchmarks, salvaguardas de Fable 5, acceso restringido de Mythos 5, precios y diferencias entre ambos modelos. Tono técnico, sin hype, con datos concretos.'
 humanReviewed: false
+correctionNote: '25 dic 2026: la retención de 30 días se aplica a todo el tráfico de los modelos de clase Mythos, no solo a las sesiones derivadas, y las salvaguardas son sistemas separados del modelo. También se ha añadido lo ocurrido tras el lanzamiento. Pendiente de revisión humana.'
 heroImage: '../../assets/post/claude-fable-5-mythos-5-hero.png'
 sourceQuality: 'Alta'
-confidenceLevel: 'Alta'
+confidenceLevel: 'Media'
 claimsReviewed:
-  - 'Fable 5 disponible hoy para uso general; Mythos 5 solo para socios de Project Glasswing e investigadores seleccionados'
-  - 'Precio: $10/M tokens de entrada, $50/M tokens de salida'
-  - 'Stripe reportó que Fable 5 comprimió meses de ingeniería en días en migraciones de código'
-  - 'Los clasificadores de salvaguarda activan menos del 5% de sesiones en promedio'
+  - 'Fable 5 salió para uso general el 9 de junio de 2026; Mythos 5, solo para socios de Project Glasswing'
+  - 'Precio de lanzamiento: 10 dólares por millón de tokens de entrada y 50 de salida'
+  - 'Stripe comunicó que Fable 5 hizo en un día una migración que habría llevado más de dos meses a un equipo'
+  - 'Los clasificadores se activan en menos del 5 % de las sesiones, según Anthropic'
 ---
 *Captura de pantalla de [Anthropic](https://anthropic.com).*
 
 
-Anthropic ha lanzado hoy **Claude Fable 5** y **Claude Mythos 5**, los dos primeros modelos de lo que la compañía describe como una clase de inteligencia distinta a todo lo anterior. Fable 5 está disponible desde hoy para todos los usuarios. Mythos 5, la versión sin restricciones, queda reservada a un grupo reducido de investigadores y socios de ciberseguridad.
+Anthropic lanzó el 9 de junio de 2026 **Claude Fable 5** y **Claude Mythos 5**. Comparten el mismo modelo de base y pertenecen a la clase Mythos, situada por encima de Opus. Fable 5 salió para uso general. Mythos 5, con las salvaguardas de ciberseguridad retiradas, quedó reservado a socios seleccionados.
 
-El anuncio cierra un ciclo que [empezó con Mythos Preview en ciberseguridad](/claude-mythos-glasswing-10000-vulnerabilidades/) y siguió con las menciones en el lanzamiento de [Opus 4.8](/claude-opus-4-8-lanzamiento-benchmarks-agentes/) de que Mythos representaba "una clase de inteligencia superior".
+**Actualización, diciembre de 2026.** Ambos modelos estuvieron suspendidos desde el 12 de junio por una orden de Estados Unidos y [volvieron el 1 de julio](/anthropic-fable-mythos-vuelta-gobierno-eeuu/). Ya tienen sucesores: Fable 5.1 y [Fable 5.2](https://platform.claude.com/docs/en/release-notes/overview), que cuesta 8 dólares por millón de tokens de entrada y 40 de salida. Lo que sigue describe el lanzamiento original.
+
+El anuncio cerró un ciclo que [empezó con Mythos Preview en ciberseguridad](/claude-mythos-glasswing-10000-vulnerabilidades/) y siguió con [Opus 4.8](/claude-opus-4-8-lanzamiento-benchmarks-agentes/), cuando la empresa adelantó que preparaba una clase de modelos por encima de Opus.
 
 ## Qué puede hacer Fable 5
 
 Anthropic sitúa a Fable 5 como estado del arte en cuatro áreas: ingeniería de software, trabajo analítico, visión por computadora e investigación científica.
 
-En la práctica, el modelo puede ejecutar tareas complejas de forma autónoma durante períodos extendidos —lo que en la literatura de agentes se llama "tarea larga"— sin necesidad de intervención humana continua. Stripe, uno de los socios que ha probado el modelo en pre-lanzamiento, resumió el resultado de forma directa: Fable 5 "comprimió meses de ingeniería en días" en proyectos de migración de código.
+En la práctica, el modelo puede ejecutar tareas complejas de forma autónoma durante períodos extendidos —lo que en la literatura de agentes se llama "tarea larga"— sin necesidad de intervención humana continua. Stripe, uno de los socios que ha probado el modelo en pre-lanzamiento, comunicó que Fable 5 completó en un día la migración de una base de código de 50 millones de líneas en Ruby. Calcula que a un equipo le habría llevado más de dos meses. Es el testimonio de un cliente, no una prueba independiente.
 
 Para entender qué significa eso en términos de arquitectura, [qué son los agentes de IA](/que-son-los-agentes-de-ia/) explica el bucle básico de planificación, ejecución y corrección que hace posible ese tipo de autonomía.
 
 ## Benchmarks
 
-Anthropic publica resultados cualitativos en varios benchmarks de frontera, pero no incluye tablas numéricas con comparativas directas contra GPT o Gemini en el anuncio inicial:
+Estos son algunos de los resultados que destaca Anthropic. Proceden de la empresa o de sus socios:
 
 | Área | Benchmark | Resultado |
 |------|-----------|-----------|
 | Ingeniería de software | FrontierCode (esfuerzo medio) | Primero entre modelos de frontera |
-| Ciberseguridad | Pruebas de jailbreak (30 técnicas) | 0 solicitudes dañinas ejecutadas |
+| Ciberseguridad | Peticiones dañinas de un solo turno, con 30 técnicas públicas de *jailbreak* | Ninguna atendida |
 | Alineación | Comportamiento desalineado | Similar a Opus 4.8 (nivel bajo) |
-| Investigación científica | Diseño de proteínas (Mythos 5) | Complejos proteicos funcionales |
+| Investigación científica | Diseño de proteínas (Mythos 5) | Candidatos sólidos en 9 de 14 dianas |
 
-El dato más concreto es el de ciberseguridad: un evaluador externo probó 30 técnicas distintas de jailbreak contra Fable 5 y el modelo no ejecutó ninguna solicitud dañina. Es el tipo de evaluación adversarial que Anthropic viene publicando desde el piloto de Glasswing.
+En la prueba de ciberseguridad, un socio externo comprobó que Fable 5 no atendía ninguna petición dañina de un solo turno, incluso con 30 técnicas públicas para eludir sus filtros. Eso no lo hace inmune: el anuncio reconoce que el AISI británico avanzó hacia un *jailbreak* universal durante una prueba breve, y tres días después otro método motivó la suspensión.
 
-En FrontierCode, Anthropic afirma el primer puesto entre modelos de frontera a esfuerzo medio —lo que implica que no necesita el modo de mayor coste computacional para superar a sus competidores directos en tareas de código. Los benchmarks completos con puntuaciones numéricas estarán disponibles en la [página de lanzamiento oficial](https://www.anthropic.com/news/claude-fable-5-mythos-5).
+En FrontierCode, una evaluación de Cognition, Anthropic sitúa a Fable 5 en primer lugar incluso con esfuerzo medio. La [página de lanzamiento](https://www.anthropic.com/news/claude-fable-5-mythos-5) incluye la comparación completa con otros modelos.
 
 ## Las salvaguardas de Fable 5
 
-Fable 5 incorpora un sistema de salvaguardas directamente en el flujo de inferencia, no como capa externa. El mecanismo funciona así:
+Fable 5 se apoya en clasificadores: sistemas de IA separados que vigilan la conversación e impiden que el modelo principal responda a ciertas peticiones. Funcionan así:
 
-- **Clasificadores en tiempo real** detectan si una consulta se aproxima a áreas de alto riesgo: ciberseguridad ofensiva, síntesis de agentes biológicos o químicos, o intentos de extracción de pesos del modelo (destilación).
-- Cuando se activa un clasificador, la sesión se **deriva automáticamente a Claude Opus 4.8**, que responde con las restricciones habituales.
+- **Clasificadores en tiempo real** detectan si una consulta se aproxima a áreas de alto riesgo: ciberseguridad, biología y química, o intentos de destilación, es decir, de copiar las capacidades del modelo para entrenar otro.
+- Cuando se activa un clasificador, la respuesta se **deriva automáticamente a Claude Opus 4.8** y se avisa al usuario.
 - Anthropic estima que este mecanismo se activa en **menos del 5% de las sesiones** en promedio.
 
-El sistema es distinto al enfoque de prompt engineering defensivo que usan otros modelos: la detección ocurre a nivel de inferencia, lo que dificulta las técnicas de jailbreak convencionales. Anthropic retiene datos de las sesiones derivadas durante 30 días para análisis de seguridad.
+Anthropic ajustó estos filtros con mucho margen y advirtió de que también frenarían peticiones legítimas.
 
-Este diseño es consecuencia directa del trabajo con Glasswing: [el piloto de ciberseguridad](/claude-mythos-glasswing-10000-vulnerabilidades/) demostró que la capacidad del modelo y el riesgo de uso indebido escalan juntos, y que las salvaguardas tienen que ir integradas desde el entrenamiento.
+El lanzamiento trajo además una **retención obligatoria de 30 días para todo el tráfico** de los modelos de clase Mythos, no solo para las sesiones derivadas. La empresa afirma que no usa esos datos para entrenar modelos. El cambio afecta sobre todo a organizaciones que tenían contratada la retención cero, como detalla la [ayuda de Anthropic](https://support.claude.com/en/articles/15425996).
 
 ## Mythos 5: acceso restringido
 
-**Claude Mythos 5** es la versión de Fable 5 sin las restricciones de derivación. Anthropic no lo describe como "sin censura" —esa terminología viene del ecosistema open source— sino como un modelo diseñado para contextos donde el operador asume responsabilidad sobre el uso.
+**Claude Mythos 5** es el mismo modelo que Fable 5 con las salvaguardas retiradas en algunas áreas.
 
-El acceso está limitado a:
+El acceso inicial quedó limitado así:
 
-- **Socios de Project Glasswing**: equipos de ciberseguridad defensiva que participaron en el piloto.
-- **Investigadores seleccionados**: académicos y equipos de bioseguridad con acuerdos de uso firmados.
+- **Socios de Project Glasswing**: equipos de ciberseguridad defensiva que ya usaban Mythos Preview.
+- **Investigadores de biología**: un programa posterior para un grupo reducido, con las salvaguardas de biología y química retiradas, pero no las de ciberseguridad.
 
-Mythos 5 es el modelo que genera los complejos proteicos mencionados en los benchmarks de investigación científica. Para ese tipo de trabajo, las restricciones de Fable 5 serían un obstáculo.
+Los resultados de diseño de proteínas se obtuvieron con Mythos 5. Fable 5 deriva a Opus 4.8 la mayoría de las peticiones de biología y química.
 
 ## Precios
 
@@ -79,31 +83,32 @@ El precio de Fable 5 supera al de [Opus 4.8](/claude-opus-4-8-lanzamiento-benchm
 | **Fable 5** | $10 / millón de tokens | $50 / millón de tokens |
 | Opus 4.8 (referencia) | $5 / millón de tokens | $25 / millón de tokens |
 
-Fable 5 cuesta exactamente el doble que Opus 4.8. Para aplicaciones que no necesiten el techo de capacidad de Fable 5, Opus 4.8 sigue siendo la opción más eficiente en coste. Si quieres entender [cómo el tamaño del contexto afecta al coste real en producción](/como-funciona-el-contexto-en-los-llm/), ese post explica los cálculos concretos.
+Fable 5 salió al doble de precio que Opus 4.8. Son las tarifas de lanzamiento; las vigentes de toda la gama están en la [página de precios](https://platform.claude.com/docs/en/about-claude/pricing). Si quieres entender [cómo el tamaño del contexto afecta al coste real en producción](/como-funciona-el-contexto-en-los-llm/), ese post explica los cálculos concretos.
 
-## ¿Qué significa esto para la hoja de ruta?
+## Qué ocurrió después
 
-Con Fable 5, Anthropic completa la transición que anunció en mayo: una familia de modelos donde Opus es la capa de producción estable y Fable/Mythos es la capa de frontera con mayor capacidad y mayor coste.
+El 12 de junio, Estados Unidos aplicó controles de exportación a los dos modelos y Anthropic los suspendió para todos los usuarios. Mythos 5 volvió para algunas organizaciones tras el permiso del 26 de junio, y [Fable 5 regresó el 1 de julio](/anthropic-fable-mythos-vuelta-gobierno-eeuu/) con un clasificador nuevo.
 
-La pregunta relevante es cuándo Fable 5 baja de precio —el patrón con Opus es que los modelos de frontera se abaratan en 3-6 meses cuando llega la siguiente generación. Por ahora, $10/$50 por millón de tokens es el precio de acceder al mejor modelo de Anthropic disponible para uso general.
-
-Ese ritmo de despliegue se interrumpió apenas tres días después: el 12 de junio, una directiva federal suspendió el acceso a ambos modelos por control de exportaciones. [La autorización parcial que llegó dos semanas después](/anthropic-fable-mythos-vuelta-gobierno-eeuu/) devolvió Mythos 5 a un grupo reducido de socios, mientras Fable 5 seguía bloqueado para el público general.
+Fable 5 mantuvo el precio de 10 y 50 dólares, igual que Fable 5.1, lanzado en septiembre. La rebaja llegó en noviembre con Fable 5.2.
 
 ## Preguntas frecuentes
 
 **¿Cuánto cuesta Claude Fable 5?**
-$10 por millón de tokens de entrada y $50 por millón de tokens de salida. Es el doble del precio de Opus 4.8 ($5/$25).
+$10 por millón de tokens de entrada y $50 por millón de tokens de salida, el doble que Opus 4.8 ($5/$25).
 
 **¿En qué se diferencia Fable 5 de Mythos 5?**
-Fable 5 incluye salvaguardas integradas que derivan automáticamente a Opus 4.8 cuando detectan consultas de alto riesgo. Mythos 5 no tiene esas restricciones y está diseñado para investigadores con acuerdos de uso firmados.
+Son el mismo modelo. Fable 5 deriva a Opus 4.8 las consultas de áreas sensibles. Mythos 5 tiene parte de esas salvaguardas retiradas y solo lo usan organizaciones autorizadas.
 
 **¿Cómo puedo acceder a Claude Mythos 5?**
-Solo está disponible para socios de Project Glasswing y para investigadores seleccionados por Anthropic en áreas de ciberseguridad defensiva y bioseguridad. No hay acceso público ni lista de espera abierta.
+No hay acceso público. Desde octubre, los profesionales de seguridad pueden solicitar acceso a los modelos Mythos mediante el [Cyber Verification Program](https://www.anthropic.com/glasswing).
 
-**¿Fable 5 reemplaza a Opus 4.8?**
-No directamente. Opus 4.8 sigue siendo el modelo de producción recomendado para la mayoría de casos de uso. Fable 5 ocupa la capa de frontera: mayor capacidad, mayor coste. Para aplicaciones sensibles al precio, Opus 4.8 sigue siendo más eficiente.
+**¿Es hoy el modelo recomendado?**
+No. Anthropic [recomienda empezar por Opus 5.6](https://platform.claude.com/docs/en/models/overview) para la mayoría de tareas y reserva Fable 5.2 para las más exigentes.
 
 ---
 
 Sources:
 - [Claude Fable 5 and Claude Mythos 5 — Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
+- [Redeploying Fable 5 — Anthropic](https://www.anthropic.com/news/redeploying-fable-5)
+- [Data retention practices for Covered Models — Anthropic](https://support.claude.com/en/articles/15425996)
+- [Notas de versión de Claude Platform — Anthropic](https://platform.claude.com/docs/en/release-notes/overview)

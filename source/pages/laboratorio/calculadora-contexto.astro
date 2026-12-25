@@ -2,15 +2,24 @@
 export const prerender = true
 import LabLayout from '../../layouts/LabLayout.astro'
 import { LAB_DEMOS, webAppSchema } from '../../lib/lab/schema'
-import { PRICED_MODELS } from '../../data/model-pricing'
+import { PRICED_MODELS, oldestUpdate } from '../../data/model-pricing'
 
 const demo = LAB_DEMOS.find(d => d.slug === 'calculadora-contexto')!
-const updated = PRICED_MODELS[0].updated
+const updated = oldestUpdate(PRICED_MODELS)
+const fmtWindow = (n: number) => n >= 1_000_000 ? `${Number((n / 1_000_000).toFixed(2))}M` : `${n / 1000}K`
+const fmtRate = (n: number) => `$${n.toFixed(2)}`
+// Un umbral redondo es inclusivo («desde 200K»); 272.001 equivale a «más de 272K».
+const fmtFrom = (n: number) => n % 1000 === 0 ? `desde ${n / 1000}K` : `más de ${Math.floor(n / 1000)}K`
+const referenceRows = PRICED_MODELS.flatMap(m => [
+  { model: m, condition: m.longContext ? 'Petición corta' : m.peak ? 'Hora valle' : 'Única', rates: m as { inputPerMTok: number; outputPerMTok: number } },
+  ...(m.longContext ? [{ model: m, condition: `Entrada: ${fmtFrom(m.longContext.fromTokens)}`, rates: m.longContext }] : []),
+  ...(m.peak ? [{ model: m, condition: 'Hora punta', rates: m.peak }] : []),
+])
 ---
 
 <LabLayout
   title="Calculadora de contexto y costes LLM"
-  description="Compara cuánto cuesta tu texto entre los modelos incluidos (Claude, GPT, Gemini, DeepSeek, Llama) y qué porcentaje de la ventana de contexto ocupa. Sin enviar datos."
+  description="Compara cuánto cuesta tu texto en modelos Claude, GPT, Gemini, DeepSeek, Muse y Grok, y qué parte de la ventana de contexto ocupa. Sin enviar datos."
   image="/og/laboratorio-calculadora.png"
   jsonLd={webAppSchema(demo)}
   heading="Contexto y costes"
@@ -30,12 +39,17 @@ const updated = PRICED_MODELS[0].updated
       <div class="ctx-numbers">
         <div class="ctx-number">
           <label class="ctx-label" for="ctx-input-tokens">Tokens de entrada</label>
-          <input type="number" id="ctx-input-tokens" min="0" step="1" value="0" readonly />
+          <input type="number" id="ctx-input-tokens" min="0" step="1" value="0" readonly aria-describedby="ctx-error" />
         </div>
         <div class="ctx-number">
           <label class="ctx-label" for="ctx-output-tokens">Salida prevista (tokens)</label>
-          <input type="number" id="ctx-output-tokens" min="0" step="1" value="1000" />
+          <input type="number" id="ctx-output-tokens" min="0" step="1" value="1000" aria-describedby="ctx-error" />
         </div>
+        <label class="ctx-precise">
+          <input type="checkbox" id="ctx-peak-toggle" />
+          Hora punta de DeepSeek
+        </label>
+        <p class="ctx-error" id="ctx-error" role="alert"></p>
         <p class="ctx-method" id="ctx-method" role="status">Estimación: caracteres ÷ 4</p>
       </div>
     </div>
@@ -56,13 +70,14 @@ const updated = PRICED_MODELS[0].updated
       </table>
     </div>
     <p class="ctx-updated">Precios actualizados: {updated} · Costes anteriores en USD por consulta · la estimación chars/4 es orientativa: cada modelo tokeniza distinto.</p>
+    <p class="ctx-updated">Algunos modelos cobran más cuando la entrada supera un umbral. En ese caso la tarifa larga se aplica a toda la petición, entrada y salida, y la tabla lo indica junto al nombre. DeepSeek cobra el doble en hora punta: de lunes a viernes, de 01:00 a 04:00 y de 06:00 a 10:00 UTC, salvo festivos en China.</p>
 
     <div class="ctx-explainer">
       <h2>Para entender la tabla</h2>
       <p>
         La <strong>ventana de contexto</strong> es la memoria de trabajo del modelo: todo lo que entra
         (instrucciones, documentos, conversación) compite por ese espacio. Si tu texto ocupa el 80% de
-        la ventana, apenas queda sitio para la respuesta. Explicación completa en
+        la ventana, apenas queda sitio para la respuesta. Explicación completa en{' '}
         <a href="/como-funciona-el-contexto-en-los-llm/">cómo funciona el contexto en los LLM</a>.
       </p>
     </div>
@@ -76,23 +91,25 @@ const updated = PRICED_MODELS[0].updated
             <th>Modelo</th>
             <th>Empresa</th>
             <th>Contexto</th>
+            <th>Tarifa</th>
             <th>Entrada ($/M tok.)</th>
             <th>Salida ($/M tok.)</th>
           </tr>
         </thead>
         <tbody>
-          {PRICED_MODELS.map(m => (
+          {referenceRows.map(({ model, condition, rates }) => (
             <tr>
-              <td>{m.name}</td>
-              <td>{m.company}</td>
-              <td>{m.contextWindow >= 1_000_000 ? `${m.contextWindow / 1_000_000}M` : `${m.contextWindow / 1000}K`}</td>
-              <td>${m.inputPerMTok.toFixed(2)}</td>
-              <td>${m.outputPerMTok.toFixed(2)}</td>
+              <td><a href={model.sourceUrl}>{model.name}</a></td>
+              <td>{model.company}</td>
+              <td>{fmtWindow(model.contextWindow)}</td>
+              <td>{condition}</td>
+              <td>{fmtRate(rates.inputPerMTok)}</td>
+              <td>{fmtRate(rates.outputPerMTok)}</td>
             </tr>
           ))}
         </tbody>
       </table></div>
-      <p>Fuentes para consultar las tarifas vigentes: <a href="https://openai.com/api/pricing/">OpenAI</a>, <a href="https://www.anthropic.com/pricing">Anthropic</a>, <a href="https://ai.google.dev/gemini-api/docs/pricing">Google</a> y <a href="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek</a>. Las cifras son la referencia guardada en la fecha indicada, sin descuentos, caché ni condiciones especiales.</p>
+      <p>El nombre de cada modelo enlaza a la página oficial de su tarifa. Las cifras son la referencia guardada en la fecha indicada, sin descuentos, caché ni condiciones especiales.</p>
       <h3>Cuándo importa la ventana de contexto</h3>
       <ul>
         <li><strong>Análisis de documentos largos</strong>: contratos, libros, bases de código completas. Un modelo con 200K tokens puede procesar ~150.000 palabras de una vez.</li>
@@ -106,24 +123,28 @@ const updated = PRICED_MODELS[0].updated
 
 <script>
   import { PRICED_MODELS, COMPANY_COLORS } from '../../data/model-pricing'
-  import { estimateTokensFromText, computeCostTable, formatUSD } from '../../lib/lab/cost'
+  import { estimateTokensFromText, computeCostTable, fitsModel, formatUSD } from '../../lib/lab/cost'
   import { debounce, INPUT_DEBOUNCE_MS } from '../../lib/lab/text-processing'
 
   const textInput = document.getElementById('ctx-text') as HTMLTextAreaElement
   const preciseToggle = document.getElementById('ctx-precise-toggle') as HTMLInputElement
   const inputTokens = document.getElementById('ctx-input-tokens') as HTMLInputElement
   const outputTokens = document.getElementById('ctx-output-tokens') as HTMLInputElement
+  const peakToggle = document.getElementById('ctx-peak-toggle') as HTMLInputElement
+  const error = document.getElementById('ctx-error') as HTMLParagraphElement
   const method = document.getElementById('ctx-method') as HTMLParagraphElement
   const tbody = document.getElementById('ctx-tbody') as HTMLTableSectionElement
 
   let mode = 'text'
   let requestVersion = 0
-  let encode: ((text: string) => number[]) | null = null
+  let counting = false
+  let encode: ((text: string, options: { disallowedSpecial: Set<string> }) => number[]) | null = null
 
   async function tokensFromText(text: string): Promise<{ count: number; method: string }> {
     if (preciseToggle.checked) {
       if (!encode) {
         method.textContent = 'Cargando tokenizador…'
+        tbody.replaceChildren()
         try {
           const mod = await import('gpt-tokenizer/encoding/o200k_base')
           encode = mod.encode
@@ -131,31 +152,59 @@ const updated = PRICED_MODELS[0].updated
           return { count: estimateTokensFromText(text), method: 'Descarga fallida: estimación caracteres ÷ 4. Desmarca y vuelve a marcar o200k_base para reintentar.' }
         }
       }
-      return { count: text.length === 0 ? 0 : encode(text).length, method: 'Referencia o200k_base; otros modelos pueden contar distinto.' }
+      try {
+        // Los tokens especiales (<|endoftext|>…) pegados por el usuario se cuentan como texto normal
+        return { count: text.length === 0 ? 0 : encode(text, { disallowedSpecial: new Set() }).length, method: 'Referencia o200k_base; otros modelos pueden contar distinto.' }
+      } catch {
+        return { count: estimateTokensFromText(text), method: 'No se pudo tokenizar este texto: estimación caracteres ÷ 4.' }
+      }
     }
     return { count: estimateTokensFromText(text), method: 'Estimación: caracteres ÷ 4' }
   }
 
   function fmtWindow(n: number): string {
-    if (n >= 1_000_000) return `${n / 1_000_000}M`
+    if (n >= 1_000_000) return `${Number((n / 1_000_000).toFixed(2))}M`
     return `${Math.round(n / 1000)}K`
   }
 
+  // Entero ≥ 0 o null. Number() admite notación científica (1e6), que parseInt leería como 1.
+  function readTokens(input: HTMLInputElement): number | null {
+    const raw = input.value.trim()
+    const value = raw === '' ? NaN : Number(raw)
+    const valid = Number.isSafeInteger(value) && value >= 0
+    input.setAttribute('aria-invalid', String(!valid))
+    return valid ? value : null
+  }
+
+  function tierLabel(row: { tier: string; model: { peak?: unknown } }): string {
+    if (row.tier === 'long') return 'tarifa de contexto largo'
+    if (row.tier === 'peak') return 'hora punta'
+    return row.model.peak ? 'hora valle' : ''
+  }
+
   function render() {
-    const inTok = Math.max(0, parseInt(inputTokens.value, 10) || 0)
-    const outTok = Math.max(0, parseInt(outputTokens.value, 10) || 0)
-    const rows = computeCostTable(PRICED_MODELS, inTok, outTok).map(row => ({
+    if (counting) return
+    const inTok = readTokens(inputTokens)
+    const outTok = readTokens(outputTokens)
+    if (inTok === null || outTok === null) {
+      error.textContent = 'Escribe un número entero de tokens, sin decimales ni signo negativo (por ejemplo, 1000 o 1e6).'
+      tbody.replaceChildren()
+      return
+    }
+    error.textContent = ''
+    const rows = computeCostTable(PRICED_MODELS, inTok, outTok, { peak: peakToggle.checked }).map(row => ({
       ...row,
       contextPct: ((inTok + outTok) / row.model.contextWindow) * 100,
-      fitsInContext: inTok + outTok <= row.model.contextWindow,
+      fitsInContext: fitsModel(row.model, inTok, outTok),
     }))
 
     tbody.replaceChildren(...rows.map(row => {
       const tr = document.createElement('tr')
       const color = COMPANY_COLORS[row.model.company] ?? '#A78BFA'
       const pct = Math.min(100, row.contextPct)
+      const tier = tierLabel(row)
       tr.innerHTML = `
-        <td><span class="ctx-dot" style="background:${color}"></span>${row.model.name}</td>
+        <td><span class="ctx-dot" style="background:${color}"></span>${row.model.name}${tier ? `<span class="ctx-tier">${tier}</span>` : ''}</td>
         <td class="num">${fmtWindow(row.model.contextWindow)}</td>
         <td class="num">${formatUSD(row.inputCost)}</td>
         <td class="num">${formatUSD(row.outputCost)}</td>
@@ -174,15 +223,17 @@ const updated = PRICED_MODELS[0].updated
     const version = ++requestVersion
     if (mode !== 'text') return
     const value = textInput.value
+    counting = true
     const result = await tokensFromText(value)
     if (version !== requestVersion || mode !== 'text' || textInput.value !== value) return
+    counting = false
     inputTokens.value = String(result.count)
     method.textContent = result.method
     render()
   }
   document.querySelectorAll<HTMLInputElement>('input[name="ctx-mode"]').forEach(control => {
     control.addEventListener('change', () => {
-      mode = control.value; requestVersion++
+      mode = control.value; requestVersion++; counting = false
       inputTokens.readOnly = mode === 'text'
       textInput.disabled = mode === 'manual'
       preciseToggle.disabled = mode === 'manual'
@@ -194,6 +245,7 @@ const updated = PRICED_MODELS[0].updated
   preciseToggle.addEventListener('change', updateText)
   inputTokens.addEventListener('input', () => { if (mode === 'manual') render() })
   outputTokens.addEventListener('input', render)
+  peakToggle.addEventListener('change', render)
 
   render()
 </script>
@@ -232,7 +284,8 @@ const updated = PRICED_MODELS[0].updated
   padding: 12px 14px;
   resize: vertical;
 }
-.ctx-textarea:focus { outline: none; border-color: #A78BFA; }
+.ctx-textarea:focus { border-color: #A78BFA; }
+.ctx-textarea:focus-visible, .ctx-number input:focus-visible { outline: 2px solid #C4B5FD; outline-offset: 2px; }
 
 .ctx-precise {
   display: flex;
@@ -257,7 +310,10 @@ const updated = PRICED_MODELS[0].updated
   font-variant-numeric: tabular-nums;
   padding: 10px 12px;
 }
-.ctx-number input:focus { outline: none; border-color: #A78BFA; }
+.ctx-number input:focus { border-color: #A78BFA; }
+.ctx-number input[aria-invalid="true"] { border-color: #F87171; }
+.ctx-error { font-size: 13px; color: #F87171; }
+.ctx-error:empty { display: none; }
 .ctx-method { font-size: 11px; color: #C8C8E0; }
 
 .ctx-table-wrap { overflow-x: auto; }
@@ -296,6 +352,7 @@ const updated = PRICED_MODELS[0].updated
   border-radius: 50%;
   margin-right: 8px;
 }
+.ctx-table :global(.ctx-tier) { display: block; margin-left: 16px; font-size: 11px; color: #FBBF24; }
 .ctx-table :global(.bar-cell) { min-width: 140px; }
 .ctx-table :global(.ctx-bar-track) {
   display: inline-block;
@@ -334,5 +391,6 @@ const updated = PRICED_MODELS[0].updated
 .ctx-ref-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #13131F; border: 1px solid #2A2A40; border-radius: 8px; margin-bottom: 16px; overflow: hidden; }
 .ctx-ref-table th { text-align: left; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #C8C8E0; padding: 10px 12px; border-bottom: 1px solid #2A2A40; }
 .ctx-ref-table td { padding: 9px 12px; border-bottom: 1px solid #1F1F33; color: #E8E8F0; font-size: 13px; }
+.ctx-ref-table a { color: #A78BFA; }
 .ctx-ref-table tr:last-child td { border-bottom: none; }
 </style>

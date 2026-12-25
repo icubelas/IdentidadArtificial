@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build:data": "node scripts/generate-knowledge-map.mjs && node scripts/generate-post-insights.mjs && node scripts/generate-editorial-radar.mjs",
+    "build:data": "node scripts/generate-knowledge-map.mjs && node scripts/generate-editorial-radar.mjs",
     "build": "npm run build:data && node scripts/copy-ort-wasm.mjs && node scripts/generate-og.mjs && astro build && node scripts/validate-build.mjs",
     "test": "node --import tsx --test tests/*.test.mjs tests/*.test.ts",
     "preview": "npm run build && wrangler dev",
@@ -29,10 +29,10 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.8",
-    "@astrojs/cloudflare": "^14.3.4",
+    "@astrojs/cloudflare": "^14.4.11",
     "@astrojs/mdx": "^7.0.8",
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "^3.7.2",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/inter": "^5.2.8",
     "@fontsource/jetbrains-mono": "^5.2.8",
     "@huggingface/transformers": "^4.3.1",
@@ -40,24 +40,26 @@
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.3.6",
+    "astro": "^7.5.3",
     "gpt-tokenizer": "^3.4.0",
     "gray-matter": "^4.0.3",
     "openai": "^6.38.0",
-    "satori": "^0.26.0",
+    "satori": "^0.33.5",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
     "yaml": "^2.8.4"
   },
   "devDependencies": {
     "tsx": "^4.22.2",
-    "wrangler": "^4.148.0"
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "yaml": "^2.8.4",
     "@qdrant/js-client-rest": {
       "undici": "^7.29.1"
     },
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "postcss-selector-parser": "6.1.6",
+    "fflate": "^0.7.5"
   }
 }

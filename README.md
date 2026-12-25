@@ -41,7 +41,6 @@ source/
 scripts/
   generate-og.mjs                      ← generador de OG images (prebuild)
   generate-knowledge-map.mjs           ← grafo semántico
-  generate-post-insights.mjs           ← lecturas por artículo
   generate-editorial-radar.mjs         ← radar editorial
   google-search-console-oauth.mjs      ← autenticación GSC
   download-search-console-report.mjs   ← informe de tráfico GSC

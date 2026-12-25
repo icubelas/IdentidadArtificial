@@ -1,17 +1,19 @@
 ---
 title: 'Genie 3: mundos interactivos de DeepMind en tiempo real'
-description: 'Genie 3 de Google DeepMind genera entornos 3D fotorrealistas a 24 fps y 720p a partir de texto. Analizamos su arquitectura, capacidades y qué lo diferencia de Genie 2.'
+description: 'Genie 3 de Google DeepMind genera mundos explorables a 24 fps y 720p a partir de texto. Qué cambia frente a Genie 2, qué límites tiene y cómo se accede.'
 pubDate: 2026-05-26
+updatedAt: 2026-12-25
 category: 'Modelos'
 tags: ['google', 'deepmind', 'genie-3', 'world-model', 'generacion-interactiva']
 generatedBy: 'claude-sonnet-4-6'
 generatedAt: '2026-05-26T10:00:00Z'
 promptBase: 'Crea un post técnico sobre Genie 3 de Google DeepMind siguiendo la guía del blog. Incluye imagen destacada descargada de la web oficial, vídeo de demostración embebido con lazy load, detalles técnicos, comparativa con versiones anteriores y links internos.'
-humanReviewed: true
+humanReviewed: false
 heroImage: '../../assets/post/genie-3-deepmind-world-model.jpg'
 sourceQuality: 'Alta'
-confidenceLevel: 'Alta'
-claimsReviewed: ['Genie 3 genera entornos a 24 fps y 720p', 'La consistencia ambiental se mantiene durante varios minutos', 'Project Genie se abrió al público el 29 de enero de 2026']
+confidenceLevel: 'Media'
+claimsReviewed: ['Genie 3 genera entornos a 24 fps y 720p', 'La consistencia ambiental se mantiene durante varios minutos', 'Project Genie se abrió el 29 de enero de 2026 a suscriptores de Google AI Ultra mayores de edad en Estados Unidos']
+correctionNote: 'La versión anterior decía que Project Genie se abrió al público general y que Genie 3 se entrenó con Google Street View. El acceso inicial se limitó a suscriptores de Google AI Ultra en Estados Unidos, y Google solo explica que Street View sirve como punto de partida de los mundos.'
 ---
 *Captura de pantalla de [Google DeepMind](https://deepmind.google).*
 
@@ -30,15 +32,15 @@ Para entender por qué esto es relevante en el contexto de los agentes de IA, va
 
 ## De Genie 2 a Genie 3: qué ha cambiado
 
-La versión anterior, Genie 2, ya era capaz de generar entornos 3D interactivos a partir de imágenes, pero tenía limitaciones claras: resolución baja, latencia alta y una consistencia ambiental que se degradaba en segundos. Genie 3 resuelve los tres problemas:
+La versión anterior, Genie 2, ya era capaz de generar entornos 3D interactivos a partir de imágenes, aunque [su presentación](https://deepmind.google/discover/blog/genie-2-a-large-scale-foundation-world-model/) mostraba muestras generadas sin interacción en tiempo real. Una versión reducida sí la permitía, con menos calidad. Estas son las diferencias que documenta DeepMind:
 
 | Característica | Genie 2 | Genie 3 |
 |---|---|---|
-| Resolución | Baja (sub-HD) | 720p |
-| Fotogramas por segundo | Variable, con lag | 24 fps estables |
-| Consistencia ambiental | Segundos | Varios minutos |
-| Entrada | Imagen | Texto o imagen |
-| Memoria de interacción | Muy limitada | ~1 minuto |
+| Resolución | No indicada en su presentación | 720p |
+| Tiempo real | Solo una versión reducida, con menos calidad | Sí, a 24 fps |
+| Consistencia ambiental | Hasta un minuto; la mayoría de ejemplos, 10-20 segundos | Varios minutos |
+| Entrada | Imagen | Texto |
+| Memoria visual | Recuerda zonas fuera de plano, sin duración indicada | Cerca de un minuto |
 
 El salto más significativo es la entrada por texto. En Genie 2 necesitabas una imagen de referencia para generar el entorno. Genie 3 puede partir de una descripción como "un bosque de secuoyas al amanecer con niebla baja" y construir un mundo explorable desde cero.
 
@@ -52,9 +54,9 @@ Genie 3 modela fenómenos físicos naturales con un nivel de detalle que va más
 
 Una de las funcionalidades más novedosas es la capacidad de modificar el entorno mediante texto mientras se está explorando. Puedes escribir "empieza a llover" o "aparece una tormenta de arena" y el modelo recalcula el estado del entorno en tiempo real para reflejar ese cambio sin interrumpir la interacción. Es una forma de control generativo sobre el estado del mundo que no existía en versiones anteriores.
 
-### Entrenamiento sobre Google Street View
+### Lugares reales con Street View
 
-Parte del corpus de entrenamiento de Genie 3 incluye datos de **Google Street View**, lo que explica su capacidad para simular ubicaciones reales con cierto grado de fidelidad geográfica. Sin embargo, el propio equipo de DeepMind reconoce que la precisión geográfica es imperfecta, especialmente en ubicaciones menos representadas en los datos de entrenamiento.
+El 19 de mayo de 2026 Google añadió a Project Genie la posibilidad de [partir de imágenes de Street View](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie-expands/) de lugares de Estados Unidos. Las imágenes sirven de referencia para el punto inicial y el modelo genera el resto. En la presentación de Genie 3, DeepMind ya advertía de que no reproduce los lugares reales con precisión geográfica perfecta.
 
 ## El vídeo de demostración oficial
 
@@ -70,13 +72,15 @@ DeepMind no oculta los puntos débiles del modelo. Las limitaciones documentadas
 - **Interacciones multiagente**: Genie 3 no está diseñado para simular múltiples agentes interactuando simultáneamente en el mismo entorno.
 - **Renderizado de texto**: los textos dentro del entorno generado tienden a ser ilegibles o incorrectos, un problema común en modelos de generación visual.
 - **Duración máxima**: la sesión de interacción continua se limita a "varios minutos", no a horas. La coherencia del entorno no se mantiene de forma indefinida.
-- **Precisión geográfica**: las simulaciones de lugares reales tienen errores notables en ubicaciones con poca representación en los datos de entrenamiento.
+- **Precisión geográfica**: las simulaciones de lugares reales no son exactas.
 
-Estas limitaciones son relevantes si se piensa en Genie 3 como base para entrenar agentes embodied. La relación entre la complejidad del entorno simulado y la capacidad de generalización de los agentes que se entrenan en él sigue siendo un problema abierto, similar al que enfrenta cualquier arquitectura de [recuperación aumentada por recuperación aplicada a contextos dinámicos](/que-es-rag-generacion-aumentada-por-recuperacion/).
+Estas limitaciones son relevantes si se piensa en Genie 3 como base para entrenar agentes embodied. La relación entre la complejidad del entorno simulado y la capacidad de generalización de los agentes que se entrenan en él sigue siendo un problema abierto.
 
 ## Acceso y disponibilidad
 
-En el momento del anuncio (agosto de 2025), Genie 3 estaba disponible en **preview limitada** para investigadores académicos y creadores seleccionados. El 29 de enero de 2026, Google abrió **Project Genie** al público general a través de [labs.google/projectgenie](https://labs.google/projectgenie), aunque con restricciones de uso y tiempos de espera en horas de alta demanda.
+En el momento del anuncio (agosto de 2025), Genie 3 estaba disponible en **preview limitada** para investigadores académicos y creadores seleccionados. El 29 de enero de 2026, Google abrió [Project Genie](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/) a suscriptores de Google AI Ultra mayores de 18 años en Estados Unidos, con generaciones de hasta 60 segundos. Los eventos por texto descritos más arriba no estaban incluidos. En mayo de 2026 anunció la extensión a suscriptores de Ultra de todo el mundo.
+
+El 18 de noviembre de 2026 llegó [Genie 4](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/) a Project Genie para esos mismos suscriptores. Genie 3 sigue disponible, con generaciones de hasta tres minutos.
 
 DeepMind ha publicado también una guía de prompts específica para el modelo en `/models/genie/prompt-guide/`, algo inusual que refleja hasta qué punto la calidad del entorno generado depende de cómo se formula la descripción inicial. La especificidad, el estilo visual de referencia y el nivel de detalle del prompt tienen un impacto directo en la coherencia del mundo resultante.
 
@@ -88,10 +92,14 @@ El lanzamiento de Genie 3 marca un punto de inflexión en la taxonomía de los s
 
 Esto tiene implicaciones directas para el entrenamiento de agentes embodied —sistemas que aprenden a actuar en el mundo físico— porque elimina la necesidad de construir simuladores a mano. Un agente puede aprender a navegar entornos fotorrealistas generados por texto antes de desplegarse en el mundo real.
 
-El modelo también establece un nuevo estándar de comparación para los competidores. Sistemas como GameNGen, que fue pionero en la generación de juegos mediante redes neuronales, quedan superados en resolución, latencia y flexibilidad de entrada. La pregunta ahora no es si los modelos de mundo son viables, sino a qué velocidad van a integrarse en los flujos de trabajo de desarrollo de agentes y simulación.
+El modelo también establece un nuevo estándar de comparación para los competidores. La pregunta ahora no es si los modelos de mundo son viables, sino a qué velocidad van a integrarse en los flujos de trabajo de desarrollo de agentes y simulación.
 
-Sources:
+Fuentes:
 - [Genie 3 — Google DeepMind](https://deepmind.google/models/genie/)
 - [Genie 3: A new frontier for world models — Google DeepMind Blog](https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/)
 - [Genie 3: Creating dynamic worlds that you can navigate in real-time — YouTube](https://www.youtube.com/watch?v=PDKhUknuQDg)
+- [Genie 2: A large-scale foundation world model — Google DeepMind](https://deepmind.google/discover/blog/genie-2-a-large-scale-foundation-world-model/)
+- [Project Genie — Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/)
+- [Project Genie expands — Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie-expands/)
+- [Genie 4 en Project Genie — Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/)
 - [Project Genie — Google Labs](https://labs.google/projectgenie)

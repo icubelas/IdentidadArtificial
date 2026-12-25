@@ -34,6 +34,14 @@ export const SYNTHETIC_LOGITS: TokenLogit[] = [
   { token: 'cuántico', logit: -2.2 },
 ]
 
+// Medidas del gráfico en unidades del viewBox. En pantallas estrechas el viewBox se acerca
+// al ancho real para que el texto no se reduzca al escalar.
+export function chartLayout(narrow: boolean): { width: number; labelWidth: number; barMax: number } {
+  const width = narrow ? 320 : 720
+  const labelWidth = narrow ? 104 : 120
+  return { width, labelWidth, barMax: width - labelWidth - (narrow ? 56 : 70) }
+}
+
 // Softmax con temperatura. temperature <= 0 colapsa a argmax (greedy).
 export function softmaxWithTemperature(logits: TokenLogit[], temperature: number): TokenProb[] {
   if (logits.length === 0) return []

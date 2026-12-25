@@ -1,14 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import ts from 'typescript'
 
 import {
   buildKnowledgeMap,
   extractEntities,
 } from '../scripts/generate-knowledge-map.mjs'
-import {
-  buildPostInsights,
-  extractGlossary,
-} from '../scripts/generate-post-insights.mjs'
 import {
   buildEditorialRadar,
 } from '../scripts/generate-editorial-radar.mjs'
@@ -52,22 +50,6 @@ test('buildKnowledgeMap creates article, concept and category nodes with weighte
   assert.ok(map.relatedByPost['que-es-rag'].some(item => item.slug === 'agentes-ia'))
 })
 
-test('buildPostInsights derives summaries, key points, and glossary without external services', () => {
-  const insights = buildPostInsights(posts)
-
-  assert.equal(Object.keys(insights).length, 2)
-  assert.ok(insights['que-es-rag'].executiveSummary.includes('RAG'))
-  assert.ok(insights['que-es-rag'].keyPoints.length >= 3)
-  assert.ok(insights['que-es-rag'].glossary.some(item => item.term === 'RAG'))
-  assert.equal('faqs' in insights['que-es-rag'], false)
-})
-
-test('extractGlossary returns only concepts present in the post', () => {
-  const glossary = extractGlossary('Los embeddings alimentan una base vectorial para un sistema RAG.')
-
-  assert.deepEqual(glossary.map(item => item.term), ['RAG', 'Embeddings', 'Base vectorial'])
-})
-
 test('buildEditorialRadar proposes visible topic gaps from missing core concepts', () => {
   const radar = buildEditorialRadar(posts)
 
@@ -75,4 +57,17 @@ test('buildEditorialRadar proposes visible topic gaps from missing core concepts
   assert.ok(radar.topics.length >= 3)
   assert.ok(radar.topics.some(topic => topic.topic.includes('evaluación')))
   assert.ok(radar.signals.some(signal => signal.label === 'Cobertura actual'))
+})
+
+function dossierLevels(props) {
+  const source = readFileSync('source/components/GenerationDossier.astro', 'utf8').split('---')[1]
+  const run = new Function('Astro', `${ts.transpile(source, { target: ts.ScriptTarget.ES2022 })}\nreturn { sourceQuality, confidenceLevel }`)
+  return run({ props: { generatedAt: new Date('2026-12-25'), ...props } })
+}
+
+test('the dossier never shows Alta without human review', () => {
+  const declared = { sourceQuality: 'Alta', confidenceLevel: 'Alta' }
+  assert.deepEqual(dossierLevels({ humanReviewed: false, ...declared }), { sourceQuality: 'Media', confidenceLevel: 'Media' })
+  assert.deepEqual(dossierLevels({ humanReviewed: true, ...declared }), declared)
+  assert.deepEqual(dossierLevels({ humanReviewed: false, sourceQuality: 'Baja' }), { sourceQuality: 'Baja', confidenceLevel: 'Baja' })
 })

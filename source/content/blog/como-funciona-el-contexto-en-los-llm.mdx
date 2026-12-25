@@ -1,7 +1,8 @@
 ---
 title: 'Cómo funciona el contexto en un LLM'
-description: La ventana de contexto es el concepto más importante para entender qué pueden y qué no pueden hacer los LLMs. Aquí está explicado sin rodeos.
+description: 'La ventana de contexto es el texto que un modelo de lenguaje tiene delante al responder. Qué cabe en ella, por qué parece olvidar y cómo aprovecharla mejor.'
 pubDate: 2026-04-19
+updatedAt: 2026-12-25
 category: Conceptos
 tags:
   - llm
@@ -10,54 +11,77 @@ tags:
 generatedBy: claude-sonnet-4-6
 generatedAt: 2026-04-19T09:00:00Z
 promptBase: "Explica el concepto de ventana de contexto en los LLMs: qué son los tokens, cómo afecta al comportamiento del modelo y cuáles son las limitaciones prácticas."
-humanReviewed: true
+humanReviewed: false
 heroImage: ../../assets/post/contexto-llm-hero.png
+correctionNote: 'La versión anterior daba por hecho que los mensajes antiguos siempre desaparecen de la ventana y aplicaba una conversión fija entre tokens y palabras. Se han matizado ambos puntos y se han añadido fuentes.'
+sourceQuality: 'Alta'
+confidenceLevel: 'Media'
 ---
 *Imagen generada con IA.*
 
 
-Cuando hablas con un modelo de lenguaje, no hablas con algo que tiene memoria. Hablas con algo que lee una lista muy larga cada vez que responde.
+Un modelo de lenguaje no guarda por sí mismo lo que le contaste hace un rato. En cada respuesta trabaja con el texto de la conversación, junto con las instrucciones y los documentos que haya añadido la aplicación. Ese conjunto es el contexto, y el espacio máximo que puede ocupar se llama ventana de contexto.
 
-Esa lista es el contexto.
+## Tokens: la unidad de medida
 
-## Tokens, no palabras
+Los modelos trocean el texto en tokens, fragmentos que pueden ser una palabra entera, parte de ella o un signo de puntuación. Para el inglés, OpenAI da una [regla aproximada](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them): un token equivale a unos cuatro caracteres, o a tres cuartas partes de una palabra. La misma página avisa de que la relación cambia en otros idiomas.
 
-Los modelos no procesan texto como tú y yo. Procesan tokens: fragmentos de texto que pueden ser una palabra completa, parte de una palabra, o un signo de puntuación. En español, una palabra suele ser 1-3 tokens.
+Un ejemplo que puedes repetir en el [tokenizador del laboratorio](/laboratorio/tokenizador/), que usa la codificación `o200k_base` de OpenAI:
 
-Por qué importa: el límite de los modelos se mide en tokens, no en palabras ni en caracteres. Un modelo con 200.000 tokens de contexto puede procesar aproximadamente 150.000 palabras de una vez.
+| Frase | Palabras | Tokens |
+|---|---:|---:|
+| La ventana de contexto limita cuánto texto puede leer el modelo de una vez. | 14 | 15 |
+| El esternocleidomastoideo es un músculo del cuello. | 7 | 15 |
 
-Si quieres verlo en acción, en el [tokenizador interactivo del laboratorio](/laboratorio/tokenizador/) puedes escribir cualquier texto y observar en tiempo real cómo se trocea en tokens.
+La segunda frase tiene la mitad de palabras y ocupa lo mismo, porque un término poco frecuente se rompe en varios trozos. Otro modelo, con otro tokenizador, puede dar un recuento distinto.
 
-## La ventana de contexto
+## Qué entra en la ventana
 
-Todo lo que el modelo "ve" al generar una respuesta está en su ventana de contexto: el historial de la conversación, las instrucciones del sistema, los documentos adjuntos, y la respuesta que está generando en este momento.
+La [documentación de Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) la compara con una memoria de trabajo e incluye en ella:
 
-Lo que no está en la ventana, no existe para el modelo. No hay excepciones.
+- las instrucciones del sistema, que escribe quien diseña la aplicación;
+- todos los mensajes anteriores;
+- los documentos, las imágenes y los resultados de las herramientas;
+- la definición de esas herramientas;
+- la respuesta que se está generando, incluido el razonamiento previo si el modelo lo usa.
 
-Esto tiene consecuencias directas:
+Todo compite por el mismo espacio. Si un documento ocupa casi toda la ventana, queda poco sitio para la conversación y para la respuesta.
 
-- **Al principio de una conversación larga**, el modelo tiene acceso a todo lo que has dicho.
-- **Al final de una conversación muy larga**, los mensajes más antiguos desaparecen del contexto para hacer sitio a los nuevos.
-- **Si le das un documento largo**, ese documento compite por espacio con el resto de la conversación.
+El tamaño depende del modelo y cambia a menudo. A 25 de diciembre de 2026, esa misma página indica que la mayoría de los modelos Claude admite un millón de tokens y que otros se quedan en 200.000. Para comparar varios modelos y ver qué porcentaje ocuparía un texto tuyo está la [calculadora de contexto y costes](/laboratorio/calculadora-contexto/). Comprueba siempre la fecha de sus datos.
 
-## ¿Por qué los modelos "olvidan"?
+## ¿Por qué parece que olvida?
 
-No es que olviden en el sentido humano. Es que el texto simplemente ya no está en la ventana. Si has tenido una conversación de dos horas con un modelo y de repente parece que no recuerda lo que dijiste al principio, es porque literalmente ya no lo está leyendo.
+Puede haber tres causas distintas:
 
-Los sistemas que parecen tener buena memoria usan técnicas externas: bases de datos vectoriales, resúmenes automáticos, recuperación por similitud. El modelo en sí no recuerda nada entre sesiones.
+1. **El mensaje ya no está.** Algunas aplicaciones de chat descartan lo más antiguo cuando se acaba el espacio.
+2. **Está resumido.** Otras condensan la parte inicial de la conversación para poder seguir. El resumen conserva las líneas generales y puede perder un detalle que para ti era importante.
+3. **Está, pero el modelo no lo aprovecha.** Tener un dato en la ventana no garantiza que lo use.
 
-## Implicaciones prácticas
+Lo que ocurre al llenarse varía según el producto. En la API de Claude, por ejemplo, una entrada que supera la ventana devuelve un error.
 
-Para usar bien un modelo de lenguaje, necesitas pensar en términos de contexto:
+## Más contexto no siempre da mejores respuestas
 
-- Las instrucciones importantes van al principio o al final, no en el medio.
-- Si la conversación es larga, resume periódicamente o empieza una nueva.
-- Los documentos largos reducen el espacio disponible para razonar.
+El trabajo [Lost in the Middle](https://arxiv.org/abs/2307.03172), de 2023, colocó la información necesaria en distintos puntos de textos largos. Los modelos evaluados solían acertar más cuando estaba al principio o al final, y empeoraban cuando quedaba en el medio. Son modelos de hace años y el efecto exacto no tiene por qué repetirse en los actuales.
 
-El contexto no es una limitación técnica que vayan a resolver pronto. Es una consecuencia de cómo funcionan los transformers. Aprender a manejarlo es parte de saber usar estas herramientas.
+El problema general sigue reconocido. Anthropic explica que la precisión y la capacidad de recordar se degradan al crecer el número de tokens, y lo llama *context rot*. Por eso recomienda cuidar qué se incluye, además de cuánto cabe.
 
-Esa gestión del contexto es, de hecho, la base técnica de una disciplina más amplia: [el loop engineering](/prompt-engineering-vs-loop-engineering/) diseña sistemas completos de acción-observación-corrección alrededor de esta misma ventana limitada, en vez de optimizar un único prompt.
+## ¿Y la memoria entre conversaciones?
 
-¿Quieres ponerle números? La [calculadora de contexto y costes del laboratorio](/laboratorio/calculadora-contexto/) compara cuánto ocupa y cuesta tu texto en los principales modelos actuales.
+Cuando un asistente recuerda tu profesión de una semana a otra, el modelo no se ha vuelto a entrenar con ese dato. La aplicación lo guardó en otro lugar y lo coloca de nuevo en el contexto. Una idea parecida permite consultar miles de documentos: un buscador localiza los fragmentos útiles y solo esos llegan al modelo. Así funciona [RAG](/que-es-rag-generacion-aumentada-por-recuperacion/).
 
-Para ver cómo un LLM elige el siguiente token a partir de esa distribución de probabilidad —y qué efecto tienen temperatura, top-k y top-p en esa elección—, hay una demostración interactiva en el [simulador de temperatura y sampling del laboratorio](/laboratorio/sampling/).
+## Cómo aprovecharlo
+
+- **Una conversación por tema.** Al cambiar de asunto, abre otra para no arrastrar texto que ya no sirve.
+- **Adjunta lo necesario.** Si la duda es sobre un capítulo, no hace falta el libro entero.
+- **Coloca bien lo importante.** Con documentos largos, escribe la petición al principio o al final, y repite las condiciones que no se pueden perder.
+- **Pide un resumen antes de seguir.** Revísalo, corrígelo y úsalo para empezar una conversación nueva.
+- **Pide la cita exacta.** Si el modelo dice que algo está en tu documento, que copie el fragmento y compruébalo.
+
+En sistemas que trabajan durante horas, decidir qué entra y qué sale del contexto forma parte del diseño, como explica el artículo sobre [loop engineering](/prompt-engineering-vs-loop-engineering/). Y si quieres ver qué ocurre después, cuando el modelo elige cada token de la respuesta, prueba el [simulador de temperatura y sampling](/laboratorio/sampling/).
+
+## Fuentes
+
+- [Context windows — documentación de Claude](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Effective context engineering for AI agents — Anthropic](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [What are tokens and how to count them? — OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
+- [Lost in the Middle: How Language Models Use Long Contexts — arXiv](https://arxiv.org/abs/2307.03172)

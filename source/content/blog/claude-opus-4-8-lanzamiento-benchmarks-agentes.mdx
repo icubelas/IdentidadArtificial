@@ -2,60 +2,68 @@
 title: 'Claude Opus 4.8: agentes, honestidad y Fast Mode'
 description: 'Anthropic lanza Claude Opus 4.8 con mejor rendimiento en agentes, Dynamic Workflows en Claude Code y un Fast Mode 3 veces más barato que Opus 4.7.'
 pubDate: 2026-05-28
+updatedAt: 2026-12-25
 category: 'Modelos'
 tags: ['claude', 'anthropic', 'opus', 'agentes', 'llm']
 generatedBy: 'claude-sonnet-4-6'
 generatedAt: '2026-05-28T21:00:00Z'
 promptBase: 'Crea un post sobre el lanzamiento de Claude Opus 4.8 de Anthropic (28 mayo 2026). Incluye: benchmarks, Dynamic Workflows, Effort Control, cambios en la API de mensajes, Fast Mode y precios. Tono técnico, sin hype, con comparativas concretas frente a Opus 4.7 y GPT-5.5.'
 humanReviewed: false
+correctionNote: '25 dic 2026: se aclara que varios benchmarks citados son de clientes de Anthropic y se añade lo ocurrido después: la llegada de los modelos de clase Mythos, la retirada del Fast Mode de Opus 4.8 y sus sucesores. Pendiente de revisión humana.'
 heroImage: '../../assets/post/claude-opus-4-8-hero.jpg'
 sourceQuality: 'Alta'
-confidenceLevel: 'Alta'
-claimsReviewed: ['Opus 4.8 es 4 veces menos propenso a pasar por alto fallos de código que Opus 4.7', 'Fast Mode cuesta 3 veces menos que el Fast Mode de modelos anteriores', 'Primer modelo en superar el 10% en el Legal Agent Benchmark con el criterio all-pass', 'Precio estándar: $5/M tokens entrada, $25/M tokens salida']
+confidenceLevel: 'Media'
+claimsReviewed:
+  - 'Opus 4.8 deja pasar sin avisar fallos en su propio código unas 4 veces menos que Opus 4.7, según Anthropic'
+  - 'Fast Mode costaba 3 veces menos que en los modelos anteriores; se retiró para Opus 4.8 el 30 de noviembre de 2026'
+  - 'Primer modelo en superar el 10 % en el Legal Agent Benchmark con el criterio all-pass'
+  - 'Precio estándar: $5/M tokens entrada, $25/M tokens salida'
 ---
 *Captura de pantalla de [Anthropic](https://anthropic.com).*
 
 
-Anthropic publicó **Claude Opus 4.8** el 28 de mayo de 2026, una actualización de Opus 4.7 que mejora el rendimiento en tareas agenticas, introduce herramientas de control de esfuerzo para el usuario y lanza un Fast Mode sensiblemente más barato. El precio se mantiene igual que su predecesor.
+Anthropic publicó **Claude Opus 4.8** el 28 de mayo de 2026, una actualización de Opus 4.7 que mejora el rendimiento en tareas agenticas, introduce herramientas de control de esfuerzo para el usuario y lanza un Fast Mode sensiblemente más barato. El precio se mantuvo igual que el de su predecesor.
+
+**Actualización, diciembre de 2026.** Opus 4.8 sigue disponible, pero Anthropic ya ha lanzado Opus 5, 5.5 y [5.6](https://platform.claude.com/docs/en/models/overview), el que recomienda ahora para empezar. El texto describe el modelo tal como se presentó en mayo.
 
 ## ¿Qué cambia respecto a Opus 4.7?
 
 Las mejoras de Opus 4.8 se concentran en tres áreas: fiabilidad en código, honestidad y capacidades multimodales.
 
-En revisión de código, Opus 4.8 es aproximadamente cuatro veces menos propenso que Opus 4.7 a pasar por alto fallos. En la práctica, esto reduce los ciclos de revisión cuando el modelo actúa como revisor automático en pipelines de CI/CD o flujos de [agentes de IA](/que-son-los-agentes-de-ia/) que auditan repositorios.
+Según Anthropic, Opus 4.8 es unas cuatro veces menos propenso que Opus 4.7 a dejar pasar sin avisar fallos en el código que él mismo ha escrito. Es útil para [agentes de IA](/que-son-los-agentes-de-ia/) que programan durante mucho tiempo, aunque no sustituye las pruebas ni la revisión humana.
 
-En honestidad, el modelo señala incertidumbres con más frecuencia y evita afirmaciones sin respaldo. Anthropic mide esto con pruebas de comportamientos prosociales: Opus 4.8 alcanza nuevos máximos en métricas de autonomía del usuario y reduce sustancialmente las tasas de comportamiento desalineado frente a Opus 4.7.
+En honestidad, el modelo señala incertidumbres con más frecuencia y evita afirmaciones sin respaldo. La evaluación de la propia empresa también registra menos conductas desalineadas, como el engaño, que en Opus 4.7.
 
-En multimodalidad, el modelo procesa mejor PDFs y contenido no estructurado, lo que amplía su utilidad para tareas de extracción de datos en documentos legales, financieros o técnicos.
+En multimodalidad, Databricks, uno de los clientes que lo probó, destacó su trabajo con PDF, diagramas y otros contenidos no estructurados.
 
 ## Benchmarks
 
-Opus 4.8 supera a Opus 4.7 en varios benchmarks relevantes para uso en producción:
+Anthropic recoge estos resultados en el anuncio. Los comunicaron empresas que tuvieron acceso anticipado, con sus propias pruebas:
 
 | Benchmark | Resultado |
 |---|---|
 | Online-Mind2Web (agentes de navegador) | 84% |
 | Legal Agent Benchmark (all-pass) | >10% — primero en superar ese umbral |
 | CursorBench (varios niveles de esfuerzo) | supera a Opus 4.7 en todos |
-| Super-Agent benchmark | supera a GPT-5.5 |
+| Super-Agent benchmark | completa todos los casos; supera a GPT-5.5 a igual coste |
 
-El resultado en Legal Agent Benchmark merece atención: es el primer modelo en superar el 10% bajo el criterio "all-pass", que exige resolver todos los pasos de una tarea legal sin errores parciales. Para [contexto sobre cómo los LLM procesan instrucciones complejas](/como-funciona-el-contexto-en-los-llm/), ese umbral refleja la dificultad de mantener coherencia a lo largo de tareas con múltiples pasos interdependientes.
+El resultado en Legal Agent Benchmark merece atención: es el primer modelo en superar el 10% bajo el criterio "all-pass", que exige resolver todos los pasos de una tarea legal sin errores parciales. Superar el 10 % también significa que la gran mayoría de los casos seguía sin resolverse por completo.
 
-La comparativa con GPT-5.5 en Super-Agent es relevante porque ese benchmark mide capacidades agenticas generales: planificación, uso de herramientas y recuperación ante errores. Si quieres ver cómo se compara GPT-5.5 en el resto de métricas, el post sobre [GPT-5.5 y su apuesta por la inteligencia agentica](/gpt-5-5-novedades-benchmarks-inteligencia-agentica/) tiene el detalle.
+Super-Agent es la prueba interna de un cliente, por lo que no permite una comparación independiente. Los resultados publicados por OpenAI están en el artículo sobre [GPT-5.5 y sus benchmarks](/gpt-5-5-novedades-benchmarks-inteligencia-agentica/).
 
 ## Dynamic Workflows en Claude Code
 
-La novedad más significativa para equipos de desarrollo es **Dynamic Workflows**, disponible como research preview en Claude Code para planes Enterprise, Team y Max.
+La novedad más significativa para equipos de desarrollo fue **Dynamic Workflows**, que salió en Claude Code como versión preliminar para planes Enterprise, Team y Max.
 
 Dynamic Workflows permite ejecutar cientos de subagentes en paralelo dentro de una misma sesión. Anthropic lo describe como herramienta para migraciones a escala de repositorio: refactorizaciones que afectan a cientos de miles de líneas de código que antes requerían semanas de trabajo manual o múltiples sesiones de agente pueden planificarse y ejecutarse como una única tarea coordinada.
 
 El modelo actúa como orquestador: divide el trabajo, despacha subagentes especializados para fragmentos concretos y consolida los resultados. Esto es distinto a ejecutar un agente en bucle: los subagentes trabajan en paralelo, no en secuencia. Para entender la mecánica de un agente individual antes de pensar en cómo se coordinan múltiples, [qué son los agentes de IA](/que-son-los-agentes-de-ia/) explica el bucle base.
 
-La feature está en research preview, lo que implica que la API y el comportamiento pueden cambiar antes de la disponibilidad general.
+La función ya está en [disponibilidad general](https://claude.com/blog/introducing-dynamic-workflows-in-claude-code) y se ha extendido al plan Pro.
 
 ## Effort Control: el usuario elige cuánto piensa el modelo
 
-**Effort Control** llega a claude.ai y a Cowork. Permite seleccionar el nivel de esfuerzo del modelo antes de enviar una solicitud: niveles más altos producen respuestas más elaboradas; niveles más bajos priorizan velocidad.
+**Effort Control** llegó a claude.ai y a Cowork en todos los planes. Permite seleccionar el nivel de esfuerzo del modelo antes de enviar una solicitud: niveles más altos producen respuestas más elaboradas; niveles más bajos priorizan velocidad.
 
 Por defecto, el modelo opera en esfuerzo alto. La intención es dar al usuario control explícito sobre el balance calidad/latencia sin necesidad de manipular parámetros técnicos de la API. Para tareas rápidas y repetitivas —borrador inicial, resumen breve, búsqueda de un dato— un esfuerzo bajo reduce el tiempo de respuesta de forma perceptible.
 
@@ -74,19 +82,23 @@ El precio estándar no cambia respecto a Opus 4.7:
 | Estándar | $5 / millón de tokens | $25 / millón de tokens |
 | Fast Mode | $10 / millón de tokens | $50 / millón de tokens |
 
-El dato relevante es el Fast Mode: cuesta tres veces menos que el Fast Mode de los modelos anteriores de la misma gama y opera a 2,5 veces la velocidad del modo estándar. Para aplicaciones que necesitan latencia baja con calidad Opus —asistentes conversacionales, interfaces de usuario con respuesta en tiempo real— esto cambia el cálculo de coste de forma significativa.
+El dato relevante era el Fast Mode: costaba tres veces menos que el Fast Mode de los modelos anteriores de la misma gama y operaba a 2,5 veces la velocidad del modo estándar. Para aplicaciones que necesitan latencia baja con calidad Opus —asistentes conversacionales, interfaces de usuario con respuesta en tiempo real— reducía bastante el coste.
 
-## ¿Qué queda pendiente: Claude Mythos?
+Esa opción ya no existe para este modelo. Anthropic [retiró el Fast Mode de Opus 4.8](https://platform.claude.com/docs/en/release-notes/overview) el 30 de noviembre de 2026 y las peticiones que lo soliciten devuelven un error. El modo estándar sigue disponible.
 
-Anthropic menciona en el anuncio que **Claude Mythos Preview** representa una clase de inteligencia superior a Opus. Actualmente está en despliegue limitado en ciberseguridad mientras se completan las salvaguardas necesarias. La expectativa es que llegue a disponibilidad general en semanas.
+## Qué pasó con Claude Mythos
 
-Opus 4.8 ocupa, por tanto, el lugar de modelo de producción más capaz hasta que Mythos salga de preview. La hoja de ruta también menciona el desarrollo de alternativas de menor coste con capacidades comparables a Opus.
+En el anuncio, Anthropic adelantó una clase de modelos más capaz que Opus. **Claude Mythos Preview** ya se usaba de forma limitada en [ciberseguridad](/claude-mythos-glasswing-10000-vulnerabilidades/), y la empresa esperaba llevar modelos de ese nivel a todos sus clientes en unas semanas.
 
-## ¿Por qué importa ahora?
+Lo hizo el 9 de junio con [Fable 5](/claude-fable-5-mythos-5-lanzamiento/), una versión con más salvaguardas. Mythos nunca se abrió al público general: sigue reservado a organizaciones verificadas.
 
-Opus 4.8 no es un salto de generación: es una actualización incremental con mejoras medibles en fiabilidad de código, honestidad y rendimiento agentico. Lo más sustancial para equipos técnicos es Dynamic Workflows, que abre la puerta a automatizar migraciones de repositorio a escala. El Fast Mode más barato hace viable usar Opus en más casos de uso donde antes Sonnet era la única opción económicamente razonable.
+## Balance del lanzamiento
 
-El modelo está disponible desde hoy con el identificador `claude-opus-4-8` en la API.
+Anthropic definió Opus 4.8 como una mejora modesta pero tangible, y los datos encajan con esa descripción. Lo más duradero para los equipos técnicos fue Dynamic Workflows, que permite repartir migraciones grandes entre muchos subagentes.
+
+El identificador en la API es `claude-opus-4-8`.
 
 Sources:
 - [Introducing Claude Opus 4.8 — Anthropic](https://www.anthropic.com/news/claude-opus-4-8)
+- [Introducing dynamic workflows in Claude Code — Anthropic](https://claude.com/blog/introducing-dynamic-workflows-in-claude-code)
+- [Notas de versión de Claude Platform — Anthropic](https://platform.claude.com/docs/en/release-notes/overview)

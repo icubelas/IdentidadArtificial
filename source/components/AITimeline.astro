@@ -1,32 +1,23 @@
 ---
-import { AI_MODELS, COMPANIES, AXIS_START, AXIS_END, toPct } from '../data/ai-models'
+import { AI_MODELS, COMPANIES, AXIS_START, AXIS_END, packRows, toPct } from '../data/ai-models'
 
 const yearCount = AXIS_END - AXIS_START
 const years = Array.from({ length: yearCount + 1 }, (_, i) => AXIS_START + i)
 
-// WCAG 2.5.8: two 24px dots 12px apart horizontally need ≥21px vertical separation
-// so their 24px safe-area circles don't intersect: sqrt(12²+21²) ≈ 24.2px.
-// We split the offset symmetrically (±11px each) and need lane height ≥ 50px.
-const STAGGER_THRESHOLD_PCT = 3.5
-const STAGGER_OFFSET_PX = 12
+// WCAG 2.5.8: botones de 24px que nunca se solapan. Con el carril en su ancho mínimo
+// (640px), dos puntos de la misma fila distan al menos 26px; si no caben, bajan de fila.
+const DOT_PITCH_PX = 26
+const MIN_TRACK_PX = 640
+const MIN_GAP_PCT = (DOT_PITCH_PX / MIN_TRACK_PX) * 100
+const LANE_PADDING_PX = 12
 
 const modelsByCompany = Object.fromEntries(
   COMPANIES.map(co => {
     const models = AI_MODELS.filter(m => m.company === co)
       .sort((a, b) => a.dateValue - b.dateValue)
 
-    // Bidirectional stagger: when two adjacent dots are too close, push the
-    // earlier one DOWN (+offset) and the later one UP (-offset), so both move
-    // away from the centre and together satisfy the 24px safe-area requirement.
-    const offsets = new Array<number>(models.length).fill(0)
-    for (let i = 0; i < models.length - 1; i++) {
-      const gap = toPct(models[i + 1].dateValue) - toPct(models[i].dateValue)
-      if (gap < STAGGER_THRESHOLD_PCT) {
-        offsets[i]     = offsets[i] !== 0 ? offsets[i] : +STAGGER_OFFSET_PX
-        offsets[i + 1] = -STAGGER_OFFSET_PX
-      }
-    }
-    return [co, models.map((m, i) => ({ ...m, topOffset: offsets[i] }))]
+    const rows = packRows(models.map(m => toPct(m.dateValue)), MIN_GAP_PCT)
+    return [co, models.map((m, i) => ({ ...m, row: rows[i] }))]
   })
 )
 ---
@@ -43,7 +34,7 @@ const modelsByCompany = Object.fromEntries(
           <div class="year-axis">
             <div class="axis-spacer"></div>
             <div class="axis-ticks">
-              {years.map(y => <span class="year-tick">{y}</span>)}
+              {years.map(y => <span class="year-tick" style={`left: ${toPct(y)}%`}>{y}</span>)}
             </div>
           </div>
 
@@ -51,14 +42,15 @@ const modelsByCompany = Object.fromEntries(
             const models = modelsByCompany[company]
             if (!models.length) return null
             const color = models[0].color
+            const rowCount = Math.max(...models.map(m => m.row)) + 1
             return (
               <div class="lane">
                 <div class="lane-name" style={`color: ${color}`}>{company}</div>
-                <div class="lane-track">
+                <div class="lane-track" style={`height: ${rowCount * DOT_PITCH_PX + LANE_PADDING_PX}px`}>
                   {models.map(model => (
                     <button
                       class="dot"
-                      style={`left: ${toPct(model.dateValue)}%; background: ${color}; top: calc(50% + ${model.topOffset}px)`}
+                      style={`left: ${toPct(model.dateValue)}%; background: ${color}; top: ${LANE_PADDING_PX / 2 + (model.row + 0.5) * DOT_PITCH_PX}px`}
                       data-name={model.name}
                       data-date={model.date}
                       data-desc={model.description}
@@ -169,7 +161,7 @@ const modelsByCompany = Object.fromEntries(
 .tl-wrap::after {
   content: '';
   position: absolute;
-  right: 0; top: 0; bottom: 0; width: 56px;
+  right: 0; top: 0; bottom: 0; width: 20px;
   background: linear-gradient(to right, transparent, #13131F);
   border-radius: 0 8px 8px 0;
   pointer-events: none;
@@ -188,16 +180,18 @@ const modelsByCompany = Object.fromEntries(
 .tl-inner { min-width: 720px; }
 
 .year-axis { display: flex; margin-bottom: 10px; }
-.axis-spacer { width: 76px; flex-shrink: 0; }
-.axis-ticks  { flex: 1; display: flex; }
+.axis-spacer { width: 72px; flex-shrink: 0; }
+.axis-ticks  { flex: 1; height: 16px; position: relative; margin: 0 1px; }
 .year-tick {
-  flex: 1; font-size: 9px; color: #3A3A5A;
-  position: relative;
+  position: absolute; transform: translateX(-50%);
+  font-size: 11px; line-height: 16px; color: #A0A0C0;
 }
 .year-tick::before {
   content: ''; position: absolute;
-  left: 0; top: 100%; width: 1px; height: 6px; background: #2A2A40;
+  left: 50%; top: 100%; width: 1px; height: 6px; background: #2A2A40;
 }
+.year-tick:last-child { transform: translateX(-100%); }
+.year-tick:last-child::before { left: 100%; }
 
 .lane { display: flex; align-items: center; margin-bottom: 8px; }
 .lane-name {
@@ -205,7 +199,7 @@ const modelsByCompany = Object.fromEntries(
   text-align: right; padding-right: 12px; flex-shrink: 0;
 }
 .lane-track {
-  flex: 1; height: 50px;
+  flex: 1;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid #2A2A40;
   border-radius: 4px;
@@ -215,9 +209,8 @@ const modelsByCompany = Object.fromEntries(
 
 .dot {
   position: absolute;
-  top: 50%;
   transform: translate(-50%, -50%);
-  width: 24px; height: 24px;
+  width: 24px; height: 24px; min-height: 24px;
   border-radius: 50%;
   border: none;
   cursor: pointer;
@@ -228,9 +221,9 @@ const modelsByCompany = Object.fromEntries(
 .dot:focus-visible {
   transform: translate(-50%, -50%) scale(1.35);
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
-  outline: none;
   z-index: 5;
 }
+.dot:focus-visible { outline: 2px solid #E8E8F0; outline-offset: 2px; }
 
 .legend {
   display: flex; gap: 14px; flex-wrap: wrap;
@@ -239,7 +232,7 @@ const modelsByCompany = Object.fromEntries(
 .legend-item { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #A0A0C0; }
 .legend-dot  { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
-.mobile-hint { text-align: center; font-size: 10px; color: #3A3A5A; padding-top: 6px; letter-spacing: 1px; }
+.mobile-hint { text-align: center; font-size: 10px; color: #A0A0C0; padding-top: 6px; letter-spacing: 1px; }
 
 /* ── Tooltip (desktop) — top-layer via Popover API (Baseline 2025) ── */
 #tt {

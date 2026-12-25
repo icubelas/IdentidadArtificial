@@ -1,7 +1,9 @@
 ---
 title: 'Jev, el modelo de TypeSafe AI que quiere decidir sin generar texto'
+seoTitle: 'Jev de TypeSafe AI: decidir sin generar texto'
 description: 'Jev propone separar la generación de lenguaje de las decisiones de los agentes. Así funciona su modelo, sus límites y lo que aún debe demostrar.'
 pubDate: 2026-09-21
+updatedAt: 2026-12-25
 category: 'Arquitectura'
 tags:
   - jev
@@ -17,7 +19,7 @@ heroImage: '../../assets/post/jev-typesafe-ai-decision-model.png'
 sourceQuality: 'Alta'
 confidenceLevel: 'Media'
 claimsReviewed:
-  - 'Jev 1.13.0 es el modelo documentado actualmente por TypeSafe AI.'
+  - 'Jev 1.14 es la versión estable y Jev 1.16 la vista previa documentadas por TypeSafe AI en diciembre de 2026.'
   - 'Choice, Score y Noul son los tres tipos de pregunta publicados en la API.'
   - 'Las cifras de velocidad, coste y workflow evals proceden de mediciones de TypeSafe AI.'
 ---
@@ -165,9 +167,9 @@ Por eso la arquitectura necesita datos de evaluación propios, límites conserva
 
 ## Qué se sabe de su rendimiento y qué no
 
-La documentación de TypeSafe identifica actualmente el modelo versionado como **Jev 1.13.0**. El alias `jev-latest` apunta a esa versión y puede cambiar cuando aparezca una nueva. Su contexto publicado es de 64.000 tokens por petición, con un límite de 32.000 para el `state` más la pregunta más larga. Jev acepta texto y estructuras JSON, pero no imágenes, audio ni vídeo; el inglés es el idioma principal de entrenamiento y la compañía recomienda probar de forma específica otros idiomas.
+La [documentación de TypeSafe](https://docs.typesafe.ai/models) ha cambiado desde el lanzamiento, cuando el modelo era Jev 1.13.0. En diciembre de 2026, el alias `jev-latest` apunta a **Jev 1.14**, la versión estable, y `jev-preview` a **Jev 1.16**. El límite por defecto es de 64.000 tokens por petición y 32.000 por pregunta, ampliable a 262.000 si se activa el contexto largo. Jev acepta texto y estructuras JSON, pero no imágenes, audio ni vídeo; el inglés es el idioma principal de entrenamiento y la compañía recomienda probar de forma específica otros idiomas.
 
-El precio publicado es de 0,042 dólares por millón de tokens de entrada, o 42 dólares por cada mil millones. Los tokens de salida son gratuitos. TypeSafe también publica límites de 250.000 tokens por segundo y 1.200 peticiones por minuto, aunque advierte que pueden cambiar mientras ajusta la capacidad del servicio.
+El precio publicado es de 0,042 dólares por millón de tokens de entrada, o 42 dólares por cada mil millones. Los tokens de salida son gratuitos. Jev 1.16 cuesta la mitad hasta el 31 de diciembre de 2026. Los límites de uso dependen de cada organización y se consultan en su consola.
 
 La compañía comunica una latencia de extremo a extremo de entre 70 y 500 milisegundos para TypeSafe. En su demostración de la página principal muestra una llamada de 0,114 segundos y 0,000081 dólares frente a 8,566 segundos y 0,013880 dólares para un conjunto de LLMs. Son cifras de una demostración de TypeSafe, no una prueba independiente ni una garantía para cualquier red, región, tamaño de estado o workflow.
 

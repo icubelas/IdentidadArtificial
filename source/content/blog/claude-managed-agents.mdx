@@ -1,7 +1,8 @@
 ---
-title: 'Claude Managed Agents: automatización con IA'
-description: Los Claude Managed Agents son agentes de IA autónomos que planifican, usan herramientas y completan tareas complejas sin intervención constante.
+title: 'Claude Managed Agents: qué son y cómo funcionan'
+description: 'Claude Managed Agents permite ejecutar agentes de IA en la infraestructura de Anthropic. Cómo funciona, qué permisos tiene, cuánto cuesta y qué límites hay.'
 pubDate: 2026-04-21
+updatedAt: 2026-12-25
 category: Modelos
 tags:
   - claude
@@ -11,19 +12,26 @@ tags:
 generatedBy: claude-sonnet-4-6
 generatedAt: 2026-04-21T13:00:00Z
 promptBase: Explica qué son los Claude Managed Agents de Anthropic, cómo funcionan técnicamente y cómo pueden acelerar el trabajo en contextos reales. Tono técnico pero accesible, con ejemplos concretos.
-humanReviewed: true
+humanReviewed: false
+correctionNote: '25 dic 2026: Managed Agents se usa mediante la API de Claude, no desde Claude.ai en los planes Team y Enterprise. También se ha corregido que pida confirmación por defecto antes de acciones de riesgo: hay que configurarlo. Se han añadido fuentes primarias. Pendiente de revisión humana.'
 heroImage: ../../assets/post/claude-managed-agents-hero.png
+sourceQuality: 'Alta'
+confidenceLevel: 'Media'
+claimsReviewed:
+  - 'Managed Agents está en beta y se usa mediante la API de Claude'
+  - 'Las herramientas integradas se ejecutan sin aprobación por defecto; las de servidores MCP la piden'
+  - 'La ejecución cuesta 0,08 dólares por hora de sesión activa, además de los tokens'
 ---
 *Captura de pantalla de [Anthropic](https://anthropic.com).*
 
 
-Anthropic acaba de lanzar Claude Managed Agents: un sistema que permite a Claude actuar de forma autónoma en tareas largas y complejas, coordinando herramientas, tomando decisiones y completando trabajo real sin que tengas que supervisar cada paso.
+Anthropic [presentó Claude Managed Agents](https://claude.com/blog/claude-managed-agents) en beta pública el 8 de abril de 2026. Es un servicio para desarrolladores que ejecuta agentes basados en Claude en tareas largas, con herramientas y un entorno aislado que gestiona la propia empresa.
 
-No es una actualización cosmética. Es un cambio en lo que significa "usar IA en el trabajo".
+En diciembre de 2026 [sigue en beta](https://platform.claude.com/docs/en/managed-agents/overview).
 
 ## ¿Qué es exactamente un Claude Managed Agent?
 
-Un Claude Managed Agent es una instancia de Claude que opera dentro de un bucle autónomo con acceso a herramientas externas. A diferencia de una conversación normal, donde tú haces una pregunta y recibes una respuesta, un agente recibe un **objetivo** y trabaja hasta alcanzarlo. Si no estás familiarizado con cómo funciona ese bucle internamente, el artículo sobre [qué son los agentes de IA](/que-son-los-agentes-de-ia/) explica la mecánica base.
+Un Claude Managed Agent es una instancia de Claude que trabaja en bucle con acceso a herramientas. A diferencia de una conversación normal, donde tú haces una pregunta y recibes una respuesta, un agente recibe un **objetivo** y trabaja hasta alcanzarlo. Si no estás familiarizado con cómo funciona ese bucle internamente, el artículo sobre [qué son los agentes de IA](/que-son-los-agentes-de-ia/) explica la mecánica base.
 
 El bucle funciona así:
 
@@ -33,22 +41,25 @@ El bucle funciona así:
 4. Decide el siguiente paso basándose en lo que ha encontrado
 5. Repite hasta completar el objetivo
 
-Lo relevante es que "Managed" aquí significa que Anthropic gestiona la infraestructura del agente: memoria, herramientas, límites de seguridad y continuidad entre pasos. No tienes que construir el scaffolding tú mismo. Eso es lo que los diferencia de un agente que construyes con el SDK desde cero: la capa de infraestructura ya está resuelta.
+«Managed» significa que Anthropic se ocupa de la infraestructura: el bucle del agente, la ejecución de herramientas, el entorno aislado y el estado de la sesión. La documentación lo organiza en cuatro conceptos:
 
-## ¿Qué puede hacer que antes no era posible?
+- **Agente:** el modelo, las instrucciones y las herramientas.
+- **Entorno:** dónde se ejecuta el trabajo.
+- **Sesión:** una ejecución concreta, con su historial y sus archivos.
+- **Eventos:** los mensajes que intercambian tu aplicación y el agente.
 
-Con un chatbot convencional, si le pides "analiza estos 50 documentos y dame un resumen por categorías", obtienes una respuesta basada en lo que cabe en el contexto. Si los documentos no caben, tienes un problema.
+## ¿Para qué sirve?
 
-Un Claude Managed Agent puede:
+Está pensado para trabajos que duran minutos u horas y necesitan muchas acciones. El agente dispone de una terminal, puede leer y editar archivos, buscar en la web y conectarse a servicios externos mediante MCP. Con eso puede:
 
-- **Iterar sobre colecciones grandes** de documentos, código o datos sin perder el hilo
+- **Recorrer colecciones grandes** de documentos, código o datos por partes
 - **Combinar herramientas** en secuencia: buscar información, procesar resultados y escribir un informe final
 - **Tomar decisiones ramificadas** según lo que encuentra: si el análisis del documento A revela algo inesperado, puede cambiar la estrategia para los siguientes
 - **Completar tareas en segundo plano** y devolver el resultado cuando termina, sin que tengas que esperar
 
-Un ejemplo concreto: pedirle que monitorice un repositorio de GitHub, identifique los PRs sin revisar desde hace más de 48 horas, redacte un resumen de cada uno y te lo envíe por correo. Eso es trabajo que antes requería un script, un cron job y un programador. Ahora es una instrucción.
+Un ejemplo concreto: pedirle que monitorice un repositorio de GitHub, identifique los PRs sin revisar desde hace más de 48 horas, redacte un resumen de cada uno y te lo envíe por correo. Hace falta conectar antes GitHub y el correo, y programar la ejecución.
 
-Otro ejemplo menos técnico: pedir al agente que investigue los últimos tres meses de noticias sobre un competidor, identifique cambios de producto, movimientos de precios y contrataciones relevantes, y produzca un informe ejecutivo de dos páginas. El agente busca, filtra, sintetiza y escribe. Tú lees el resultado.
+Otro ejemplo menos técnico: pedir al agente que investigue los últimos tres meses de noticias sobre un competidor, identifique cambios de producto, movimientos de precios y contrataciones relevantes, y produzca un informe ejecutivo de dos páginas. El agente prepara el borrador; las fuentes y las conclusiones hay que comprobarlas.
 
 ## ¿Por qué "aceleran" y no solo "automatizan"?
 
@@ -58,25 +69,23 @@ La automatización reemplaza un proceso fijo. Si sabes exactamente qué pasos ha
 
 Los agentes aceleran tareas que **no tienen pasos fijos**. Tareas donde la siguiente acción depende del resultado de la anterior. Tareas de conocimiento: investigación, análisis, redacción, debugging, planificación. Tareas donde si le preguntas a alguien cómo las hace, te dice "depende de lo que encuentre".
 
-Un agente puede leer la documentación de una API que no conoce, escribir código para usarla, ejecutarlo, leer el error, buscar la solución y volver a intentarlo. Sin instrucciones paso a paso de tu parte. Eso no es automatización en el sentido tradicional: es delegar la capacidad de adaptarse al contexto.
+Un agente puede leer la documentación de una API que no conoce, escribir código para usarla, ejecutarlo, leer el error, buscar la solución y volver a intentarlo. No necesita instrucciones para cada paso, aunque sí un objetivo claro y una forma de comprobar el resultado.
 
-## El diseño de seguridad de Anthropic como ventaja diferencial
+## Permisos: qué hace sin preguntar
 
-Anthropic construyó los Managed Agents con su enfoque de "Constitutional AI" como base. Esto tiene consecuencias prácticas:
+El agente no pide confirmación antes de cada acción de riesgo por el mero hecho de ser de Anthropic. Depende de la [política de permisos](https://platform.claude.com/docs/en/managed-agents/permission-policies) que configure el desarrollador:
 
-**Límites más explícitos por defecto**: el agente está entrenado para detenerse y pedir confirmación antes de tomar acciones irreversibles de alto riesgo, como enviar correos a destinatarios que no estaban en el objetivo original o modificar archivos que no eran parte de la tarea.
+- Las herramientas integradas, como la terminal o la edición de archivos, se ejecutan **sin aprobación** por defecto.
+- Las herramientas de servidores MCP **piden aprobación** por defecto.
+- Ambos comportamientos se pueden cambiar, de forma general o para una herramienta concreta.
 
-**Explicabilidad de las decisiones**: el agente puede describir por qué tomó cada decisión si se le pregunta. Esto facilita la revisión posterior y ayuda a identificar dónde ajustar las instrucciones cuando el resultado no fue el esperado.
+Antes de conectar datos reales, conviene exigir aprobación para enviar mensajes, borrar o modificar información, y limitar la red y las credenciales al mínimo. Las explicaciones que dé el agente sobre sus decisiones ayudan a revisar, pero el registro de eventos es una prueba más fiable de lo que hizo.
 
-**Rechazo de instrucciones problemáticas**: si el objetivo incluye acciones que el agente evalúa como contrarias a sus principios de operación, lo comunica en lugar de ejecutarlas silenciosamente. Para equipos que trabajan con datos sensibles o en sectores regulados, esto reduce el riesgo de que el agente haga algo que nadie quería que hiciera.
-
-Esta diferencia de diseño frente a otros agentes del mercado, como los [OpenAI Workspace Agents](/openai-workspace-agents-chatgpt-autonomia/), no es neutral: implica que en algunos casos el agente de Anthropic hará menos cosas sin aprobación, pero las cosas que haga serán más predecibles y auditables.
+Si buscas un producto listo para equipos, sin programar la integración, los [OpenAI Workspace Agents](/openai-workspace-agents-chatgpt-autonomia/) parten de un planteamiento distinto.
 
 ## Los límites que todavía existen
 
-Sería deshonesto no mencionar los límites actuales:
-
-**Coste por tarea.** Cada acción de un agente consume tokens. Las tareas largas pueden ser significativamente más caras que una consulta simple. Una tarea que requiere 50 iteraciones del bucle puede costar diez veces más que una consulta directa sobre el mismo tema.
+**Coste por tarea.** Cada acción de un agente consume tokens. Las tareas largas pueden ser significativamente más caras que una consulta simple. A los tokens se suman 0,08 dólares por cada hora de sesión activa, según la [página de precios](https://platform.claude.com/docs/en/about-claude/pricing). Anthropic calcula que una sesión de programación de una hora con Opus 5.6, 50.000 tokens de entrada y 15.000 de salida cuesta 0,58 dólares. Una sesión con más pasos puede costar bastante más.
 
 **Errores en cascada.** Si el agente toma una decisión equivocada en el paso 3, los pasos 4, 5 y 6 pueden construir sobre esa equivocación. Sin revisión humana en puntos críticos, los errores se amplifican. El coste no es solo el resultado incorrecto, sino el tiempo del agente construyendo sobre una base errónea.
 
@@ -84,25 +93,33 @@ Sería deshonesto no mencionar los límites actuales:
 
 **Acceso y permisos.** El agente solo puede usar las herramientas a las que le das acceso. Integrarlo con tus sistemas internos requiere trabajo de configuración previo. Una empresa con datos en Notion, Slack y una base de datos propia necesita configurar el acceso a cada uno antes de que el agente pueda operar sobre esa información.
 
+**Conservación de datos.** Las sesiones guardan estado en los servidores de Anthropic. La documentación advierte de que el servicio no admite la retención cero de datos ni los acuerdos HIPAA en su modalidad alojada.
+
 ## ¿Cómo empezar a usarlos?
 
-Anthropic expone los Managed Agents a través de la API de Claude y desde Claude.ai en planes Team y Enterprise. La forma más rápida de experimentar sin escribir código es desde la interfaz de Claude con el modo de herramientas activado.
+Hace falta una clave de la API de Claude. El desarrollador define el agente y el entorno, abre una sesión y envía la tarea. Se puede hacer con los SDK de Anthropic o desde la línea de comandos. No es una función que se active en una conversación de Claude.ai.
 
-Para integraciones más avanzadas, el SDK de Anthropic permite definir herramientas personalizadas que el agente puede invocar, especificar el nivel de autonomía y recibir notificaciones cuando el agente necesita aprobación humana antes de continuar.
+La plataforma permite también programar ejecuciones y fijar un presupuesto en dólares por sesión, según las [notas de versión](https://platform.claude.com/docs/en/release-notes/overview).
 
-El patrón que funciona mejor para empezar: elige una tarea repetitiva de análisis o investigación que haces cada semana, descríbela como un objetivo y dale al agente las herramientas mínimas necesarias para completarla. Los resultados no serán perfectos al principio, pero la curva de mejora es rápida.
+Para empezar, elige una tarea repetitiva de análisis o investigación, descríbela como un objetivo y da al agente solo las herramientas necesarias.
 
 No empieces con la tarea más crítica o la que tenga más consecuencias si sale mal. Empieza con algo que puedas revisar fácilmente y donde un error sea corregible. Usa eso para aprender cómo describe sus objetivos el agente, dónde pide aclaración y cómo maneja los casos que no encajan en las instrucciones originales.
 
-## ¿Dónde tiene más impacto?
+## ¿En qué tareas encaja?
 
-Las categorías de trabajo donde los agentes muestran más retorno inmediato:
+Estas tareas se prestan a un agente porque sus pasos varían y el resultado se puede revisar:
 
 - **Investigación y síntesis**: analizar fuentes, comparar opciones, producir informes estructurados sobre temas donde la información está dispersa
 - **Revisión de código**: auditar repositorios, identificar patrones problemáticos, sugerir refactorizaciones en bases de código que ninguna persona ha leído completa recientemente
 - **Generación de contenido estructurado**: redactar documentación técnica, generar tests a partir de especificaciones, escribir especificaciones a partir de código existente
 - **Monitorización y alertas con contexto**: revisar métricas periódicamente, detectar anomalías y generar un análisis con contexto en lugar de solo un número fuera de umbral
 
-La IA generativa cambió lo que una persona puede producir en una hora. Los agentes cambian lo que puede producir mientras no está mirando. La diferencia entre ambas afirmaciones no es de magnitud: es de naturaleza.
+Si el proceso siempre sigue los mismos pasos, un script suele ser más barato y más fácil de comprobar.
 
-El valor real no está en el caso de uso más impresionante. Está en los diez procesos semanales que llevan tiempo, no tienen pasos fijos y no está claro a quién corresponde hacerlos. Esos son los que los agentes empiezan a cambiar primero.
+## Fuentes
+
+- [Claude Managed Agents overview — Anthropic](https://platform.claude.com/docs/en/managed-agents/overview)
+- [Permission policies — Anthropic](https://platform.claude.com/docs/en/managed-agents/permission-policies)
+- [Pricing — Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)
+- [Notas de versión de Claude Platform — Anthropic](https://platform.claude.com/docs/en/release-notes/overview)
+- [Claude Managed Agents — Anthropic](https://claude.com/blog/claude-managed-agents)

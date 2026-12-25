@@ -8,3 +8,34 @@
 
 # Recuperación de ruta legacy /blog/ (el post vive en la raíz)
 /blog/nvidia-rtx-spark/ /nvidia-rtx-spark/ 301
+
+# Fusión de artículos que se solapaban — dic 2026
+/anthropic-mythos-ciberseguridad-sandbox/ /claude-mythos-glasswing-10000-vulnerabilidades/ 301
+/gpt-5-5-cyber-vs-mythos-fable-acceso-restringido/ /claude-mythos-glasswing-10000-vulnerabilidades/ 301
+/anthropic-series-h-compute-claude/ /anthropic-salida-bolsa-openai-gasto-ia/ 301
+/chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja/ /anthropic-salida-bolsa-openai-gasto-ia/ 301
+/apple-intelligence-google-gemini-siri-filtraciones-2026/ /apple-intelligence-capa-ecosistema-evento-septiembre-2026/ 301
+/siri-ai-wwdc-2026-apple-intelligence-nueva-generacion/ /apple-intelligence-capa-ecosistema-evento-septiembre-2026/ 301
+/codex-plugins-roles-sites-openai-2026/ /openai-devday-2026-novedades-planes-cuentas/ 301
+/ia-videojuegos-mundo-gamer-desarrolladoras/ /ia-desarrollo-videojuegos-debate/ 301
+/navier-stokes-ia-debate-cientifico/ /navier-stokes-openai-solucion-ia/ 301
+
+# Rumor ya resuelto — dic 2026
+/rumores-gpt-5-6-comparativa-fable-5/ /gpt-5-6-sol-nueva-generacion-openai/ 301
+
+# La paginación antigua de portada duplicaba la del archivo — dic 2026
+/pagina/1/ /archivo/ 301
+/pagina/1 /archivo/ 301
+/pagina/:page/ /archivo/pagina/:page/ 301
+/pagina/:page /archivo/pagina/:page/ 301
+
+# Etiquetas que se quedan sin página tras las fusiones — dic 2026.
+# Quitar la línea si la etiqueta vuelve a tener página (lo comprueba tests/redirects.test.mjs)
+/tag/apple/ /apple-intelligence-capa-ecosistema-evento-septiembre-2026/ 301
+/tag/apple-intelligence/ /apple-intelligence-capa-ecosistema-evento-septiembre-2026/ 301
+/tag/siri/ /apple-intelligence-capa-ecosistema-evento-septiembre-2026/ 301
+/tag/gpt-5-6/ /gpt-5-6-sol-nueva-generacion-openai/ 301
+/tag/codex/ /tag/openai/ 301
+/tag/fable/ /tag/anthropic/ 301
+/tag/productividad/ /tag/agentes/ 301
+/tag/google/ /archivo/ 301

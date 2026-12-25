@@ -2,26 +2,30 @@
 title: 'Google Spark vs OpenClaw: agente personal'
 description: 'Google Spark y OpenClaw resuelven el mismo problema —un agente de IA que actúa por ti— desde extremos técnicos opuestos. Análisis de cómo funcionan por dentro.'
 pubDate: 2026-05-27
+updatedAt: 2026-12-25
 category: 'Arquitectura'
 tags: ['google', 'openclaw', 'agentes', 'arquitectura', 'open-source']
 generatedBy: 'claude-sonnet-4-6'
 generatedAt: '2026-05-27T18:45:00Z'
 promptBase: 'Comparativa técnica de Google Spark y OpenClaw: arquitectura de ejecución, modelo de dependencia LLM, sistema de skills/herramientas, gestión de memoria, seguridad y modelo de despliegue. No solo opensource vs propietario, sino cómo funcionan por dentro.'
-humanReviewed: true
+humanReviewed: false
 heroImage: '../../assets/post/openclaw-hero-logo.png'
 sourceQuality: 'Alta'
-confidenceLevel: 'Alta'
+confidenceLevel: 'Media'
+correctionNote: 'La versión anterior decía que OpenClaw ejecuta en Docker por defecto las sesiones no principales y que es el repositorio con más estrellas de GitHub. El aislamiento está desactivado hasta que se configura, y otros repositorios lo superan. También se ha actualizado la disponibilidad de Spark.'
 ---
 *Logotipo de OpenClaw.*
 
 
-**Google Spark** y **OpenClaw** son, en este momento, los dos proyectos que más definen cómo va a ser el agente personal de IA a corto plazo. El primero es el agente de Google, propietario, cloud-hosted y orientado al ecosistema Workspace. El segundo es el proyecto open-source con más estrellas en la historia de GitHub —347.000 en abril de 2026— que se ejecuta en tu máquina. La diferencia obvia es que uno es de pago y el otro es libre, pero esa descripción esconde lo más interesante: los dos tienen arquitecturas fundamentalmente distintas que determinan qué pueden y qué no pueden hacer.
+**Google Spark** y **OpenClaw** son, en este momento, los dos proyectos que más definen cómo va a ser el agente personal de IA a corto plazo. El primero es el agente de Google, propietario, cloud-hosted y orientado al ecosistema Workspace. El segundo es un proyecto open-source que se ejecuta en tu máquina y uno de los más populares de GitHub, con unas 396.800 estrellas el 25 de diciembre de 2026. La diferencia obvia es que uno es de pago y el otro es libre, pero esa descripción esconde lo más interesante: los dos tienen arquitecturas fundamentalmente distintas que determinan qué pueden y qué no pueden hacer.
 
 ## ¿Qué es Google Spark?
 
-Spark es el agente personal de Google, disponible para suscriptores de Google AI Ultra en Estados Unidos. No es un chatbot al que le haces preguntas: es un proceso que se ejecuta en la infraestructura de Google de forma continua, incluido cuando tienes el dispositivo apagado. Google lo describe como un "24/7 personal AI agent" y la promesa central es que puede tomar acción proactiva sin que tú se lo pidas explícitamente en cada momento.
+Spark es el agente personal de Google, presentado en mayo de 2026 para suscriptores de Google AI Ultra en Estados Unidos. No es un chatbot al que le haces preguntas: es un proceso que se ejecuta en la infraestructura de Google de forma continua, incluido cuando tienes el dispositivo apagado. Google lo describe como un "24/7 personal AI agent" y la promesa central es que puede tomar acción proactiva sin que tú se lo pidas explícitamente en cada momento.
 
-El modelo subyacente es **Gemini 3.5 Flash con Antigravity**, una variante optimizada para latencia baja en tareas agenticas. El agente se organiza en tres primitivas:
+**Actualización:** el 13 de agosto de 2026 Google anunció que Spark pasaba a usar [Gemini 3.7 Flash](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/) y que llegaba a suscriptores de AI Pro y Ultra en más de 160 países. En esa fecha quedaban fuera el Espacio Económico Europeo, incluida España, además de Reino Unido, Suiza y Nigeria. No hemos podido confirmar si esa exclusión sigue vigente.
+
+En su presentación, el modelo subyacente era **Gemini 3.5 Flash con Antigravity**. El agente se organiza en tres primitivas:
 
 - **Tasks**: unidades de trabajo puntuales que el agente ejecuta una vez.
 - **Skills**: patrones de acción reutilizables que definen cómo responder a condiciones recurrentes.
@@ -31,11 +35,11 @@ Las integraciones nativas cubren el ecosistema Google completo —Gmail, Calenda
 
 ## ¿Qué es OpenClaw?
 
-OpenClaw empezó en noviembre de 2025 como Clawdbot, un proyecto del desarrollador austriaco Peter Steinberger. Tras dos renombrados en dos meses —primero a Moltbot, luego a OpenClaw— y el fichaje de Steinberger por OpenAI en febrero de 2026, el proyecto quedó bajo la gestión de una fundación sin ánimo de lucro. Hoy es el repositorio con más estrellas en la historia de GitHub.
+OpenClaw empezó en noviembre de 2025 como Clawdbot, un proyecto del desarrollador austriaco Peter Steinberger. Tras dos renombrados en dos meses —primero a Moltbot, luego a OpenClaw— y el fichaje de Steinberger por OpenAI en febrero de 2026, el proyecto quedó bajo la gestión de una fundación sin ánimo de lucro.
 
 El contraste técnico con Spark empieza en lo más básico: OpenClaw no se ejecuta en la nube de ningún proveedor. Se instala localmente en Mac, Windows o Linux, corre sobre Node 24 como proceso permanente, y actúa como un **gateway local** que hace de punto de control único para sesiones, canales, herramientas y eventos.
 
-El soporte de modelos es agnóstico al proveedor: puedes conectarlo a Claude, GPT, cualquier modelo de OpenAI-compatible API, o modelos locales. Parte de la comunidad lo ejecuta completamente offline sobre MiniMax 2.5. No hay proveedor predeterminado; el usuario trae sus propias claves de API.
+El soporte de modelos es agnóstico al proveedor: puedes conectarlo a Claude, GPT, cualquier modelo de OpenAI-compatible API, o [modelos locales](/nvidia-rtx-spark/). Parte de la comunidad lo ejecuta completamente offline sobre MiniMax 2.5. No hay proveedor predeterminado; el usuario trae sus propias claves de API.
 
 ## Diferencias de arquitectura de ejecución
 
@@ -49,7 +53,7 @@ Para entender por qué esto importa desde el punto de vista de la arquitectura d
 
 ## El sistema de skills
 
-Los dos sistemas tienen un concepto de "skill", pero la implementación es radicalmente diferente.
+Los dos sistemas tienen un [concepto de "skill"](/tutoriales/gpt-personalizado-vs-skill-cual-elegir/), pero la implementación es radicalmente diferente.
 
 En Spark, las Skills son patrones configurados a través de la interfaz de usuario. Son declarativas: defines una condición y una acción dentro de las integraciones que Spark ya soporta. No puedes añadir herramientas arbitrarias; el conjunto de acciones posibles está determinado por lo que Google ha integrado.
 
@@ -77,17 +81,17 @@ Para el tipo de persistencia que esto permite —memoria que sobrevive entre ses
 
 Los dos sistemas tienen superficies de ataque completamente diferentes.
 
-Spark opera bajo el modelo de confianza de Google. El agente tiene acceso a tus datos mediante OAuth con los scopes que has autorizado. La seguridad depende de que Google gestione correctamente el acceso y de que los modelos no alucinando acciones no autorizadas. No tienes control sobre el entorno de ejecución porque ese entorno es la infraestructura de Google.
+Spark opera bajo el modelo de confianza de Google. El agente tiene acceso a tus datos mediante OAuth con los scopes que has autorizado. La seguridad depende de que Google gestione correctamente el acceso y de que el modelo no ejecute acciones que no has autorizado. No tienes control sobre el entorno de ejecución porque ese entorno es la infraestructura de Google.
 
-OpenClaw distingue entre sesiones principales y sesiones en sandbox. Las sesiones principales tienen acceso completo al host. Las sesiones no principales se ejecutan dentro de Docker por defecto, con permisos explícitos: bash, procesos y lectura/escritura de ficheros están permitidos; acceso al navegador y canvas están denegados en el sandbox por defecto. El usuario puede modificar estos permisos. Hay también alternativas a Docker como SSH o OpenShell para entornos donde Docker no está disponible.
+OpenClaw distingue entre sesiones principales y sesiones en sandbox. Las sesiones principales tienen acceso completo al host. El aislamiento [está desactivado por defecto](https://docs.openclaw.ai/gateway/sandboxing), así que las herramientas se ejecutan en el host hasta que el usuario lo configura. Puede aplicarlo a todas las sesiones o solo a las que no son la principal, por ejemplo las de grupos y canales. Docker es la opción local habitual, y hay alternativas como Podman, SSH u OpenShell.
 
 El trade-off es claro: Spark tiene una superficie de ataque conocida y gestionada por un actor con recursos, pero sin control de usuario sobre el entorno. OpenClaw expone la superficie de ataque completa del host, pero permite al operador definir con precisión qué puede hacer cada agente.
 
 ## Acceso y modelo de distribución
 
-Spark requiere suscripción a Google AI Ultra, está disponible inicialmente solo en Estados Unidos y se está distribuyendo de forma gradual entre testers de confianza. No hay forma de instalarlo fuera de los canales de Google.
+Spark requiere una suscripción de pago a Google AI y solo funciona en los países admitidos. No hay forma de instalarlo fuera de los canales de Google.
 
-OpenClaw se instala con un comando `npm`. El código fuente es público, el proyecto es auditadle, y la gestión recae en una fundación independiente desde que Steinberger se incorporó a OpenAI. Es comparable a cómo [OpenAI Workspace Agents](/openai-workspace-agents-chatgpt-autonomia/) cerró su acceso inicial a planes enterprise antes de ampliar disponibilidad: la diferencia es que OpenClaw nunca tuvo ese cierre.
+OpenClaw se instala con un comando `npm`. El código fuente es público, el proyecto es auditable, y la gestión recae en una fundación independiente desde que Steinberger se incorporó a OpenAI. Es comparable a cómo [OpenAI Workspace Agents](/openai-workspace-agents-chatgpt-autonomia/) cerró su acceso inicial a planes enterprise antes de ampliar disponibilidad: la diferencia es que OpenClaw nunca tuvo ese cierre.
 
 La implicación práctica para empresas es que OpenClaw puede auditarse línea por línea antes de concederle acceso a sistemas críticos, algo que no es posible con ningún agente propietario. Por otro lado, Spark delega en Google la responsabilidad de la seguridad operacional, lo que para muchas organizaciones es el modelo preferido.
 
@@ -99,8 +103,10 @@ Ninguna de las dos arquitecturas domina en todos los casos. Spark tiene sentido 
 
 Lo que sí es claro es que la arquitectura local-first de OpenClaw resuelve problemas que la arquitectura cloud-hosted de Spark no puede resolver por diseño. Y viceversa: la integración nativa de Spark con Gmail y Calendar es más fiable que cualquier integración vía API que OpenClaw pueda construir sobre esos mismos servicios.
 
-Sources:
+Fuentes:
 - [Gemini Spark — Google (copia archivada)](https://web.archive.org/web/20260519222637/https://gemini.google/overview/agent/spark/)
+- [Introducing Gemini 3.7 Flash — Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/)
+- [Sandboxing — documentación de OpenClaw](https://docs.openclaw.ai/gateway/sandboxing)
 - [OpenClaw GitHub Repository](https://github.com/openclaw/openclaw)
 - [OpenClaw — Personal AI Assistant](https://openclaw.ai/)
 - [What is OpenClaw: Open-Source AI Agent in 2026 — Medium](https://medium.com/@gemQueenx/what-is-openclaw-open-source-ai-agent-in-2026-setup-features-8e020db20e5e)

@@ -1,10 +1,11 @@
 ---
-title: 'GPT Personalizado vs Skill: ¿cuál elegir para tu problema?'
-description: 'Guía práctica para personas sin experiencia en IA que quieren saber cuándo crear un GPT Personalizado y cuándo crear una Skill. Con tabla, árbol de decisión y caso real.'
+title: 'GPT personalizado o Skill: qué elegir tras la retirada'
+description: 'Los GPT personalizados se retiraron en diciembre de 2026. Cómo decidir entre un proyecto de ChatGPT, una Skill y un plugin, con tabla y un caso práctico.'
 pubDate: 2026-05-25
+updatedAt: 2026-12-25
 herramienta: 'General'
 dificultad: 'Principiante'
-learningOutcome: "Elegir entre un GPT personalizado y una Skill según los documentos y pasos de tu tarea."
+learningOutcome: "Elegir entre un proyecto, una Skill y un plugin según los documentos, los pasos y las personas de tu tarea."
 prerequisites: ["Una tarea concreta que quieras resolver o repetir con IA."]
 tiempoEstimado: '10 minutos'
 generatedBy: 'claude-sonnet-4-6'
@@ -12,70 +13,89 @@ generatedAt: '2026-05-25T21:35:00Z'
 promptBase: 'Crear una guía práctica que ayude a personas sin experiencia en IA a entender cuándo usar un GPT Personalizado vs cuándo crear una Skill, con analogía, tabla comparativa, árbol de decisión, caso práctico y checklist.'
 humanReviewed: false
 heroImage: '../../assets/post/claude-skills-logo.png'
+correctionNote: 'Esta guía recomendaba crear un GPT personalizado. OpenAI los retiró el 11 de diciembre de 2026, así que la comparación se ha rehecho con las opciones que siguen disponibles.'
 ---
 
+> **Los GPT personalizados se retiraron el 11 de diciembre de 2026.** La medida afecta a todos los planes de ChatGPT. OpenAI solo contempla dos excepciones, ambas hasta el 28 de febrero de 2027: los espacios FedRAMP y las organizaciones Enterprise con un aplazamiento aprobado. Lo explica en su [página sobre la retirada](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq).
 
-Cuando empiezas a usar herramientas de IA, llega un momento en que te preguntas: ¿creo un GPT Personalizado o una Skill? Ambas opciones sirven para adaptar la IA a tu trabajo, pero funcionan de formas muy distintas. Esta guía te ayuda a elegir sin rodeos.
+La pregunta que daba nombre a esta guía ha cambiado. Quien quiera adaptar ChatGPT a su trabajo puede elegir ahora entre un proyecto, una Skill y un plugin. Esta página ayuda a decidir. Si guardas las instrucciones de un antiguo GPT, el tutorial para [convertirlas en una Skill](/tutoriales/convertir-gpt-personalizado-en-skill/) explica cómo aprovecharlas.
 
 ## La diferencia en una analogía
 
-Imagina que necesitas que alguien te ayude a ordenar tu almacén cada semana. Tienes dos opciones: contratar a alguien fijo que conoce tu almacén, sabe dónde va cada cosa y recuerda cómo trabajas (eso es un **GPT Personalizado**); o escribir unas instrucciones precisas de cómo hacer el trabajo para que cualquier persona —o tú mismo— pueda seguirlas exactamente igual cada vez (eso es una **Skill**). El empleado fijo es flexible y aprende de tus documentos. Las instrucciones escritas son repetibles, portátiles y no dependen de que alguien recuerde nada.
+Piensa en un almacén. Un **proyecto** es la oficina donde están los documentos, las normas y las conversaciones sobre ese almacén. Una **Skill** es la hoja con los pasos para hacer el inventario, que puedes llevar a otro sitio. Un **plugin** es la caja que reúne varias hojas y las conexiones con otros programas para entregárselo todo a alguien.
 
 ## Tabla comparativa
 
-| Aspecto | GPT Personalizado | Skill |
-|---|---|---|
-| Qué es | Una versión de ChatGPT configurada con instrucciones, documentos y un nombre propio | Un conjunto de instrucciones que le dice al asistente cómo comportarse en una tarea concreta |
-| Cuándo lo usas | Cuando necesitas un asistente que maneje documentos propios, responda siempre igual y se pueda compartir con otras personas | Cuando quieres automatizar un flujo de trabajo repetitivo o que el asistente siga pasos concretos sin pensar |
-| Cuánto tarda en crear | 20-40 minutos la primera vez | 5-15 minutos si el flujo está claro |
-| Reutilización | Alta: el mismo GPT sirve para muchas personas y muchas consultas distintas | Alta: la misma Skill se puede invocar miles de veces sin cambiar nada |
-| Necesita documentos propios | Sí, es su punto fuerte | No es necesario, aunque puede incluir ejemplos |
+| Aspecto | Proyecto de ChatGPT | Skill | Plugin de ChatGPT |
+|---|---|---|---|
+| Qué guarda | Conversaciones, archivos e instrucciones de un tema | Los pasos de una tarea, con referencias o scripts opcionales | Una o varias Skills, plantillas y conexiones con aplicaciones |
+| Encaja con | Trabajo continuado sobre los mismos documentos | Un procedimiento que se repite en temas distintos | Un conjunto que se instala o se comparte ya preparado |
+| Cómo se usa | Abres el proyecto y conversas dentro | La herramienta la activa cuando la petición coincide, o la llamas tú | Se instala desde el directorio o se crea uno propio |
+| Fuera de ChatGPT | No | Sí, en herramientas que admitan el formato, como Claude | Un plugin personal se puede descargar en ZIP e importar de nuevo en ChatGPT |
 
-## Árbol de decisión
+Las funciones proceden de la ayuda de OpenAI sobre [proyectos](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) y [plugins](https://help.openai.com/en/articles/20001256), y de la [especificación de Agent Skills](https://agentskills.io/specification).
 
-Responde estas preguntas en orden. Para en la primera que te aplique.
+## Dónde está disponible cada opción
 
-**1. ¿Necesitas que la IA aprenda de tus documentos (manuales, catálogos, políticas internas)?**
-- Sí → **Usa GPT Personalizado**
-- No → sigue a la pregunta 2
+- **Proyectos:** en todos los planes. Cambia el número de archivos por proyecto: 5 en Free, 25 en Go y Plus, y 40 en Pro, Business, Enterprise y Edu.
+- **Skills en ChatGPT:** la [sección para crearlas y compartirlas](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) corresponde a espacios Business, Enterprise, Healthcare y Edu admitidos. Las Skills independientes también funcionan en la [aplicación de escritorio y en Codex](https://learn.chatgpt.com/docs/build-skills). En la web y el móvil se usan las incluidas en plugins.
+- **Skills en Claude:** en [todos los planes](https://support.claude.com/en/articles/12512180-use-skills-in-claude), incluido el gratuito, con la ejecución de código activada.
+- **Plugins:** el directorio se ofrece en los distintos planes, pero instalarlos depende del plan, la región y los permisos del espacio de trabajo.
 
-**2. ¿Quieres guardar varias versiones distintas del asistente (uno para ventas, otro para soporte, otro para redacción)?**
-- Sí → **Usa GPT Personalizado**
-- No → sigue a la pregunta 3
+Son datos consultados el 25 de diciembre de 2026.
 
-**3. ¿La tarea siempre sigue los mismos pasos, con la misma entrada y la misma salida esperada?**
-- Sí → **Usa Skill**
-- No → sigue a la pregunta 4
+## Cómo decidir
 
-**4. ¿Lo van a usar otras personas de tu equipo o quieres compartirlo sin explicar nada?**
-- Sí, otros lo usarán → **Usa GPT Personalizado** si necesitan documentos o contexto propio; **Usa Skill** si solo necesitan seguir pasos
-- No, lo uso solo yo → cualquiera de las dos funciona; empieza por la **Skill** si la tarea es concreta
+Responde en orden y quédate con la primera que encaje.
 
-## Caso práctico: clasificar 50 correos de clientes cada día
+1. **¿Vas a volver muchas veces sobre los mismos documentos?** Usa un proyecto.
+2. **¿Repites los mismos pasos con materiales distintos?** Crea una Skill.
+3. **¿Necesitas entregar a otras personas varias Skills o conexiones juntas?** Valora un plugin.
+4. **¿Es algo puntual?** Escribe la petición en una conversación normal.
 
-Un pequeño negocio recibe cada mañana entre 40 y 60 correos de clientes. Algunos son consultas de precio, otros son quejas, otros son pedidos nuevos y el resto son correos que no requieren respuesta. El equipo pierde 45 minutos al día leyéndolos para decidir quién responde cada uno.
+Las opciones se combinan. Un proyecto puede guardar el catálogo y las normas de la empresa mientras una Skill se ocupa de cómo redactar un presupuesto.
 
-### Opción A: GPT Personalizado
+## Caso práctico: clasificar correos de clientes
 
-- **Paso 1:** Recopila 20 o 30 correos reales, ya clasificados, que sirvan como ejemplos. Crea un documento con los tipos de correo que existen en tu negocio y las reglas de clasificación.
-- **Paso 2:** Crea un GPT Personalizado en ChatGPT, sube el documento de reglas y los ejemplos como archivos de Knowledge. En las instrucciones, explica que debe leer un correo y devolver una categoría: "consulta de precio", "queja", "pedido nuevo" o "sin respuesta necesaria".
-- **Paso 3:** Cada día, copia y pega los correos uno a uno o en bloque dentro del GPT y lee las clasificaciones que devuelve.
-- **Resultado:** Un asistente que cualquier persona del equipo puede abrir, usar sin instrucciones adicionales y que mejora si actualizas el documento de reglas.
+Un negocio imaginario recibe cada mañana consultas de precio, quejas, pedidos y mensajes que no necesitan respuesta. Quiere saber quién debe atender cada uno.
 
-### Opción B: Skill
+### Con un proyecto
 
-- **Paso 1:** Define el flujo exacto: entrada = texto del correo, salida = categoría + razón en una línea. Escribe ese flujo como instrucción clara: "Cuando recibas un correo, clasifícalo en una de estas cuatro categorías... Devuelve solo la categoría y una frase de justificación."
-- **Paso 2:** Guarda esas instrucciones como una Skill en tu herramienta de IA (Claude, ChatGPT u otra). Dale un nombre como `clasificar-correo-cliente`.
-- **Paso 3:** Invoca la Skill cada vez que tengas correos que clasificar, pegando el texto como entrada.
-- **Resultado:** Un flujo rápido, repetible y sin pasos adicionales. Tarda menos en crear pero no usa documentos propios ni se puede compartir igual de fácilmente.
+1. Prepara un documento con las categorías, las reglas y varios ejemplos sin datos personales.
+2. Crea el proyecto, sube el documento y escribe en sus instrucciones qué debe devolver.
+3. Compártelo con el equipo. Cada persona puede tener acceso para conversar o para editar.
 
-### ¿Cuál es mejor para este caso?
+Encaja si las reglas cambian a menudo y todos trabajan dentro de ChatGPT. En un proyecto compartido, los demás pueden ver los archivos: revisa qué subes.
 
-**El GPT Personalizado gana aquí.** Motivo: el negocio tiene reglas de clasificación propias que cambian con el tiempo (nuevas categorías, clientes VIP, tipos de pedidos específicos). El GPT puede incorporar esas reglas como documentos y cualquier persona del equipo puede usarlo sin necesitar explicaciones. La Skill funciona bien para una persona técnica que quiere un atajo rápido, pero no escala al equipo con la misma facilidad.
+### Con una Skill
 
-## Checklist final: antes de decidir, pregúntate...
+1. Escribe la entrada, los pasos, las categorías y el formato de salida.
+2. Guarda las reglas en un archivo de referencia dentro de la misma carpeta.
+3. Pruébala con mensajes claros, ambiguos y ajenos a la tarea.
 
-- **¿La tarea depende de información que solo tienes tú?** Si la respuesta es sí (tus precios, tu catálogo, tus políticas), necesitas un GPT Personalizado.
-- **¿Lo va a usar más de una persona?** Si sí, un GPT Personalizado es más fácil de compartir sin instrucciones extra.
-- **¿La tarea siempre es igual, sin variaciones?** Si sí, una Skill es más rápida de crear y de usar.
-- **¿Tienes menos de 15 minutos para montar la solución?** Empieza por una Skill. Si no es suficiente, escala al GPT Personalizado.
+Encaja si el mismo método se aplicará en varios proyectos o herramientas.
+
+### Cuál elegir
+
+Para un equipo que comparte reglas y consulta los mismos documentos, empezaría por el proyecto. Si después quiere usar la clasificación en otros lugares, puede extraer esos pasos a una Skill.
+
+En ninguno de los dos casos la herramienta lee el buzón por sí sola. Eso requiere una conexión con el correo y sus permisos. Antes de usar mensajes reales, comprueba si puedes compartir esos datos con el servicio.
+
+## Antes de empezar
+
+- ¿Qué parte es información y qué parte es procedimiento?
+- ¿Quién tendrá acceso a los archivos?
+- ¿Quién actualizará las reglas?
+- ¿Qué tres ejemplos usarás para comprobar que funciona?
+
+Si has elegido un proyecto, sigue con [cómo prepararlo con un MD maestro y documentos](/tutoriales/personalizar-gpt-documentos-md-maestro/).
+
+## Fuentes
+
+- [Custom GPT retirement and migration FAQ — OpenAI](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)
+- [Projects in ChatGPT — OpenAI](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
+- [Skills in ChatGPT — OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+- [Build skills — OpenAI](https://learn.chatgpt.com/docs/build-skills)
+- [Plugins in ChatGPT — OpenAI](https://help.openai.com/en/articles/20001256)
+- [Use Skills in Claude — Anthropic](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+- [Specification — Agent Skills](https://agentskills.io/specification)

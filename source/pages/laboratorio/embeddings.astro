@@ -2,6 +2,7 @@
 export const prerender = true
 import LabLayout from '../../layouts/LabLayout.astro'
 import { LAB_DEMOS, webAppSchema } from '../../lib/lab/schema'
+import { MAX_SENTENCE_CHARS } from '../../lib/lab/text-processing'
 
 const demo = LAB_DEMOS.find(d => d.slug === 'embeddings')!
 ---
@@ -28,7 +29,7 @@ const demo = LAB_DEMOS.find(d => d.slug === 'embeddings')!
 
     <div class="emb-main" id="emb-main">
       <div class="emb-sentences">
-        <label class="emb-label" for="emb-input">Frases (de 2 a 12, una por línea)</label>
+        <label class="emb-label" for="emb-input">Frases (de 2 a 12, una por línea, máx. {MAX_SENTENCE_CHARS} caracteres cada una)</label>
         <textarea id="emb-input" class="emb-textarea" rows="10" spellcheck="false">El gato duerme en el sofá
 Mi perro juega en el parque
 Los animales domésticos necesitan cariño
@@ -59,12 +60,12 @@ La receta necesita aceite de oliva</textarea>
         Cada frase se convierte en un vector de 384 dimensiones; aquí se proyecta a 2D con PCA para
         poder dibujarlo. Las frases sobre mascotas, finanzas y cocina deberían formar tres grupos.
         La matriz muestra la similitud coseno entre cada par: 1 = vectores alineados, 0 = vectores ortogonales. Es una aproximación dependiente del modelo, no una garantía de significado.
-        Esta es la técnica que usa <a href="/que-es-rag-generacion-aumentada-por-recuperacion/">RAG</a>
+        Esta es la técnica que usa <a href="/que-es-rag-generacion-aumentada-por-recuperacion/">RAG</a>{' '}
         para recuperar los documentos relevantes a una pregunta.
       </p>
+      <p>La proyección 2D pierde información: utiliza la matriz para comparar pares, sin interpretar la distancia del dibujo como una medida exacta.</p>
     </div>
 
-  <p>La proyección 2D pierde información: utiliza la matriz para comparar pares, sin interpretar la distancia del dibujo como una medida exacta.</p>
   <div class="emb-reference">
     <h2>Cómo funciona la similitud semántica</h2>
     <p>
@@ -92,7 +93,10 @@ La receta necesita aceite de oliva</textarea>
 </LabLayout>
 
 <script>
-  import { cosineSimilarity, projectTo2D } from '../../lib/lab/projection'
+  import { cosineSimilarity, labelPlacement, projectTo2D } from '../../lib/lab/projection'
+  import { createEmbedder, type Embedder } from '../../lib/lab/embeddings-client'
+  import { parseSentences } from '../../lib/lab/text-processing'
+  import workerUrl from '../../lib/lab/embeddings.worker?worker&url'
 
   const loadBox = document.getElementById('emb-load') as HTMLDivElement
   const loadBtn = document.getElementById('emb-load-btn') as HTMLButtonElement
@@ -109,66 +113,42 @@ La receta necesita aceite de oliva</textarea>
   const SVG_NS = 'http://www.w3.org/2000/svg'
   const COLORS = ['#A78BFA', '#34D399', '#F472B6', '#60A5FA', '#FBBF24', '#F87171', '#2DD4BF', '#C084FC', '#A3E635', '#FB923C']
 
-  type Embedder = (texts: string[]) => Promise<number[][]>
   let embedder: Embedder | null = null
+  let hasInputWarning = false
 
   loadBtn.addEventListener('click', async () => {
     loadBtn.disabled = true
     progress.hidden = false
+    progressLabel.textContent = 'Preparando…'
     try {
-      const { pipeline, env } = await import('@huggingface/transformers')
-      // Use normal same-origin imports and HTTP caching; the library's WASM
-      // cache creates blob script URLs that our existing CSP intentionally blocks.
-      env.useWasmCache = false
-      // Servir el runtime WASM desde el propio dominio: la CSP bloquea cdn.jsdelivr.net
-      // (por defecto onnxruntime-web lo descarga de ahí). Copiado en build por scripts/copy-ort-wasm.mjs.
-      if (env.backends.onnx.wasm) env.backends.onnx.wasm.wasmPaths = {
-        mjs: '/vendor/ort/ort-wasm-simd-threaded.mjs',
-        wasm: '/vendor/ort/ort-wasm-simd-threaded.wasm',
-      }
-      const fileProgress = new Map<string, { loaded: number; total: number }>()
-      // q8: 118 MB. La variante q4 de este modelo pesa 398 MB (la capa de embeddings
-      // del vocabulario multilingüe no se cuantiza), así que q8 es la opción ligera real.
-      const extractor = await pipeline('feature-extraction', 'Xenova/multilingual-e5-small', {
-        dtype: 'q8',
-        device: 'wasm',
-        progress_callback: (info: { status?: string; file?: string; loaded?: number; total?: number }) => {
-          if (info.status === 'progress' && info.file && info.total) {
-            fileProgress.set(info.file, { loaded: info.loaded ?? 0, total: info.total })
-            let loaded = 0
-            let total = 0
-            for (const f of fileProgress.values()) { loaded += f.loaded; total += f.total }
-            const pct = total > 0 ? (loaded / total) * 100 : 0
-            progressFill.style.width = `${pct.toFixed(1)}%`
-            progressLabel.textContent = `Descargando modelo… ${(loaded / 1048576).toFixed(0)} / ${(total / 1048576).toFixed(0)} MB`
-          } else if (info.status === 'ready') {
-            progressLabel.textContent = 'Modelo listo'
-          }
-        },
+      embedder = await createEmbedder(workerUrl, location.origin, (loaded, total) => {
+        const pct = total > 0 ? (loaded / total) * 100 : 0
+        progressFill.style.width = `${pct.toFixed(1)}%`
+        progressLabel.textContent = `Descargando modelo… ${(loaded / 1048576).toFixed(0)} / ${(total / 1048576).toFixed(0)} MB`
       })
-      embedder = async (texts: string[]) => {
-        // e5 espera prefijo "query: " en las entradas
-        const output = await extractor(texts.map(t => `query: ${t}`), { pooling: 'mean', normalize: true })
-        return output.tolist() as number[][]
-      }
       loadBox.hidden = true
       main.hidden = false
       runBtn.disabled = false
       status.textContent = "Modelo listo. Pulsa Calcular embeddings."
     } catch (err) {
-      progressLabel.textContent = 'No se pudo descargar el modelo. Tu texto se conserva; puedes reintentar.'
+      progressLabel.textContent = 'No se pudo cargar el modelo. Tu texto se conserva; puedes reintentar.'
       loadBtn.textContent = 'Reintentar descarga (~115 MB)'
       console.error(err)
       loadBtn.disabled = false
     }
   })
 
+  function clearResults() {
+    scatter.replaceChildren()
+    matrix.replaceChildren()
+  }
+
   async function runEmbeddings() {
     if (!embedder) return
-    const sentences = input.value.split('\n').map(s => s.trim()).filter(Boolean)
-    if (sentences.length > 12) { status.textContent = 'Introduce como máximo 12 frases; no se ha descartado ninguna.'; return }
-    if (sentences.length < 2) {
-      status.textContent = 'Escribe al menos 2 frases.'
+    const { sentences, error } = parseSentences(input.value)
+    if (error) {
+      clearResults()
+      status.textContent = error
       return
     }
     runBtn.disabled = true
@@ -179,6 +159,7 @@ La receta necesita aceite de oliva</textarea>
       if (input.value !== submittedText) { status.textContent = 'El texto ha cambiado. Pulsa Calcular para actualizar los resultados.'; return }
       renderScatter(sentences, vectors)
       renderMatrix(sentences, vectors)
+      runBtn.textContent = 'Calcular embeddings'
       status.textContent = `Resultado para ${sentences.length} frases.`
     } catch (err) {
       status.textContent = 'No se pudo calcular. Tu texto se conserva; pulsa Reintentar cálculo.'
@@ -188,6 +169,14 @@ La receta necesita aceite de oliva</textarea>
       runBtn.disabled = false
     }
   }
+
+  // Avisa mientras se escribe y no deja en pantalla resultados de frases ya borradas
+  input.addEventListener('input', () => {
+    const { sentences, error } = parseSentences(input.value)
+    if (sentences.length < 2) clearResults()
+    if (error) { status.textContent = error; hasInputWarning = true }
+    else if (hasInputWarning) { status.textContent = embedder ? 'Pulsa Calcular embeddings.' : 'Carga el modelo para calcular.'; hasInputWarning = false }
+  })
 
   runBtn.addEventListener('click', runEmbeddings)
 
@@ -215,7 +204,9 @@ La receta necesita aceite de oliva</textarea>
       circle.setAttribute('opacity', '0.9')
 
       const label = document.createElementNS(SVG_NS, 'text')
-      label.setAttribute('x', String(sx(x) + 11))
+      const placement = labelPlacement(sx(x), W)
+      label.setAttribute('x', String(placement.x))
+      label.setAttribute('text-anchor', placement.anchor)
       label.setAttribute('y', String(sy(y) + 4))
       label.setAttribute('class', 'emb-point-label')
       const short = sentences[i].length > 28 ? sentences[i].slice(0, 28) + '…' : sentences[i]
@@ -314,7 +305,7 @@ La receta necesita aceite de oliva</textarea>
   gap: 24px;
 }
 @media (max-width: 720px) {
-  .emb-main { grid-template-columns: 1fr; }
+  .emb-main { grid-template-columns: minmax(0, 1fr); }
 }
 
 .emb-label {
@@ -374,6 +365,7 @@ La receta necesita aceite de oliva</textarea>
   margin-bottom: 24px;
 }
 .emb-scatter :global(.emb-point-label) { fill: #C8C8E0; font-size: 10px; }
+@media (max-width: 560px) { .emb-scatter :global(.emb-point-label) { font-size: 15px; } }
 
 .emb-matrix-wrap { overflow-x: auto; }
 .emb-matrix {
@@ -407,7 +399,7 @@ La receta necesita aceite de oliva</textarea>
   color: #A78BFA;
   margin-bottom: 10px;
 }
-.emb-explainer p { font-size: 14px; line-height: 1.7; color: #C8C8E0; }
+.emb-explainer p { font-size: 14px; line-height: 1.7; color: #C8C8E0; margin-bottom: 12px; }
 .emb-explainer a { color: #A78BFA; }
 
 .emb-reference { margin-top: 32px; max-width: 680px; }
