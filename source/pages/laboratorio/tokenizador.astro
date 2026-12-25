@@ -40,7 +40,7 @@ const demo = LAB_DEMOS.find(d => d.slug === 'tokenizador')!
       <p>
         Cada bloque de color es un token: la unidad mínima que procesa el modelo. Las palabras frecuentes
         en inglés suelen ser un solo token; el español se fragmenta algo más, y las palabras raras o muy
-        largas se rompen en varios trozos. Por eso el coste de una petición y el límite de la
+        largas se rompen en varios trozos. Por eso el coste de una petición y el límite de la{' '}
         <a href="/como-funciona-el-contexto-en-los-llm/">ventana de contexto</a> se miden en tokens, no en palabras.
       </p>
       <p>
@@ -48,7 +48,7 @@ const demo = LAB_DEMOS.find(d => d.slug === 'tokenizador')!
         los modelos de Anthropic o Google darían recuentos parecidos pero no idénticos.
       </p>
       <p>
-        En la práctica, el español y otros idiomas no occidentales suelen tokenizarse de forma menos eficiente que el inglés: una misma idea expresada en español puede consumir entre un 20% y un 40% más de tokens que en inglés. Esto tiene un impacto directo en el coste y en el espacio disponible en la ventana de contexto, especialmente en aplicaciones que procesan grandes volúmenes de texto. La <a href="/laboratorio/calculadora-contexto/">calculadora de contexto</a> permite comparar ese coste entre los principales modelos actuales.
+        En la práctica, el español suele tokenizarse de forma menos eficiente que el inglés: la misma idea puede consumir más tokens, en una proporción que depende del texto y del tokenizador. Escribe aquí una frase en los dos idiomas para comprobarlo. Esto influye en el coste y en el espacio disponible en la ventana de contexto, especialmente en aplicaciones que procesan grandes volúmenes de texto. La <a href="/laboratorio/calculadora-contexto/">calculadora de contexto</a> permite comparar ese coste entre los principales modelos actuales.
       </p>
     </div>
   </div>
@@ -75,7 +75,9 @@ const demo = LAB_DEMOS.find(d => d.slug === 'tokenizador')!
     status.textContent = 'cargando tokenizador…'
     loading = true
     const mod = await import('gpt-tokenizer/encoding/o200k_base')
-    tokenizer = { encode: mod.encode, decode: mod.decode }
+    // Los tokens especiales (p. ej. <|endoftext|>) escritos por el usuario son texto normal
+    const options = { disallowedSpecial: new Set<string>() }
+    tokenizer = { encode: text => mod.encode(text, options), decode: mod.decode }
     loading = false
     status.textContent = ''
     return tokenizer
@@ -114,6 +116,12 @@ const demo = LAB_DEMOS.find(d => d.slug === 'tokenizador')!
       : ''
   }
 
+  function clearResult() {
+    output.replaceChildren()
+    tokCount.textContent = '—'
+    ratio.textContent = '—'
+  }
+
   const retry = document.getElementById('tok-retry') as HTMLButtonElement
   async function update() {
     charCount.textContent = String(input.value.length)
@@ -122,12 +130,20 @@ const demo = LAB_DEMOS.find(d => d.slug === 'tokenizador')!
     retry.hidden = true
     try {
       await ensureTokenizer()
-      render()
     } catch {
+      clearResult()
       status.textContent = 'No se pudo descargar el tokenizador. Tu texto se conserva.'
       retry.hidden = false
+      return
     } finally {
       loading = false
+    }
+    try {
+      render()
+    } catch (err) {
+      clearResult()
+      status.textContent = 'No se pudo tokenizar este texto. Se conserva para que puedas modificarlo.'
+      console.error(err)
     }
   }
   input.addEventListener('input', debounce(update, INPUT_DEBOUNCE_MS))

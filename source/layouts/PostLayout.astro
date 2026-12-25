@@ -1,7 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro'
 import GenerationDossier from '../components/GenerationDossier.astro'
-import PostInsights from '../components/PostInsights.astro'
 import ReadingToc from '../components/ReadingToc.astro'
 import RelatedReading from '../components/RelatedReading.astro'
 import { getEligibleTags, getModifiedDate } from '../lib/content-policy.mjs'
@@ -10,13 +9,13 @@ import type { MarkdownHeading } from 'astro'
 import { Image, getImage } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
 import type { CollectionEntry } from 'astro:content'
-import { SITE, AUTHOR_PERSON } from '../config'
-import { categoryToSlug, type BlogCategory } from '../lib/categories'
-import { POST_INSIGHTS } from '../data/generated/post-insights'
+import { SITE, AUTHOR_PERSON, PUBLISHER } from '../config'
+import { categoryToSlug, getTagName, type BlogCategory } from '../lib/categories'
 import { KNOWLEDGE_MAP } from '../data/generated/knowledge-map'
 
 interface Props {
   title: string
+  seoTitle?: string
   description: string
   updatedAt?: Date
   headings: MarkdownHeading[]
@@ -40,6 +39,7 @@ interface Props {
 
 const {
   title,
+  seoTitle,
   description,
   pubDate,
   updatedAt,
@@ -74,14 +74,13 @@ const heroOgImage = heroImage
   : null
 const ogImage = heroOgImage ? heroOgImage.src : `/og/${slug}.png`
 const canonicalURL = new URL(`/${slug}/`, SITE.url).href
-const insight = POST_INSIGHTS[slug as keyof typeof POST_INSIGHTS]
 const semanticConnections = KNOWLEDGE_MAP.relatedByPost[slug as keyof typeof KNOWLEDGE_MAP.relatedByPost] ?? []
 
-const CATEGORY_ABOUT: Record<BlogCategory, { '@type': string; name: string; sameAs: string }> = {
+// Arquitectura reúne temas distintos (RAG, agentes, Astro, imágenes): sin entidad común que declarar
+const CATEGORY_ABOUT: Partial<Record<BlogCategory, { '@type': string; name: string; sameAs: string }>> = {
   'Modelos': { '@type': 'Thing', name: 'Modelo de lenguaje', sameAs: 'https://es.wikipedia.org/wiki/Modelo_de_lenguaje' },
   'Inteligencia Artificial': { '@type': 'Thing', name: 'Inteligencia artificial', sameAs: 'https://es.wikipedia.org/wiki/Inteligencia_artificial' },
   'Conceptos': { '@type': 'Thing', name: 'Inteligencia artificial generativa', sameAs: 'https://es.wikipedia.org/wiki/Inteligencia_artificial_generativa' },
-  'Arquitectura': { '@type': 'Thing', name: 'Red neuronal artificial', sameAs: 'https://es.wikipedia.org/wiki/Red_neuronal_artificial' },
   'Herramientas': { '@type': 'Thing', name: 'Inteligencia artificial generativa', sameAs: 'https://es.wikipedia.org/wiki/Inteligencia_artificial_generativa' },
   'Ética': { '@type': 'Thing', name: 'Ética de la inteligencia artificial', sameAs: 'https://es.wikipedia.org/wiki/%C3%89tica_de_la_inteligencia_artificial' },
 }
@@ -95,17 +94,7 @@ const jsonLd = {
   datePublished: pubDate.toISOString(),
   dateModified: modifiedDate.toISOString(),
   author: AUTHOR_PERSON,
-  publisher: {
-    '@type': 'Organization',
-    name: SITE.name,
-    url: SITE.url,
-    logo: {
-      '@type': 'ImageObject',
-      url: new URL('/favicon.svg', SITE.url).href,
-      width: 48,
-      height: 48,
-    },
-  },
+  publisher: PUBLISHER,
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': canonicalURL,
@@ -113,12 +102,12 @@ const jsonLd = {
   articleSection: category,
   keywords: [category, ...tags].join(', '),
   inLanguage: 'es-ES',
-  about: [CATEGORY_ABOUT[category]],
+  ...(CATEGORY_ABOUT[category] && { about: [CATEGORY_ABOUT[category]] }),
 }
 ---
 
 <BaseLayout
-  title={title}
+  title={seoTitle ?? title}
   description={description}
   image={ogImage}
   type="article"
@@ -152,6 +141,9 @@ const jsonLd = {
       <p class="text-lg text-[#A0A0C0] mb-3">{description}</p>
       <p class="text-sm text-[#C8C8E0]">
         Por <a href="/sobre/" rel="author" class="text-[#A78BFA] hover:text-[#C4B5FD] transition-colors">{SITE.author}</a>
+      </p>
+      <p class="text-sm text-[#C8C8E0] mt-1">
+        Texto generado con IA ({generatedBy}) · <span class={humanReviewed ? undefined : 'text-amber-400'}>{humanReviewed ? 'Con revisión humana' : 'Pendiente de revisión humana'}</span> · <a href="#expediente-ia">Ver expediente</a>
       </p>
     </header>
 
@@ -195,14 +187,12 @@ const jsonLd = {
                 href={`/tag/${tag}/`}
                 class="text-[11px] font-medium text-[#A78BFA] border border-[#3A2A5A] bg-[#1C1C2E] px-2.5 py-1 rounded-full hover:bg-[#2A1A4A] hover:border-[#6D28D9] transition-colors"
               >
-                #{tag}
+                {getTagName(tag)}
               </a>
-            : <span class="text-sm text-[#C8C8E0]">#{tag}</span>
+            : <span class="text-sm text-[#C8C8E0]">{getTagName(tag)}</span>
         ))}
       </div>
     )}
-
-    <PostInsights insight={insight} />
 
     <GenerationDossier
       generatedBy={generatedBy}

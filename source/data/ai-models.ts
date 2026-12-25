@@ -19,57 +19,84 @@ export function toPct(dateValue: number): number {
   return Math.max(0, Math.min(100, raw))
 }
 
+// Reparte puntos ordenados en filas: cada uno va a la primera fila donde queda a
+// `minGap` (en %) o más del anterior, de modo que dos botones nunca se solapan.
+export function packRows(pcts: number[], minGap: number): number[] {
+  const lastInRow: number[] = []
+  return pcts.map(pct => {
+    const free = lastInRow.findIndex(last => pct - last >= minGap)
+    const row = free === -1 ? lastInRow.length : free
+    lastInRow[row] = pct
+    return row
+  })
+}
+
 export const AI_MODELS: AIModel[] = [
   // OpenAI
-  { name: 'GPT-3.5',    company: 'OpenAI',    date: 'Nov 2022', dateValue: toDateValue(2022, 11), color: '#10A37F', description: 'Lanzó ChatGPT al mundo. Primer modelo masivo de lenguaje accesible para todos.' },
-  { name: 'GPT-4',      company: 'OpenAI',    date: 'Mar 2023', dateValue: toDateValue(2023,  3), color: '#10A37F', description: 'Gran salto en razonamiento. Multimodal: entendía texto e imágenes por primera vez.' },
-  { name: 'GPT-4o',     company: 'OpenAI',    date: 'May 2024', dateValue: toDateValue(2024,  5), color: '#10A37F', description: 'Más rápido y barato que GPT-4. Audio, imagen y texto unificados en un solo modelo.' },
-  { name: 'o1',         company: 'OpenAI',    date: 'Sep 2024', dateValue: toDateValue(2024,  9), color: '#10A37F', description: 'El primer modelo que "piensa" antes de responder. Razonamiento multi-paso para matemáticas y código.' },
-  { name: 'o3',         company: 'OpenAI',    date: 'Dic 2024', dateValue: toDateValue(2024, 12), color: '#10A37F', description: 'Razonamiento profundo de siguiente nivel. Récord en benchmarks matemáticos, científicos y de programación.' },
-  { name: 'GPT-4.1',    company: 'OpenAI',    date: 'Abr 2025', dateValue: toDateValue(2025,  4), color: '#10A37F', description: 'Mejora enfocada en seguimiento de instrucciones y tareas de agente largas. Optimizado para producción.' },
-  { name: 'GPT-5',      company: 'OpenAI',    date: 'May 2025', dateValue: toDateValue(2025,  5), color: '#10A37F', description: 'Unifica velocidad de GPT-4o y razonamiento de o3. El modelo más capaz de OpenAI hasta la fecha.' },
-  { name: 'GPT-5.5',    company: 'OpenAI',    date: 'Abr 2026', dateValue: toDateValue(2026,  4), color: '#10A37F', description: 'Agente autónomo nativo: planifica, verifica y rectifica sin prompts especiales. Terminal-Bench 2.0: 82,7%.' },
-  { name: 'GPT-5.6 Sol', company: 'OpenAI',   date: 'Jun 2026', dateValue: toDateValue(2026,  6), color: '#10A37F', description: 'Modo ultra: orquesta subagentes en paralelo. Nuevo sistema de naming Sol/Terra/Luna para la familia 5.6.' },
+  { name: 'GPT-3.5', company: 'OpenAI', date: 'Nov 2022', dateValue: toDateValue(2022, 11), color: '#10A37F', description: 'Base del primer ChatGPT, publicado el 30 de noviembre de 2022 como vista previa gratuita.' },
+  { name: 'GPT-4', company: 'OpenAI', date: 'Mar 2023', dateValue: toDateValue(2023,  3), color: '#10A37F', description: 'Acepta texto e imágenes, aunque se lanzó solo con entrada de texto; la de imágenes llegó después.' },
+  { name: 'GPT-4o', company: 'OpenAI', date: 'May 2024', dateValue: toDateValue(2024,  5), color: '#10A37F', description: 'Audio, imagen y texto en un solo modelo. OpenAI cita una respuesta media a audio de 320 milisegundos.' },
+  { name: 'o1', company: 'OpenAI', date: 'Sep 2024', dateValue: toDateValue(2024,  9), color: '#10A37F', description: 'Publicado como o1-preview. Dedica más tiempo a razonar antes de responder.' },
+  { name: 'o3', company: 'OpenAI', date: 'Abr 2025', dateValue: toDateValue(2025,  4), color: '#10A37F', description: 'Disponible el 16 de abril de 2025, junto a o4-mini. Razona usando las herramientas de ChatGPT, como la búsqueda web.' },
+  { name: 'GPT-4.1', company: 'OpenAI', date: 'Abr 2025', dateValue: toDateValue(2025,  4), color: '#10A37F', description: 'Modelo para la API, con mejoras en código, seguimiento de instrucciones y contexto largo, según OpenAI.' },
+  { name: 'GPT-5', company: 'OpenAI', date: 'Ago 2025', dateValue: toDateValue(2025,  8), color: '#10A37F', description: 'Sistema unificado que decide cuándo responder rápido y cuándo razonar más tiempo. Disponible para todos los usuarios de ChatGPT.' },
+  { name: 'GPT-5.5', company: 'OpenAI', date: 'Abr 2026', dateValue: toDateValue(2026,  4), color: '#10A37F', description: 'Orientado a trabajo profesional y tareas de agente. OpenAI publicó un 82,7 % en Terminal-Bench 2.0.' },
+  { name: 'GPT-5.6 Sol', company: 'OpenAI', date: 'Jul 2026', dateValue: toDateValue(2026,  7), color: '#10A37F', description: 'Disponibilidad general el 9 de julio, tras una vista previa limitada en junio. Llega con Terra y Luna; el modo ultra coordina varios agentes en paralelo.' },
+  { name: 'GPT-6 Astra', company: 'OpenAI', date: 'Sep 2026', dateValue: toDateValue(2026,  9), color: '#10A37F', description: 'Publicado el 3 de septiembre para trabajos complejos de principio a fin: razonamiento, código, uso del ordenador e investigación.' },
+  { name: 'GPT-6 Sol y Luna', company: 'OpenAI', date: 'Sep 2026', dateValue: toDateValue(2026,  9), color: '#10A37F', description: 'Publicados el 22 de septiembre. Luna salió a 0,10 dólares por millón de tokens de entrada y Sol, a 2 dólares.' },
+  { name: 'GPT-6.3 Astra', company: 'OpenAI', date: 'Dic 2026', dateValue: toDateValue(2026, 12), color: '#10A37F', description: 'Publicado el 11 de diciembre. Admite audio directo en la API e incorpora, en beta, turnos de razonamiento de hasta 24 horas.' },
 
   // Claude (Anthropic)
-  { name: 'Claude 1',        company: 'Claude', date: 'Mar 2023', dateValue: toDateValue(2023,  3), color: '#CC785C', description: 'Primera respuesta de Anthropic a GPT. Enfocado en seguridad y reducir alucinaciones.' },
-  { name: 'Claude 2',        company: 'Claude', date: 'Jul 2023', dateValue: toDateValue(2023,  7), color: '#CC785C', description: 'Contexto de 100 000 tokens — el doble que la competencia. Ideal para analizar documentos largos.' },
-  { name: 'Claude 3 Opus',   company: 'Claude', date: 'Mar 2024', dateValue: toDateValue(2024,  3), color: '#CC785C', description: 'Superó a GPT-4 en benchmarks clave. La familia Haiku / Sonnet / Opus introdujo distintas velocidades y precios.' },
-  { name: 'Claude 3.5 Sonnet', company: 'Claude', date: 'Jun 2024', dateValue: toDateValue(2024,  6), color: '#CC785C', description: 'El modelo más usado de Anthropic. Equilibrio perfecto entre velocidad, coste e inteligencia. Referente en coding.' },
-  { name: 'Claude 3.7 Sonnet', company: 'Claude', date: 'Feb 2025', dateValue: toDateValue(2025,  2), color: '#CC785C', description: 'Primer modelo de Anthropic con razonamiento extendido activable. Lidera benchmarks de programación.' },
-  { name: 'Claude Sonnet 4',   company: 'Claude', date: 'May 2025', dateValue: toDateValue(2025,  5), color: '#CC785C', description: 'Generación 4 de Claude. Razonamiento y codificación de frontera. Motor de Claude Code y agentes autónomos.' },
-  { name: 'Claude Opus 4',     company: 'Claude', date: 'May 2025', dateValue: toDateValue(2025,  5), color: '#CC785C', description: 'El modelo más potente de Anthropic. Diseñado para tareas de agente complejas y razonamiento de máxima profundidad.' },
-  { name: 'Claude Opus 4.8',   company: 'Claude', date: 'May 2026', dateValue: toDateValue(2026,  5), color: '#CC785C', description: 'Mejoras en codificación, razonamiento y agentes autónomos. 4× menos propenso a ignorar defectos en código. Modo rápido 2.5× más veloz y 3× más económico.' },
-  { name: 'Claude Fable 5',   company: 'Claude', date: 'Jun 2026', dateValue: toDateValue(2026,  6), color: '#CC785C', description: 'Primera clase de inteligencia distinta de Anthropic. Salvaguardas integradas en inferencia. Primero en FrontierCode entre modelos de frontera.' },
+  { name: 'Claude 1', company: 'Claude', date: 'Mar 2023', dateValue: toDateValue(2023,  3), color: '#CC785C', description: 'Primer modelo público de Anthropic, lanzado el 14 de marzo de 2023.' },
+  { name: 'Claude 2', company: 'Claude', date: 'Jul 2023', dateValue: toDateValue(2023,  7), color: '#CC785C', description: 'Hasta 100 000 tokens por petición, suficiente para documentos de cientos de páginas.' },
+  { name: 'Claude 3 Opus', company: 'Claude', date: 'Mar 2024', dateValue: toDateValue(2024,  3), color: '#CC785C', description: 'El mayor de una familia de tres tamaños: Haiku, Sonnet y Opus. Anthropic lo situó por delante de sus competidores en la mayoría de pruebas habituales.' },
+  { name: 'Claude 3.5 Sonnet', company: 'Claude', date: 'Jun 2024', dateValue: toDateValue(2024,  6), color: '#CC785C', description: 'El doble de rápido que Claude 3 Opus y con mejores resultados en las pruebas de Anthropic.' },
+  { name: 'Claude 3.7 Sonnet', company: 'Claude', date: 'Feb 2025', dateValue: toDateValue(2025,  2), color: '#CC785C', description: 'Modelo híbrido: responde al instante o razona paso a paso, y la API permite fijar cuánto. Se presentó junto a Claude Code.' },
+  { name: 'Claude Sonnet 4', company: 'Claude', date: 'May 2025', dateValue: toDateValue(2025,  5), color: '#CC785C', description: 'Sucesor de Sonnet 3.7, con mejoras en código y razonamiento. Disponible también para usuarios gratuitos.' },
+  { name: 'Claude Opus 4', company: 'Claude', date: 'May 2025', dateValue: toDateValue(2025,  5), color: '#CC785C', description: 'Pensado para tareas largas y agentes. Anthropic publicó un 72,5 % en SWE-bench.' },
+  { name: 'Claude Opus 4.8', company: 'Claude', date: 'May 2026', dateValue: toDateValue(2026,  5), color: '#CC785C', description: 'Según Anthropic, unas cuatro veces menos propenso que su predecesor a pasar por alto fallos en su propio código.' },
+  { name: 'Claude Fable 5', company: 'Claude', date: 'Jun 2026', dateValue: toDateValue(2026,  6), color: '#CC785C', description: 'Primer modelo de clase Mythos para uso general. Las consultas sobre ciertos temas sensibles las responde Opus 4.8.' },
+  { name: 'Claude Opus 5', company: 'Claude', date: 'Jul 2026', dateValue: toDateValue(2026,  7), color: '#CC785C', description: 'Publicado el 24 de julio como sucesor de Opus 4.8, con ventana de contexto de 1 millón de tokens.' },
+  { name: 'Claude Opus 5.5', company: 'Claude', date: 'Sep 2026', dateValue: toDateValue(2026,  9), color: '#CC785C', description: 'Publicado el 22 de septiembre para programación con agentes y trabajo de conocimiento de larga duración.' },
+  { name: 'Claude Haiku 5.5', company: 'Claude', date: 'Oct 2026', dateValue: toDateValue(2026, 10), color: '#CC785C', description: 'Modelo para gran volumen y baja latencia, con ventana de 1 millón de tokens. Encarece la petición si la entrada supera los 100 000 tokens.' },
+  { name: 'Claude Fable 5.2', company: 'Claude', date: 'Nov 2026', dateValue: toDateValue(2026, 11), color: '#CC785C', description: 'Publicado el 9 de noviembre para razonamiento exigente y tareas largas de agente. Mythos 5.2 queda para organizaciones verificadas.' },
+  { name: 'Claude Opus 5.6 y Sonnet 5.6', company: 'Claude', date: 'Dic 2026', dateValue: toDateValue(2026, 12), color: '#CC785C', description: 'Publicados el 21 de diciembre. Mantienen los precios de Opus 5.5 y Sonnet 5.5.' },
 
   // Gemini (Google)
-  { name: 'Gemini 1.0',      company: 'Gemini', date: 'Dic 2023', dateValue: toDateValue(2023, 12), color: '#8AB4F8', description: 'Primer modelo nativo multimodal de Google. Integrado en todo el ecosistema Google.' },
-  { name: 'Gemini 1.5 Pro',  company: 'Gemini', date: 'May 2024', dateValue: toDateValue(2024,  5), color: '#8AB4F8', description: 'Contexto de 1 millón de tokens. Podía analizar libros enteros u horas de vídeo de un tirón.' },
-  { name: 'Gemini 2.0 Flash', company: 'Gemini', date: 'Feb 2025', dateValue: toDateValue(2025,  2), color: '#8AB4F8', description: 'Velocidad de inferencia muy alta con capacidades multimodales nativas. Base de los agentes de Google.' },
-  { name: 'Gemini 2.5 Pro',  company: 'Gemini', date: 'Mar 2025', dateValue: toDateValue(2025,  3), color: '#8AB4F8', description: 'El modelo más capaz de Google. Razonamiento avanzado, compite con o3 y Claude en ciencia y código.' },
-  { name: 'Gemini 2.5 Flash', company: 'Gemini', date: 'May 2025', dateValue: toDateValue(2025,  5), color: '#8AB4F8', description: 'Versión rápida y económica de Gemini 2.5. Razonamiento activable con coste mínimo.' },
-  { name: 'Gemini 3.5 Flash', company: 'Gemini', date: 'May 2026', dateValue: toDateValue(2026,  5), color: '#8AB4F8', description: '4× más rápido que otros modelos de frontera con inteligencia equiparable a los modelos insignia. Lidera en agentes, programación y multimodalidad.' },
-  { name: 'Gemini 3.5 Pro',   company: 'Gemini', date: 'Jun 2026', dateValue: toDateValue(2026,  6), color: '#8AB4F8', description: 'Modelo insignia de la serie 3.5. Anunciado en mayo 2026, lanzamiento público en junio. Máxima capacidad de la familia Gemini.' },
+  { name: 'Gemini 1.0', company: 'Gemini', date: 'Dic 2023', dateValue: toDateValue(2023, 12), color: '#8AB4F8', description: 'Diseñado desde el inicio como multimodal: texto, código, audio, imagen y vídeo.' },
+  { name: 'Gemini 1.5 Pro', company: 'Gemini', date: 'May 2024', dateValue: toDateValue(2024,  5), color: '#8AB4F8', description: 'Disponibilidad general en la API en mayo; se había presentado en febrero con hasta 1 millón de tokens de contexto en vista previa privada.' },
+  { name: 'Gemini 2.0 Flash', company: 'Gemini', date: 'Feb 2025', dateValue: toDateValue(2025,  2), color: '#8AB4F8', description: 'Disponibilidad general el 5 de febrero, tras una versión experimental en diciembre de 2024.' },
+  { name: 'Gemini 2.5 Pro', company: 'Gemini', date: 'Mar 2025', dateValue: toDateValue(2025,  3), color: '#8AB4F8', description: 'Versión experimental de un modelo que razona antes de responder, con 1 millón de tokens de contexto.' },
+  { name: 'Gemini 2.5 Flash', company: 'Gemini', date: 'Jun 2025', dateValue: toDateValue(2025,  6), color: '#8AB4F8', description: 'Primera versión estable el 17 de junio, tras una vista previa en abril.' },
+  { name: 'Gemini 3 Pro', company: 'Gemini', date: 'Nov 2025', dateValue: toDateValue(2025, 11), color: '#8AB4F8', description: 'Vista previa publicada el 18 de noviembre, primer modelo de la serie Gemini 3.' },
+  { name: 'Gemini 3.5 Flash', company: 'Gemini', date: 'May 2026', dateValue: toDateValue(2026,  5), color: '#8AB4F8', description: 'Orientado a agentes y código. Google lo situó por encima de Gemini 3.1 Pro en pruebas como Terminal-Bench 2.1.' },
+  { name: 'Gemini 4 Argon', company: 'Gemini', date: 'Oct 2026', dateValue: toDateValue(2026, 10), color: '#8AB4F8', description: 'Publicado el 13 de octubre para código, agentes, matemáticas y ciencia. Desde el 15 de diciembre sus peticiones se redirigen a Gemini Carbon.' },
+  { name: 'Gemini Carbon', company: 'Gemini', date: 'Nov 2026', dateValue: toDateValue(2026, 11), color: '#8AB4F8', description: 'Publicado el 10 de noviembre. Google lo presenta como su modelo de razonamiento más capaz.' },
+  { name: 'Gemini Helium', company: 'Gemini', date: 'Dic 2026', dateValue: toDateValue(2026, 12), color: '#8AB4F8', description: 'Publicado el 18 de diciembre para tareas de gran volumen y subagentes en paralelo, con 1 millón de tokens de contexto.' },
 
   // Meta
-  { name: 'Llama 3',    company: 'Meta',      date: 'Abr 2024', dateValue: toDateValue(2024,  4), color: '#4A94F5', description: 'El modelo open source más descargado de la historia. Igualó a GPT-3.5 y se ejecuta en local.' },
-  { name: 'Llama 3.1',  company: 'Meta',      date: 'Jul 2024', dateValue: toDateValue(2024,  7), color: '#4A94F5', description: 'Versión 405B competidora directa de GPT-4. Open source con contexto de 128k tokens.' },
-  { name: 'Llama 4',    company: 'Meta',      date: 'Abr 2025', dateValue: toDateValue(2025,  4), color: '#4A94F5', description: 'Arquitectura Mixture of Experts (MoE). Multimodal nativo. Lidera los rankings open source.' },
-  { name: 'Muse Spark', company: 'Meta',      date: 'Abr 2026', dateValue: toDateValue(2026,  4), color: '#4A94F5', description: 'Primer modelo de Meta Superintelligence Labs. Multimodal nativo con razonamiento por orquestación de varios agentes en paralelo.' },
+  { name: 'Llama 3', company: 'Meta', date: 'Abr 2024', dateValue: toDateValue(2024,  4), color: '#4A94F5', description: 'Modelos de pesos abiertos de 8B y 70B parámetros.' },
+  { name: 'Llama 3.1', company: 'Meta', date: 'Jul 2024', dateValue: toDateValue(2024,  7), color: '#4A94F5', description: 'Añade una versión de 405B parámetros y amplía el contexto a 128K tokens.' },
+  { name: 'Llama 4', company: 'Meta', date: 'Abr 2025', dateValue: toDateValue(2025,  4), color: '#4A94F5', description: 'Scout y Maverick: multimodales nativos con arquitectura Mixture of Experts (MoE).' },
+  { name: 'Muse Spark', company: 'Meta', date: 'Abr 2026', dateValue: toDateValue(2026,  4), color: '#4A94F5', description: 'Primer modelo Muse de Meta Superintelligence Labs. Multimodal, con uso de herramientas y orquestación de varios agentes.' },
+  { name: 'Muse Wonder', company: 'Meta', date: 'Oct 2026', dateValue: toDateValue(2026, 10), color: '#4A94F5', description: 'Publicado el 12 de octubre en la API de Meta y en Muse Code, orientado a programación y agentes. La API lo ofrece en vista previa.' },
 
   // DeepSeek
-  { name: 'DeepSeek V2',  company: 'DeepSeek', date: 'May 2024', dateValue: toDateValue(2024,  5), color: '#5B8DEF', description: 'Modelo chino open source. Igualó a GPT-4 con una fracción del coste de entrenamiento.' },
-  { name: 'DeepSeek V3',  company: 'DeepSeek', date: 'Dic 2024', dateValue: toDateValue(2024, 12), color: '#5B8DEF', description: 'Rendimiento de frontera a coste mínimo. Cuestionó la ventaja tecnológica occidental.' },
-  { name: 'DeepSeek R1',  company: 'DeepSeek', date: 'Ene 2025', dateValue: toDateValue(2025,  1), color: '#5B8DEF', description: 'Razonamiento open source rival de o1. Su lanzamiento sacudió la industria y hundió bolsas tecnológicas.' },
-  { name: 'DeepSeek V3.2', company: 'DeepSeek', date: 'Dic 2025', dateValue: toDateValue(2025, 12), color: '#5B8DEF', description: 'Open source bajo licencia MIT. Razonamiento en tool-use nativo y nueva arquitectura de atención dispersa.' },
-  { name: 'DeepSeek V4',  company: 'DeepSeek', date: 'Abr 2026', dateValue: toDateValue(2026,  4), color: '#5B8DEF', description: '1,6 billones de parámetros MoE con ventana de 1M tokens. Primer modelo frontera optimizado para chips domésticos chinos.' },
+  { name: 'DeepSeek V2', company: 'DeepSeek', date: 'May 2024', dateValue: toDateValue(2024,  5), color: '#5B8DEF', description: 'Modelo MoE de 236B parámetros, 21B activos por token, con contexto de 128K.' },
+  { name: 'DeepSeek V3', company: 'DeepSeek', date: 'Dic 2024', dateValue: toDateValue(2024, 12), color: '#5B8DEF', description: 'Sustituyó a la versión anterior en la API de DeepSeek el 26 de diciembre.' },
+  { name: 'DeepSeek R1', company: 'DeepSeek', date: 'Ene 2025', dateValue: toDateValue(2025,  1), color: '#5B8DEF', description: 'Modelo de razonamiento con licencia MIT. DeepSeek lo equiparó en rendimiento a o1.' },
+  { name: 'DeepSeek V3.2', company: 'DeepSeek', date: 'Dic 2025', dateValue: toDateValue(2025, 12), color: '#5B8DEF', description: 'Pesos publicados. Primer modelo de DeepSeek que integra el razonamiento en el uso de herramientas.' },
+  { name: 'DeepSeek V4', company: 'DeepSeek', date: 'Abr 2026', dateValue: toDateValue(2026,  4), color: '#5B8DEF', description: 'Vista previa con pesos abiertos y 1 millón de tokens de contexto. La versión Pro suma 1,6 billones de parámetros, 49 000 millones activos.' },
+  { name: 'DeepSeek V4.1 Flash', company: 'DeepSeek', date: 'Sep 2026', dateValue: toDateValue(2026,  9), color: '#5B8DEF', description: 'Publicado el 10 de septiembre. Es el modelo más pequeño de una arquitectura nueva, con comprensión visual nativa.' },
 
   // Grok (xAI)
-  { name: 'Grok 1',  company: 'Grok', date: 'Nov 2023', dateValue: toDateValue(2023, 11), color: '#9BA3AF', description: 'Modelo de xAI integrado en X (Twitter). Acceso único a datos en tiempo real de la red social.' },
-  { name: 'Grok 2',  company: 'Grok', date: 'Ago 2024', dateValue: toDateValue(2024,  8), color: '#9BA3AF', description: 'Competidor serio de GPT-4o. Generación de imágenes con el modelo Aurora integrado.' },
-  { name: 'Grok 3',  company: 'Grok', date: 'Feb 2025', dateValue: toDateValue(2025,  2), color: '#9BA3AF', description: '10× más cómputo que Grok 2. Modo DeepSearch para razonamiento profundo paso a paso.' },
-  { name: 'Grok 4',  company: 'Grok', date: 'Jul 2025', dateValue: toDateValue(2025,  7), color: '#9BA3AF', description: 'Primer modelo en superar el 50% en Humanity\'s Last Exam. Tool-use nativo y búsqueda en tiempo real en X.' },
-  { name: 'Grok 4.1', company: 'Grok', date: 'Nov 2025', dateValue: toDateValue(2025, 11), color: '#9BA3AF', description: 'Menor tasa de alucinaciones y mayor inteligencia emocional. Modo thinking y ventana de contexto de 2M tokens.' },
+  { name: 'Grok 1', company: 'Grok', date: 'Nov 2023', dateValue: toDateValue(2023, 11), color: '#9BA3AF', description: 'Primer modelo Grok publicado por xAI, con acceso a información en tiempo real de X.' },
+  { name: 'Grok 2', company: 'Grok', date: 'Ago 2024', dateValue: toDateValue(2024,  8), color: '#9BA3AF', description: 'Beta en X junto a Grok 2 mini. La generación de imágenes se probaba con FLUX.1, de Black Forest Labs.' },
+  { name: 'Grok 3', company: 'Grok', date: 'Feb 2025', dateValue: toDateValue(2025,  2), color: '#9BA3AF', description: 'Beta entrenada, según xAI, con 10 veces más cómputo que los modelos punteros anteriores. Incluye variantes de razonamiento.' },
+  { name: 'Grok 4', company: 'Grok', date: 'Jul 2025', dateValue: toDateValue(2025,  7), color: '#9BA3AF', description: 'La variante Grok 4 Heavy alcanzó un 50,7 % en el subconjunto de texto de Humanity\'s Last Exam, según xAI.' },
+  { name: 'Grok 4.1', company: 'Grok', date: 'Nov 2025', dateValue: toDateValue(2025, 11), color: '#9BA3AF', description: 'xAI destaca menos alucinaciones y mejor trato conversacional. La ventana de 2 millones de tokens corresponde a Grok 4.1 Fast.' },
+  { name: 'Grok 4.5', company: 'Grok', date: 'Jul 2026', dateValue: toDateValue(2026,  7), color: '#9BA3AF', description: 'En la API desde el 8 de julio para código y agentes, con esfuerzo de razonamiento configurable.' },
+  { name: 'Grok 4.7', company: 'Grok', date: 'Sep 2026', dateValue: toDateValue(2026,  9), color: '#9BA3AF', description: 'Publicado el 21 de septiembre, con ventana de 500K tokens y entrada de texto e imágenes.' },
 ]
 
 export const COMPANIES = [...new Set(AI_MODELS.map(m => m.company))]

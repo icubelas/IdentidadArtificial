@@ -24,7 +24,7 @@ async function update() {
     indexPromise ??= fetch('/archivo/indice.json').then(response => { if (!response.ok) throw new Error('index'); return response.json() }).catch(error => { indexPromise = undefined; throw error })
     const matches = searchArticles(await indexPromise, query)
     if (turn !== version) return
-    status.textContent = matches.length ? `${matches.length} artículos encontrados` : 'No hay coincidencias. Prueba con menos palabras o con otro tema.'
+    status.textContent = matches.length ? (matches.length === 1 ? '1 artículo encontrado' : `${matches.length} artículos encontrados`) : 'No hay coincidencias. Prueba con menos palabras o con otro tema.'
     const list = document.createElement('ul')
     for (const match of matches) {
       const item = document.createElement('li'), title = document.createElement('h2'), link = document.createElement('a'), description = document.createElement('p'), date = document.createElement('time')

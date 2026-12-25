@@ -94,32 +94,103 @@ export const CATEGORY_CONFIG: Record<BlogCategory, CategoryConfig> = {
 export const CATEGORY_EDITORIAL: Record<BlogCategory, { title: string; introduction: string; featuredSlugs: string[] }> = {
   Modelos: {
     title: 'Modelos de IA',
-    introduction: 'Entiende qué cambia con cada modelo y para qué tareas resulta útil. Comparamos capacidades, pruebas y límites para que puedas interpretar los anuncios con contexto.',
+    introduction: 'Qué cambia con cada modelo de IA y para qué tareas resulta útil: capacidades, pruebas y límites para interpretar los anuncios con contexto.',
     featuredSlugs: ['gpt-6-astra-novedades-frente-gpt-5-6', 'gpt-5-6-sol-nueva-generacion-openai'],
   },
   'Inteligencia Artificial': {
     title: 'La IA en la práctica',
-    introduction: 'Descubre cómo se aplica la inteligencia artificial y qué efectos tiene fuera de las demostraciones. Empieza por los agentes y continúa con casos concretos de uso.',
+    introduction: 'Cómo se aplica la inteligencia artificial y qué efectos tiene fuera de las demostraciones: agentes, empresas y casos concretos de uso.',
     featuredSlugs: ['que-son-los-agentes-de-ia', 'airbus-ia-aterrizaje-autonomo'],
   },
   Conceptos: {
     title: 'Conceptos para comprender la IA',
-    introduction: 'Aclara las ideas que aparecen al usar un asistente: contexto, instrucciones y ciclos de trabajo. Estas lecturas explican cómo influyen en las respuestas y sus límites.',
+    introduction: 'Las ideas que aparecen al usar un asistente de IA: contexto, instrucciones y ciclos de trabajo, y cómo influyen en sus respuestas.',
     featuredSlugs: ['como-funciona-el-contexto-en-los-llm', 'prompt-engineering-vs-loop-engineering'],
   },
   Arquitectura: {
     title: 'Cómo se construyen los sistemas de IA',
-    introduction: 'Explora las piezas que conectan modelos, documentos y herramientas. Las guías parten de su utilidad y avanzan hacia decisiones técnicas y límites de funcionamiento.',
+    introduction: 'Las piezas que conectan modelos, documentos y herramientas: para qué sirven, qué decisiones técnicas exigen y dónde están sus límites.',
     featuredSlugs: ['que-es-rag-generacion-aumentada-por-recuperacion', 'agentes-autonomos-2026-arquitectura-y-limites'],
   },
   Herramientas: {
     title: 'Herramientas para trabajar con IA',
-    introduction: 'Conoce aplicaciones y funciones que puedes incorporar a tu trabajo. Cada análisis explica qué permiten hacer, cómo encajan en una tarea y qué debes comprobar antes de depender de ellas.',
-    featuredSlugs: ['codex-plugins-roles-sites-openai-2026', 'claude-code-security-anthropic'],
+    introduction: 'Aplicaciones y funciones de IA para el trabajo: qué permiten hacer, cómo encajan en una tarea y qué comprobar antes de depender de ellas.',
+    featuredSlugs: ['openai-devday-2026-novedades-planes-cuentas', 'claude-code-security-anthropic'],
   },
   Ética: {
     title: 'Ética y decisiones sobre IA',
-    introduction: 'Examina cómo el uso de IA afecta a creadores, equipos y usuarios. Estas lecturas ponen sobre la mesa los argumentos y las decisiones que acompañan a la tecnología.',
+    introduction: 'Cómo afecta el uso de la IA a creadores, equipos y usuarios, con los argumentos y las decisiones que acompañan a la tecnología.',
     featuredSlugs: ['ia-desarrollo-videojuegos-debate'],
   },
+}
+
+/** Nombre visible y tema de las etiquetas con página propia. El tema completa «N artículos sobre…». */
+export const TAG_EDITORIAL: Record<string, { name: string; topic: string }> = {
+  openai: { name: 'OpenAI', topic: 'OpenAI: los modelos GPT, ChatGPT y Codex, la investigación en seguridad y matemáticas y los anuncios de la compañía' },
+  anthropic: { name: 'Anthropic', topic: 'Anthropic: los modelos Claude, el acceso a Mythos y Fable, la ciberseguridad y la salida a bolsa de la compañía' },
+  agentes: { name: 'Agentes', topic: 'agentes: cómo planifican, qué herramientas usan, qué productos los incorporan y dónde están sus límites' },
+  'agentes-ia': { name: 'Agentes de IA', topic: 'agentes de IA en la práctica: programación, uso del ordenador, seguridad informática y problemas matemáticos' },
+  llm: { name: 'LLM', topic: 'grandes modelos de lenguaje (LLM): contexto, recuperación de documentos, instrucciones, agentes y lanzamientos' },
+  ciberseguridad: { name: 'Ciberseguridad', topic: 'ciberseguridad e IA: búsqueda de vulnerabilidades, revisión de código y modelos con acceso restringido' },
+  claude: { name: 'Claude', topic: 'Claude, el modelo de Anthropic: lanzamientos, agentes gestionados, caídas del servicio y negocio de la compañía' },
+  mythos: { name: 'Claude Mythos', topic: 'Claude Mythos, de Anthropic: lanzamiento, vulnerabilidades encontradas y decisiones del Gobierno de EE. UU.' },
+  fable: { name: 'Claude Fable', topic: 'Claude Fable, de Anthropic: lanzamiento, relación con Mythos y restricciones de acceso del Gobierno de EE. UU.' },
+  chatgpt: { name: 'ChatGPT', topic: 'ChatGPT: planes y novedades, agentes para equipos de trabajo, Codex en el móvil y caídas del servicio' },
+  razonamiento: { name: 'Razonamiento', topic: 'razonamiento en modelos de IA: qué hacen antes de responder, para qué tareas sirve y qué se sabe de sus límites' },
+  apple: { name: 'Apple', topic: 'Apple y la inteligencia artificial: Siri, Apple Intelligence y su integración en los dispositivos de la marca' },
+  'apple-intelligence': { name: 'Apple Intelligence', topic: 'Apple Intelligence: funciones anunciadas, relación con Siri y papel dentro del ecosistema de Apple' },
+  siri: { name: 'Siri', topic: 'Siri y su renovación con Apple Intelligence: qué ha anunciado Apple y cómo encaja en sus dispositivos' },
+  google: { name: 'Google', topic: 'Google y su inteligencia artificial: los mundos interactivos de Genie 3, los agentes personales y Gemini' },
+  automatizacion: { name: 'Automatización', topic: 'automatización con IA: agentes que ejecutan tareas, modelos que toman decisiones y límites de su autonomía' },
+  productividad: { name: 'Productividad', topic: 'productividad con IA: agentes gestionados, espacios de trabajo en ChatGPT y herramientas para equipos' },
+  codex: { name: 'Codex', topic: 'Codex, el agente de programación de OpenAI: trabajo desde el móvil, novedades y acceso según el plan' },
+  'gpt-5-6': { name: 'GPT-5.6', topic: 'GPT-5.6, de OpenAI: qué modelos forman la familia, cómo se presentaron y qué cambió con GPT-6 Astra' },
+  astro: { name: 'Astro', topic: 'Astro en este sitio: por qué se eligió para publicar el blog y cómo se optimizan sus imágenes en AVIF' },
+}
+
+const TAG_NAMES: Record<string, string> = {
+  'gpt-5-5': 'GPT-5.5',
+  'gpt-6': 'GPT-6',
+  'gpt-6-astra': 'GPT-6 Astra',
+  'gpt-image-2': 'GPT Image 2',
+  'agentes-de-ia': 'Agentes de IA',
+  'seguridad-ia': 'Seguridad de la IA',
+  'claude-code': 'Claude Code',
+  'claude-fable-5': 'Claude Fable 5',
+  'claude-opus': 'Claude Opus',
+  'ios-27': 'iOS 27',
+  'genie-3': 'Genie 3',
+  'rtx-spark': 'RTX Spark',
+  'typesafe-ai': 'TypeSafe AI',
+  'navier-stokes': 'Navier-Stokes',
+  'no-cot': 'No-CoT',
+  'zero-day': 'Zero-day',
+  'revision-codigo': 'Revisión de código',
+  'modelos-decision': 'Modelos de decisión',
+  'chips-ia': 'Chips de IA',
+  openclaw: 'OpenClaw',
+  deepmind: 'DeepMind',
+}
+
+// Siglas y tildes que el slug pierde
+const TAG_WORDS: Record<string, string> = {
+  ai: 'AI', amd: 'AMD', api: 'API', avif: 'AVIF', ia: 'IA', npc: 'NPC', rag: 'RAG', wwdc: 'WWDC',
+  autonomia: 'autonomía', aviacion: 'aviación', etica: 'ética', generacion: 'generación',
+  graficos: 'gráficos', inversion: 'inversión', investigacion: 'investigación', matematicas: 'matemáticas',
+  optimizacion: 'optimización', programacion: 'programación', regulacion: 'regulación',
+  valoracion: 'valoración', vision: 'visión',
+}
+
+export function getTagName(tag: string): string {
+  const known = TAG_EDITORIAL[tag]?.name ?? TAG_NAMES[tag]
+  if (known) return known
+  const name = tag.split('-').map(word => TAG_WORDS[word] ?? word).join(' ')
+  return name.charAt(0).toLocaleUpperCase('es') + name.slice(1)
+}
+
+export function getTagDescription(tag: string, count: number): string {
+  const topic = TAG_EDITORIAL[tag]?.topic
+  return topic
+    ? `${count} artículos sobre ${topic}.`
+    : `${count} artículos en español sobre ${getTagName(tag)}, con enlaces a temas relacionados. Cada uno indica su estado de revisión.`
 }

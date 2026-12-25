@@ -25,15 +25,31 @@ const postNodes = displayNodes.filter(node => node.type === 'post')
 const conceptNodes = displayNodes.filter(node => node.type !== 'post')
 const placed = new Map<string, { x: number; y: number }>()
 
-postNodes.forEach((node, index) => {
-  const angle = (Math.PI * 2 * index) / Math.max(1, postNodes.length)
-  placed.set(node.id, { x: 50 + Math.cos(angle) * 34, y: 50 + Math.sin(angle) * 32 })
-})
+// Columnas en vez de anillos: cada nodo tiene celda propia y ninguno se solapa.
+// Centros en px sobre el ancho mínimo del lienzo (850px); los conceptos ocupan el centro.
+const CANVAS_WIDTH = 850
+const ROW_HEIGHT = 54
+const POST_COLUMNS = [70, 200, 650, 780]
+const CONCEPT_COLUMNS = [345, 505]
+const rowCount = Math.max(
+  Math.ceil(postNodes.length / POST_COLUMNS.length),
+  Math.ceil(conceptNodes.length / CONCEPT_COLUMNS.length),
+  1
+)
+const canvasHeight = rowCount * ROW_HEIGHT + 24
 
-conceptNodes.forEach((node, index) => {
-  const angle = (Math.PI * 2 * index) / Math.max(1, conceptNodes.length)
-  placed.set(node.id, { x: 50 + Math.cos(angle) * 18, y: 50 + Math.sin(angle) * 16 })
-})
+function place(group: readonly Node[], columns: number[]) {
+  const rows = Math.ceil(group.length / columns.length)
+  const top = (canvasHeight - rows * ROW_HEIGHT) / 2
+  group.forEach((node, index) => {
+    placed.set(node.id, {
+      x: (columns[index % columns.length] / CANVAS_WIDTH) * 100,
+      y: ((top + (Math.floor(index / columns.length) + 0.5) * ROW_HEIGHT) / canvasHeight) * 100,
+    })
+  })
+}
+place(postNodes, POST_COLUMNS)
+place(conceptNodes, CONCEPT_COLUMNS)
 
 const visibleLinks = links
   .map(link => ({ ...link, from: placed.get(link.source), to: placed.get(link.target) }))
@@ -51,8 +67,8 @@ const visibleLinks = links
   <ul class="graph-post-list">{postNodes.map(node => <li data-post-id={node.id}><a href={`/${node.slug}/`}>{node.label}</a></li>)}</ul>
   <details class="graph-shell"><summary>Explorar las conexiones en el grafo</summary>
   <p>La posición es ilustrativa: la distancia entre nodos no mide la similitud. Selecciona un concepto para filtrar también la lista.</p>
-  <div class="graph-canvas" aria-label="Grafo semántico de artículos y conceptos">
-    <svg viewBox="0 0 100 100" aria-hidden="true">
+  <div class="graph-canvas" style={`height:${canvasHeight}px`} aria-label="Grafo semántico de artículos y conceptos">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       {visibleLinks.map(link => (
         <line
           x1={link.from?.x}
@@ -126,7 +142,6 @@ const visibleLinks = links
 .graph-canvas {
   min-width: 850px;
   position: relative;
-  min-height: 620px;
   background:
     linear-gradient(rgba(42,42,64,.55) 1px, transparent 1px),
     linear-gradient(90deg, rgba(42,42,64,.55) 1px, transparent 1px),
@@ -141,6 +156,7 @@ svg {
 }
 .edge {
   stroke: rgba(160, 160, 192, .22);
+  vector-effect: non-scaling-stroke;
 }
 .edge-semantic { stroke: rgba(96, 165, 250, .42); }
 .edge-category { stroke: rgba(167, 139, 250, .32); }
@@ -208,7 +224,6 @@ svg {
 .legend .company { background: #60A5FA; }
 .legend .category { background: #FBBF24; }
 @media (max-width: 720px) {
-  .graph-canvas { min-height: 540px; }
   .node-post { width: 92px; font-size: 10px; }
   .node span { max-width: 92px; }
 }

@@ -6,6 +6,8 @@
 **Stack analizado entonces:** Astro 6 · Cloudflare Workers · Output estático
 **Estado actual de arquitectura:** consulta [`README.md`](README.md) y [`CLAUDE.md`](CLAUDE.md). El proyecto usa Astro 7, salida server y prerender explícito.
 
+**Corrección (2026-12-25):** esta auditoría daba por hecho que las URL retiradas respondían HTTP 410. En producción responden **404**: los assets estáticos contestan antes de que la petición llegue al middleware, que es quien generaría el 410. Comprobado ese día en 13 rutas retiradas (artículos, etiquetas, prefijos y sitemaps de WordPress). Para la desindexación basta con el 404.
+
 ---
 
 ## Technical Score: 88 / 100
@@ -37,7 +39,7 @@ Basado en `reports/url-inspection-2026-05-29.json`:
 | URL unknown to Google | 18 | ⚠️ categorías + tags nuevos (en sitemap, no rastreados aún) |
 | Not found (404) | 1 | ⚠️ /tag/chatgpt/ (ver nota) |
 
-**Nota /tag/chatgpt/:** El middleware devuelve 410 para esta URL (está en `GONE_PATHS`). El estado 404 en GSC es caché de 2026-05-25, anterior al despliegue actual. Se resolverá en el próximo rastreo de Google.
+**Nota /tag/chatgpt/:** En la fecha del análisis estaba retirada y se atribuyó el 404 de GSC a la caché. Desde entonces la etiqueta se ha recuperado y responde 200 (2026-12-25).
 
 ---
 
@@ -67,10 +69,10 @@ Sitemap: https://identidadartificial.com/sitemap-index.xml
 - Ninguna página importante a más de 2 clics del homepage ✅
 
 ### Gestión de URLs retiradas (migración WordPress)
-- ✅ 7 posts retirados: HTTP 410 via middleware
-- ✅ Tags inválidos (comet, hugging-face, chatgpt, etc.): HTTP 410
-- ✅ Prefijos WordPress (`/wp-content/`, `/wp-admin/`): HTTP 410
-- ✅ Sitemaps WordPress legacy (`/post-sitemap.xml`, `/post_tag-sitemap.xml`): HTTP 410 *(añadido 2026-06-01)*
+- ✅ 7 posts retirados: HTTP 404 (el 410 del middleware no llega a servirse)
+- ✅ Tags inválidos (comet, hugging-face, etc.): HTTP 404
+- ✅ Prefijos WordPress (`/wp-content/`, `/wp-admin/`): HTTP 404
+- ✅ Sitemaps WordPress legacy (`/post-sitemap.xml`, `/post_tag-sitemap.xml`): HTTP 404
 - ✅ www → naked domain: 301
 
 ---
@@ -80,7 +82,7 @@ Sitemap: https://identidadartificial.com/sitemap-index.xml
 ### Canonical tags
 - ✅ Canonical auto-generado desde `Astro.url` en `BaseLayout.astro`
 - ✅ `trailingSlash: 'always'` — consistencia total de URLs
-- ✅ Posts retirados: `<meta name="robots" content="noindex,nofollow">` + HTTP 410
+- ✅ Posts retirados: HTTP 404, sin página que indexar
 - ✅ No hay conflictos canonical vs noindex
 
 ### Contenido duplicado
@@ -90,7 +92,7 @@ Sitemap: https://identidadartificial.com/sitemap-index.xml
 
 ### Thin content
 - ✅ Tags generados solo si tienen ≥2 posts
-- ✅ Posts retirados con HTTP 410 eliminados del índice
+- ✅ Posts retirados con HTTP 404
 
 ### Páginas "unknown" en GSC (categorías + tags)
 - Causa: son páginas nuevas del sitio Astro que Google aún no ha rastreado
@@ -174,7 +176,7 @@ Configuración de seguridad excelente.
 | `WebSite` + `SearchAction` | Homepage | ✅ |
 | `Blog` + `BlogPosting` | Homepage | ✅ |
 | `CollectionPage` + `ItemList` | Categorías, tags, /archivo/ | ✅ |
-| `TechArticle` | /como-funciona/ | ✅ |
+| `WebPage` | /como-funciona/ | ✅ (antes `TechArticle`) |
 | `Dataset` | /mapa-ia/, /radar/ | ✅ |
 
 Sin errores de validación conocidos. Rich Results habilitados en 13+ posts (GSC confirma `richResultsVerdict: "PASS"`).
@@ -216,7 +218,7 @@ La notificación se ejecuta mediante `scripts/submit-indexnow.mjs` después del 
 
 1. **Re-enviar sitemap en GSC** — Las 6 categorías y 12+ tags están en el sitemap pero Google no los ha rastreado. Ir a GSC → Sitemaps → Re-enviar `https://identidadartificial.com/sitemap-index.xml`.
 
-2. **Solicitar inspección de `/tag/chatgpt/`** — GSC muestra 404 (caché del 2026-05-25). El middleware ya devuelve 410. Pedir re-inspección en GSC para limpiar el error.
+2. **Solicitar inspección de `/tag/chatgpt/`** — GSC mostraba 404. La página vuelve a existir y responde 200 (2026-12-25).
 
 ---
 
@@ -244,12 +246,12 @@ La notificación se ejecuta mediante `scripts/submit-indexnow.mjs` después del 
 
 | Issue | Estado | Detalle |
 |-------|--------|---------|
-| Posts retirados | ✅ Resuelto | HTTP 410 via middleware |
-| Tags inválidos (chatgpt, etc.) | ✅ Resuelto | HTTP 410 via middleware |
-| Prefijos WP (/wp-content/, etc.) | ✅ Resuelto | HTTP 410 via GONE_PREFIXES |
-| Sitemaps WP (/post-sitemap.xml, etc.) | ✅ Resuelto | HTTP 410 añadido 2026-06-01 |
+| Posts retirados | ✅ Resuelto | HTTP 404 |
+| Tags inválidos (comet, etc.) | ✅ Resuelto | HTTP 404 |
+| Prefijos WP (/wp-content/, etc.) | ✅ Resuelto | HTTP 404 |
+| Sitemaps WP (/post-sitemap.xml, etc.) | ✅ Resuelto | HTTP 404 |
 | /sobre-el-proyecto/ | ✅ Resuelto | 301 → /sobre/ en `_redirects` |
-| /tag/chatgpt/ en GSC como 404 | ⚠️ Caché | URL ya devuelve 410, GSC tardará en actualizarse |
+| /tag/chatgpt/ en GSC como 404 | ✅ Resuelto | La página vuelve a existir y responde 200 |
 | Categorías "unknown to Google" | ⚠️ Pendiente | En sitemap; re-enviar sitemap en GSC |
 
 **Conclusión histórica de la migración:** En la fecha del análisis se recomendó re-enviar el sitemap en GSC y solicitar re-inspección. Verifica el estado actual con los comandos documentados antes de actuar.

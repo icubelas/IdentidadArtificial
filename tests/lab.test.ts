@@ -9,7 +9,7 @@ import {
   sampleToken,
 } from '../source/lib/lab/sampling.ts'
 import { cosineSimilarity, projectTo2D } from '../source/lib/lab/projection.ts'
-import { estimateTokensFromText, computeCost, formatUSD } from '../source/lib/lab/cost.ts'
+import { estimateTokensFromText, computeCost, fitsModel, formatUSD } from '../source/lib/lab/cost.ts'
 import { debounce, getTokenRenderLimit } from '../source/lib/lab/text-processing.ts'
 import { PRICED_MODELS } from '../source/data/model-pricing.ts'
 
@@ -120,19 +120,19 @@ test('estimateTokensFromText usa chars/4', () => {
 })
 
 test('computeCost con números conocidos', () => {
-  const fable = PRICED_MODELS.find(m => m.id === 'claude-fable-5')!
-  // 1M tokens entrada + 100k salida: 1×$10 + 0.1×$50 = $15
+  const fable = PRICED_MODELS.find(m => m.id === 'claude-fable-5-2')!
+  // 1M tokens entrada + 100k salida: 1×$8 + 0.1×$40 = $12
   const cost = computeCost(fable, 1_000_000, 100_000)
-  assert.ok(Math.abs(cost.inputCost - 10) < 1e-9)
-  assert.ok(Math.abs(cost.outputCost - 5) < 1e-9)
-  assert.ok(Math.abs(cost.totalCost - 15) < 1e-9)
+  assert.ok(Math.abs(cost.inputCost - 8) < 1e-9)
+  assert.ok(Math.abs(cost.outputCost - 4) < 1e-9)
+  assert.ok(Math.abs(cost.totalCost - 12) < 1e-9)
   assert.ok(Math.abs(cost.contextPct - 100) < 1e-9)
   assert.equal(cost.fitsInContext, true)
 })
 
 test('computeCost detecta desbordamiento de contexto', () => {
-  const haiku = PRICED_MODELS.find(m => m.id === 'claude-haiku-4-5')!
-  const cost = computeCost(haiku, 300_000, 0)
+  const grok = PRICED_MODELS.find(m => m.id === 'grok-4.7')!
+  const cost = computeCost(grok, 600_000, 0)
   assert.equal(cost.fitsInContext, false)
   assert.ok(cost.contextPct > 100)
 })
@@ -157,4 +157,11 @@ test('debounce ejecuta solo la última entrada tras una pausa', async () => {
   update('último')
   await new Promise(resolve => setTimeout(resolve, 25))
   assert.deepEqual(received, ['último'])
+})
+
+test('fitsModel suma entrada y salida y respeta el máximo de entrada', () => {
+  const astra = PRICED_MODELS.find(m => m.id === 'gpt-6.3-astra')!
+  assert.equal(fitsModel(astra, 922_000, 128_000), true)
+  assert.equal(fitsModel(astra, 922_001), false)
+  assert.equal(fitsModel(astra, 922_000, 128_001), false)
 })

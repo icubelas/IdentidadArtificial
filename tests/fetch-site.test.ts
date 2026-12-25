@@ -1,7 +1,7 @@
 // tests/fetch-site.test.ts
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { GET, MAX_RESPONSE_BYTES, readLimitedResponse, validateUrl } from '../source/pages/api/fetch-site.ts'
+import { GET, isForeignRequest, MAX_RESPONSE_BYTES, readLimitedResponse, validateUrl } from '../source/pages/api/fetch-site.ts'
 
 test('validateUrl rechaza null', () => {
   assert.equal(validateUrl(null), null)
@@ -72,6 +72,12 @@ test('validateUrl rechaza subdominios de localhost', () => {
   assert.equal(validateUrl('https://foo.localhost/'), null)
 })
 
+test('validateUrl rechaza localhost con punto final', () => {
+  assert.equal(validateUrl('https://localhost./'), null)
+  assert.equal(validateUrl('https://foo.localhost./'), null)
+  assert.ok(validateUrl('https://example.com./') instanceof URL)
+})
+
 test('validateUrl rechaza rango 0.0.0.0/8', () => {
   assert.equal(validateUrl('https://0.1.2.3/'), null)
 })
@@ -118,6 +124,36 @@ function controlledBody(t: test.TestContext, neverFinishCancellation = false) {
   return { body, controller, wasCancelled: () => cancelled }
 }
 
+// Sustituto mínimo de HTMLRewriter: recorre etiquetas y texto en orden y solo
+// entiende los selectores que usa la ruta (etiqueta, [atributo="valor"] y listas).
+type Handler = { element?(el: { getAttribute(name: string): string | null }): void; text?(chunk: { text: string }): void }
+class FakeRewriter {
+  handlers: Array<[string, Handler]> = []
+  on(selector: string, handler: Handler) {
+    for (const part of selector.split(',')) this.handlers.push([part.trim(), handler])
+    return this
+  }
+  transform(value: Response) {
+    return { arrayBuffer: async () => {
+      let open = ''
+      for (const [token, close, tag, attrs] of (await value.text()).matchAll(/<(\/?)([a-z]+)([^>]*)>|[^<]+/g)) {
+        if (!tag) {
+          for (const [selector, handler] of this.handlers) if (selector === open) handler.text?.({ text: token })
+          continue
+        }
+        open = close ? '' : tag
+        if (close) continue
+        const getAttribute = (name: string) => attrs.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? null
+        for (const [selector, handler] of this.handlers) {
+          const [, name, attr, expected] = selector.match(/^([a-z]+)(?:\[([a-z]+)="([^"]+)"\])?$/) ?? []
+          if (name === tag && (!attr || getAttribute(attr) === expected)) handler.element?.({ getAttribute })
+        }
+      }
+    } }
+  }
+}
+
+const HTML = { headers: { 'content-type': 'text/html; charset=utf-8' } }
 let requestId = 0
 function routeHarness(t: test.TestContext, response: Response | Error) {
   t.mock.timers.enable({ apis: ['setTimeout'] })
@@ -130,10 +166,7 @@ function routeHarness(t: test.TestContext, response: Response | Error) {
   const original = Object.getOwnPropertyDescriptor(globalThis, 'HTMLRewriter')
   Object.defineProperty(globalThis, 'HTMLRewriter', {
     configurable: true,
-    value: class {
-      on() { return this }
-      transform(value: Response) { return value }
-    },
+    value: FakeRewriter,
   })
   t.after(() => {
     if (original) Object.defineProperty(globalThis, 'HTMLRewriter', original)
@@ -180,13 +213,13 @@ test('GET limita el tiempo total de un cuerpo que entrega fragmentos lentamente'
 })
 
 test('GET conserva JSON y CORS en éxito y limpia el temporizador', async t => {
-  const route = routeHarness(t, new Response('<html></html>'))
+  const route = routeHarness(t, new Response('<html><head><title>Ejemplo</title></head></html>', HTML))
   await flushPromises()
   const response = await route.result
   assert.equal(response.status, 200)
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://identidadartificial.com')
   assert.deepEqual(await response.json(), {
-    title: '', description: '', canonical: 'https://example.com/', lang: 'es', navLinks: [],
+    title: 'Ejemplo', description: '', canonical: 'https://example.com/', lang: 'es', navLinks: [],
   })
   t.mock.timers.tick(16000)
   assert.equal(route.getSignal()?.aborted, false)
@@ -247,4 +280,57 @@ test('readLimitedResponse retira el listener de aborto al terminar', async t => 
   assert.equal(await response.text(), 'content')
   assert.ok(remove.mock.calls.some(call => call.arguments[0] === 'abort'))
   controller.abort()
+})
+
+async function getError(t: test.TestContext, response: Response, status: number, pattern: RegExp) {
+  const result = await routeHarness(t, response).result
+  assert.equal(result.status, status)
+  assert.match((await result.json() as { error: string }).error, pattern)
+}
+
+test('GET rechaza respuestas remotas de error y cancela el cuerpo', async t => {
+  const remote = controlledBody(t, true)
+  await getError(t, new Response(remote.body, { status: 404, ...HTML }), 422, /HTTP 404/)
+  assert.equal(remote.wasCancelled(), true)
+})
+
+test('GET rechaza contenido que no es HTML', async t => {
+  await getError(t, new Response('{}', { headers: { 'content-type': 'application/json' } }), 422, /HTML/)
+})
+
+test('GET rechaza páginas sin título y no toma el de un SVG', async t => {
+  await getError(t, new Response('<html><body><svg><title>Icono</title></svg></body></html>', HTML), 422, /título/)
+})
+
+test('GET usa solo el primer título de la cabecera', async t => {
+  const html = '<html lang="es"><head><meta property="og:title" content="Otro"><title>\n Wikipedia </title></head><body><svg><title>Wikimedia Foundation</title></svg></body></html>'
+  const response = await routeHarness(t, new Response(html, HTML)).result
+  assert.equal((await response.json() as { title: string }).title, 'Wikipedia')
+})
+
+test('GET recurre a og:title si falta el título', async t => {
+  const response = await routeHarness(t, new Response('<html><head><meta property="og:title" content="Social"></head></html>', HTML)).result
+  assert.equal((await response.json() as { title: string }).title, 'Social')
+})
+
+test('isForeignRequest solo admite la propia web o la ausencia de cabeceras', () => {
+  const foreign = (headers: Record<string, string>) =>
+    isForeignRequest(new Request('https://identidadartificial.com/api/fetch-site', { headers }))
+  assert.equal(foreign({}), false)
+  assert.equal(foreign({ 'sec-fetch-site': 'same-origin' }), false)
+  assert.equal(foreign({ 'sec-fetch-site': 'none' }), false)
+  assert.equal(foreign({ origin: 'https://identidadartificial.com' }), false)
+  assert.equal(foreign({ 'sec-fetch-site': 'cross-site' }), true)
+  assert.equal(foreign({ origin: 'https://otra.example' }), true)
+  assert.equal(foreign({ origin: 'null' }), true)
+})
+
+test('GET responde 403 a otro sitio sin llegar a la red', async t => {
+  const fetchMock = t.mock.method(globalThis, 'fetch', async () => new Response('x'))
+  const response = await GET({ request: new Request(
+    'https://identidadartificial.com/api/fetch-site?url=https%3A%2F%2Fexample.com%2F',
+    { headers: { 'sec-fetch-site': 'cross-site' } },
+  ) } as Parameters<typeof GET>[0])
+  assert.equal(response.status, 403)
+  assert.equal(fetchMock.mock.callCount(), 0)
 })

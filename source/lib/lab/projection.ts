@@ -38,6 +38,11 @@ export function projectTo2D(vectors: number[][]): Array<[number, number]> {
   return centered.map(v => [dot(v, pc1), dot(v, pc2)])
 }
 
+// Colocación de la etiqueta de un punto: en la mitad derecha crece hacia la izquierda para no cortarse.
+export function labelPlacement(x: number, width: number, offset = 11): { x: number; anchor: 'start' | 'end' } {
+  return x > width / 2 ? { x: x - offset, anchor: 'end' } : { x: x + offset, anchor: 'start' }
+}
+
 // Primera componente principal por power iteration sobre la matriz de covarianza implícita.
 function principalComponent(centered: number[][], iterations = 60): number[] {
   const dims = centered[0].length

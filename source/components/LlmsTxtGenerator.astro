@@ -330,6 +330,8 @@
 </style>
 
 <script>
+import { buildLlmsTxt } from '../lib/lab/llms-txt'
+
 (function () {
   const urlInput    = document.getElementById('llms-url') as HTMLInputElement
   const analyzeBtn  = document.getElementById('llms-analyze') as HTMLButtonElement
@@ -358,43 +360,18 @@
   }
 
   function generateLlmsTxt(): string {
-    const name   = nameInput.value.trim()
-    const canon  = canonInput.value.trim()
-    const desc   = descInput.value.trim()
-    const author = authorInput.value.trim()
-    const lang   = langInput.value.trim()
-
-    const checkedLinks = Array.from(
+    const paths = Array.from(
       navChecks.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:checked')
     ).map(cb => cb.value)
 
-    let out = `# ${name || 'Mi sitio'}\n`
-    if (canon) out += `# ${canon}\n`
-    out += '\n'
-    if (desc) out += `> ${desc}\n\n`
-    if (author) out += `## Autoría\n\n- **Autor:** ${author}\n\n`
-    if (lang)   out += `## Idioma\n\n- ${lang}\n\n`
-
-    if (checkedLinks.length > 0) {
-      out += `## Páginas principales\n\n`
-      for (const path of checkedLinks) {
-        let abs = path
-        if (canon) {
-          try {
-            abs = new URL(path, canon).href
-          } catch {
-            abs = path
-          }
-        }
-        out += `- [${path}](${abs})\n`
-      }
-      out += '\n'
-    }
-
-    out += `## Política de uso por IA\n\n`
-    out += `El contenido de este sitio puede ser indexado por sistemas de IA para responder preguntas, siempre que se cite la fuente.\n`
-
-    return out
+    return buildLlmsTxt({
+      name: nameInput.value,
+      canonical: canonInput.value,
+      description: descInput.value,
+      author: authorInput.value,
+      lang: langInput.value,
+      paths,
+    })
   }
 
   function updatePreview() {

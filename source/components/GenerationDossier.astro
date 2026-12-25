@@ -18,10 +18,15 @@ const {
   humanReviewed,
   correctionNote,
   reviewNotes,
-  sourceQuality = humanReviewed ? 'Media' : 'Baja',
-  confidenceLevel = humanReviewed ? 'Media' : 'Baja',
+  sourceQuality: declaredSourceQuality = humanReviewed ? 'Media' : 'Baja',
+  confidenceLevel: declaredConfidenceLevel = humanReviewed ? 'Media' : 'Baja',
   claimsReviewed = [],
 } = Astro.props
+
+// Sin revisión humana, ninguna valoración puede mostrarse como Alta
+const capLevel = (level: 'Alta' | 'Media' | 'Baja') => !humanReviewed && level === 'Alta' ? 'Media' : level
+const sourceQuality = capLevel(declaredSourceQuality)
+const confidenceLevel = capLevel(declaredConfidenceLevel)
 
 const formattedDate = generatedAt.toLocaleDateString('es-ES', {
   year: 'numeric',
@@ -31,9 +36,8 @@ const formattedDate = generatedAt.toLocaleDateString('es-ES', {
 
 const checklist = [
   { label: 'Frontmatter validado por Zod', ok: true },
-  { label: 'Lecturas derivadas generadas en build-time', ok: true },
   { label: 'Revisión humana declarada', ok: humanReviewed },
-  { label: 'Claims críticos documentados', ok: claimsReviewed.length > 0 },
+  { label: 'Afirmaciones clave documentadas', ok: claimsReviewed.length > 0 },
 ]
 ---
 
@@ -47,7 +51,7 @@ const checklist = [
   </div>
 )}
 
-<aside class="mt-4 dossier">
+<aside id="expediente-ia" class="mt-4 dossier">
   <div class="dossier-head">
     <div>
       <p class="eyebrow">Expediente IA</p>
@@ -98,7 +102,7 @@ const checklist = [
 
   {claimsReviewed.length > 0 && (
     <div class="claims">
-      <span>Claims revisados</span>
+      <span>Afirmaciones clave</span>
       <ul>
         {claimsReviewed.map(claim => <li>{claim}</li>)}
       </ul>
