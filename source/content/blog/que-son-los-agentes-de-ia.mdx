@@ -1,7 +1,8 @@
 ---
-title: Qué son los agentes de IA y por qué cambian todo
-description: Los agentes de IA no son solo chatbots más potentes. Son sistemas que pueden planificar, usar herramientas y ejecutar tareas complejas de forma autónoma.
+title: 'Qué son los agentes de IA y cómo funcionan'
+description: 'Un agente de IA usa un modelo de lenguaje y herramientas en bucle para cumplir un objetivo. Cómo funciona, en qué difiere de un chatbot y qué riesgos tiene.'
 pubDate: 2026-04-21
+updatedAt: 2026-12-25
 category: Inteligencia Artificial
 tags:
   - agentes
@@ -10,111 +11,105 @@ tags:
 generatedBy: claude-sonnet-4-6
 generatedAt: 2026-04-21T10:00:00Z
 promptBase: Explica qué son los agentes de IA, cómo funcionan y por qué representan un cambio cualitativo respecto a los chatbots convencionales. Tono técnico pero accesible.
-humanReviewed: true
+humanReviewed: false
 heroImage: ../../assets/post/agentes-ia-hero.png
+correctionNote: 'La versión anterior no citaba fuentes y afirmaba sin respaldo que un agente puede revisar miles de archivos sin perder el hilo. Esa afirmación se ha retirado y el artículo se apoya ahora en documentación y estudios enlazados.'
+sourceQuality: 'Alta'
+confidenceLevel: 'Media'
 ---
 *Imagen generada con IA.*
 
 
-Durante los últimos dos años, la IA pasó de ser una herramienta de conversación a convertirse en algo que puede actuar en el mundo. Los agentes son la razón. No son chatbots más inteligentes ni una actualización incremental de lo que ya existía: son una arquitectura diferente, con capacidades distintas y consecuencias distintas para cualquier persona que trabaje con información, código o decisiones.
+Un agente de IA es un programa en el que un modelo de lenguaje decide qué pasos dar para cumplir un objetivo y usa herramientas para darlos. Anthropic lo resume como [modelos que usan herramientas en bucle de forma autónoma](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Esa definición basta para separar un agente de un chatbot, aunque muchos productos comerciales usan la palabra con más generosidad.
 
 ## ¿Qué distingue a un agente de un chatbot?
 
-Un chatbot toma una entrada y devuelve una salida. Un agente toma un objetivo y hace lo que haga falta para alcanzarlo: busca información, escribe código, ejecuta comandos, llama a APIs externas, y toma decisiones en el camino.
+Un chatbot básico recibe un mensaje y devuelve un texto. Si le pides que averigüe por qué falla un programa, te explicará qué podrías mirar. Un agente con acceso a ese programa puede ejecutarlo, leer el error, cambiar el código y volver a probar.
 
-La diferencia no es solo de grado. Es estructural.
+La frontera es borrosa, porque los asistentes actuales también buscan en la web o abren archivos. Resulta más útil la distinción que propone Anthropic en su [guía para construir agentes](https://www.anthropic.com/research/building-effective-agents):
 
-Un chatbot es reactivo: espera una pregunta, genera una respuesta, termina. Un agente es proactivo: recibe un objetivo, planifica, actúa, evalúa el resultado y decide qué hacer a continuación. El proceso no termina hasta que el objetivo se cumple o el agente encuentra un bloqueo que no puede resolver solo.
+- **Flujo de trabajo:** el modelo y las herramientas siguen un recorrido que un programador ha fijado de antemano.
+- **Agente:** el propio modelo decide sobre la marcha qué hacer y con qué herramienta.
 
-El bucle fundamental de un agente funciona así:
+La pregunta práctica, por tanto, es quién elige el siguiente paso.
 
-1. Observa el estado actual del entorno
-2. Razona sobre cuál es el siguiente paso útil
-3. Elige y ejecuta una herramienta o acción
-4. Observa el resultado de esa acción
-5. Actualiza su plan y decide el siguiente paso
+## El bucle, con un ejemplo real
 
-Este bucle puede durar segundos o días, dependiendo de la tarea. Un agente que responde una consulta de soporte técnico cierra el bucle en segundos. Un agente que investiga competidores, redacta un informe y lo envía por correo puede tardar minutos. Un agente que monitoriza un repositorio de código en busca de vulnerabilidades y genera tickets cuando las encuentra puede operar durante semanas.
+[ReAct](https://arxiv.org/abs/2210.03629), un trabajo académico de 2022, propuso alternar razonamiento y acción. El modelo escribe qué pretende hacer, ejecuta una acción, por ejemplo consultar Wikipedia, y lee el resultado antes de continuar.
 
-## Las herramientas son el punto clave
+Los agentes de programación siguen un esquema parecido. La [documentación de Claude Code](https://code.claude.com/docs/en/how-claude-code-works) describe qué puede ocurrir cuando alguien le pide que arregle unas pruebas que fallan:
 
-Lo que hace que un agente sea útil no es su modelo de lenguaje, sino las herramientas a las que tiene acceso. El modelo de lenguaje es el cerebro: razona, planifica, interpreta resultados. Las herramientas son los brazos: hacen cosas en el mundo real.
+1. Ejecuta las pruebas para ver qué falla.
+2. Lee el mensaje de error.
+3. Busca los archivos relacionados.
+4. Los lee para entender el código.
+5. Los modifica.
+6. Vuelve a ejecutar las pruebas para comprobar el cambio.
 
-Un agente con acceso a un navegador web, un intérprete de Python y una API de correo puede hacer cosas que un modelo sin herramientas nunca podría. La combinación importa tanto como cada pieza por separado.
+Nadie ha programado esa secuencia para ese error concreto. Si la prueba sigue fallando, el resultado del paso 6 alimenta otra vuelta. El bucle termina cuando se cumple el objetivo, cuando el agente necesita a una persona o cuando salta un límite, como un número máximo de iteraciones.
 
-Las herramientas más comunes que se dan a los agentes son:
+## Qué pone el modelo y qué ponen las herramientas
 
-- **Búsqueda web**: para acceder a información actualizada que no está en el entrenamiento del modelo
-- **Intérprete de código**: para ejecutar Python, JavaScript u otros lenguajes y procesar datos reales
-- **Sistema de archivos**: para leer, escribir y modificar documentos, hojas de cálculo o código
-- **APIs externas**: para interactuar con servicios como Slack, GitHub, bases de datos o herramientas de gestión
-- **Navegador**: para interactuar con interfaces web, rellenar formularios o extraer información de páginas
+El modelo interpreta el objetivo y elige. Las herramientas le permiten leer y cambiar cosas fuera de la conversación. Algunas habituales son:
 
-Claude Code, por ejemplo, es un agente que tiene acceso al sistema de archivos, a la terminal y al historial de conversación. Eso es lo que lo convierte en algo útil para programar, y no en un simple autocompletado de código. Anthropic lleva esta idea más lejos con los [Claude Managed Agents](/claude-managed-agents/), que permiten delegar tareas largas y complejas sin construir el scaffolding tú mismo.
+- **Búsqueda web**, para consultar información que no estaba en su entrenamiento.
+- **Ejecución de código o comandos**, para calcular, probar o transformar datos.
+- **Archivos**, para leer y editar documentos.
+- **Conexiones con otros servicios**, como el correo, el calendario o un gestor de tareas.
+- **Navegador**, para usar páginas que no ofrecen otra vía de acceso.
 
-## Tipos de agentes según su arquitectura
+Alrededor hay una tercera pieza menos visible: el programa que ejecuta las herramientas, aplica los permisos y decide qué información ve el modelo en cada momento. Hay servicios que ofrecen esa capa ya montada, como [Claude Managed Agents](/claude-managed-agents/).
 
-No todos los agentes funcionan igual. Hay diferencias importantes en cómo toman decisiones y cómo se coordinan entre sí.
+## Un agente o varios
 
-### Agentes de un solo paso
+En los sistemas con varios agentes, uno coordina y reparte partes del trabajo a otros. Anthropic contó en 2025 que su [sistema de investigación con varios agentes](https://www.anthropic.com/engineering/multi-agent-research-system) superó en un 90,2 % a uno solo en su evaluación interna. Es un dato del fabricante sobre su propia prueba. El mismo texto advierte del coste, unas quince veces más tokens que un chat, y señala que el reparto encaja mal cuando todos los agentes necesitan el mismo contexto o dependen mucho unos de otros.
 
-El modelo más sencillo: el agente recibe un objetivo, elige una herramienta, la ejecuta y entrega el resultado. No hay iteración ni corrección de errores. Útil para tareas bien definidas con un único paso real.
+## El límite del contexto
 
-### Agentes de bucle iterativo
+Cada archivo leído y cada resultado de una herramienta ocupan sitio en la [ventana de contexto](/como-funciona-el-contexto-en-los-llm/), la cantidad de texto que el modelo puede tener delante. En una tarea larga ese espacio se llena, y además la precisión baja a medida que crece el texto acumulado.
 
-El patrón más común en producción. El agente trabaja en ciclos: actúa, observa el resultado, ajusta el plan y actúa de nuevo. Puede corregir sus propios errores si el resultado de una acción no es el esperado. Este es el patrón que usa Claude Code, Codex y la mayoría de los agentes de código actuales.
+Hay varias formas de gestionarlo:
 
-### Agentes multi-agente
+- **Resumir** lo anterior y continuar a partir del resumen. En Claude Code ese proceso es automático, y su documentación avisa de que pueden perderse instrucciones del principio.
+- **Guardar notas** en un archivo y releerlas cuando hagan falta.
+- **Delegar** una parte en otro agente que trabaja con su propio contexto y devuelve solo la conclusión.
+- **Recuperar** únicamente los fragmentos necesarios, como hace [RAG](/que-es-rag-generacion-aumentada-por-recuperacion/).
 
-Varios agentes coordinados, cada uno especializado en una tarea, con uno o varios orquestadores que distribuyen trabajo y consolidan resultados. Esta arquitectura escala mejor para tareas complejas donde la especialización tiene valor: un agente que busca información, otro que la valida, otro que redacta el informe final.
+## ¿Cuánta autonomía tienen en la práctica?
 
-### Agentes con memoria persistente
+El estudio [Measuring Agents in Production](https://arxiv.org/abs/2512.04123), basado en 20 entrevistas a equipos y una encuesta a 306 profesionales en 2025, encontró que el 68 % de los agentes desplegados ejecuta como mucho diez pasos antes de que intervenga una persona. El 74 % depende sobre todo de la evaluación humana.
 
-Agentes que pueden recordar contexto entre sesiones. A diferencia de un chatbot que empieza desde cero en cada conversación, un agente con memoria puede mantener preferencias del usuario, historial de decisiones anteriores o el estado de una tarea en progreso. Es el tipo de memoria que se necesita para flujos de trabajo que duran días o semanas.
+La capacidad, mientras tanto, crece. [METR](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/), una organización que evalúa modelos, calculó en marzo de 2025 que la duración de las tareas que los agentes completan la mitad de las veces se había duplicado cada siete meses, aproximadamente, durante seis años. Acertar la mitad de las veces sirve para comparar modelos, pero queda lejos de lo que se exige a un proceso que funciona sin supervisión. El artículo sobre [los límites de los agentes autónomos en 2026](/agentes-autonomos-2026-arquitectura-y-limites/) desarrolla esa diferencia.
 
-## El problema del contexto
+## Riesgos añadidos cuando la IA puede actuar
 
-Todo agente tiene un límite operativo fundamental: la ventana de contexto. Cada iteración del bucle consume tokens. Cada herramienta que llama, cada resultado que procesa, cada paso que planifica añade texto al contexto activo. En tareas largas, el agente puede quedarse sin contexto antes de terminar el trabajo.
+**Errores que se acumulan.** Una decisión equivocada al principio condiciona todo lo que viene después. Anthropic cita este riesgo de forma expresa y recomienda probar los agentes en entornos aislados.
 
-Este no es un problema teórico. Es uno de los principales motivos por los que los agentes fallan en producción. Un agente que procesa 200 documentos puede quedarse sin contexto a mitad del análisis. Si no hay mecanismo para manejar eso, el trabajo queda incompleto o corrupto.
+**Instrucciones escondidas.** Una página web o un correo pueden contener órdenes dirigidas al agente. Es la inyección indirecta de instrucciones, y [OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), una fundación dedicada a la seguridad de aplicaciones, reconoce que no está claro que exista un método infalible para evitarla.
 
-Los sistemas más sofisticados resuelven esto con varias estrategias:
+**Más permisos de los necesarios.** OWASP lo llama [autonomía excesiva](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) y pone un ejemplo sencillo: un asistente que solo debía resumir el correo, pero que también puede enviarlo. Un mensaje malicioso podría pedirle que buscara datos sensibles y los reenviara. La primera medida es darle una herramienta que solo lea.
 
-- **Memoria externa**: almacenar información relevante fuera del contexto activo y recuperarla cuando hace falta, en lugar de mantenerla todo el tiempo en el prompt
-- **Resúmenes automáticos**: comprimir el historial de acciones anteriores para liberar espacio sin perder el hilo
-- **Handoffs entre instancias**: cuando una instancia del agente se acerca al límite de contexto, transfiere el estado a una instancia nueva que continúa desde donde quedó
-- **Arquitecturas RAG**: recuperar solo la información relevante para el paso actual en lugar de mantener todo el corpus en contexto
+## Cuándo merece la pena usar uno
 
-Es un problema de ingeniería activo. Los laboratorios que construyen sistemas de agentes lo tratan como una capa de infraestructura, no como un detalle menor.
+Un agente encaja cuando no se conocen de antemano los pasos y existe una forma clara de comprobar el resultado. Corregir código con pruebas automáticas cumple las dos condiciones. Si los pasos son siempre los mismos, un flujo fijo suele ser más fácil de revisar. Si basta con una respuesta, sobra el agente. La propia guía de Anthropic aconseja empezar por la solución más simple.
 
-## Casos de uso donde los agentes tienen más impacto hoy
+Antes de dar acceso a uno, conviene responder a cuatro preguntas:
 
-Los agentes no son igual de útiles en todo tipo de tareas. Rinden especialmente bien en tres categorías:
+1. ¿Qué puede leer y qué puede modificar?
+2. ¿Qué acciones necesitan mi aprobación?
+3. ¿Cómo sabré si el resultado es correcto?
+4. ¿Puedo deshacer lo que haga?
 
-**Investigación y síntesis de información**: buscar en múltiples fuentes, comparar datos, identificar contradicciones y producir un resumen estructurado. Lo que a una persona le tomaría horas de lectura, un agente con acceso a búsqueda web puede completarlo en minutos.
+Para ver cómo se traduce esto en un producto para equipos, puedes leer el análisis de [OpenAI Workspace Agents](/openai-workspace-agents-chatgpt-autonomia/).
 
-**Revisión y análisis de código**: auditar repositorios enteros, identificar patrones problemáticos, detectar vulnerabilidades o sugerir refactorizaciones. El agente puede operar sobre bases de código de miles de archivos sin perder el hilo entre distintas partes del sistema.
+## Fuentes
 
-**Automatización de flujos de trabajo con decisiones**: tareas que no son simples scripts porque requieren criterio en cada paso. Clasificar correos según contenido, priorizar tickets de soporte, generar informes periódicos adaptados al contexto de cada semana. Lo que diferencia a estas tareas de la automatización tradicional es que el siguiente paso depende del resultado del anterior, no de una secuencia fija.
-
-## Los riesgos que hay que tener presentes
-
-Los agentes también tienen modos de fallo específicos que los chatbots no tienen.
-
-**Errores en cascada**: si el agente toma una decisión equivocada en el paso 3, los pasos 4 y 5 construyen sobre esa equivocación. El error se amplifica. En tareas largas sin supervisión humana en puntos críticos, un error temprano puede invalidar todo el trabajo posterior.
-
-**Scope creep**: un agente con acceso amplio a herramientas puede hacer cosas que no esperabas que hiciera. Si le das acceso al correo electrónico para leer mensajes y también puede enviarlos, necesitas definir explícitamente qué está autorizado a enviar y a quién.
-
-**Alucinación sobre resultados de herramientas**: los agentes pueden malinterpretar el output de una herramienta y tomar decisiones basadas en esa interpretación errónea. A diferencia de un chatbot que alucina texto, aquí la alucinación desencadena acciones reales.
-
-La respuesta correcta no es no usar agentes. Es diseñar puntos de revisión humana en los momentos donde las consecuencias de un error son altas, y dar al agente acceso solo a las herramientas que necesita para la tarea específica.
-
-## ¿Por qué importa esto ahora?
-
-La mayoría de los trabajos que hacemos como profesionales del conocimiento son, en el fondo, bucles de observación-decisión-acción. Leer correos y decidir qué hacer con ellos. Analizar datos y extraer conclusiones. Revisar código y proponer cambios. Investigar opciones y recomendar una.
-
-Los agentes de IA no reemplazan a las personas en esos trabajos inmediatamente. Pero sí cambian qué parte del bucle tiene valor añadido. La parte mecánica de observar y actuar se puede delegar. La parte de definir el objetivo, evaluar si el resultado es bueno y tomar las decisiones de mayor riesgo sigue requiriendo criterio humano.
-
-Entender cómo funcionan los agentes no es una curiosidad técnica. Es saber dónde estás parado. Para ver cómo los grandes laboratorios están aplicando esto en producción hoy, los [OpenAI Workspace Agents](/openai-workspace-agents-chatgpt-autonomia/) son un ejemplo concreto de agentes diseñados para flujos de trabajo de equipo con autonomía persistente.
-
-Para un análisis más técnico de qué patrones de arquitectura han madurado y dónde siguen fallando los agentes en producción, [el estado de los agentes autónomos en 2026](/agentes-autonomos-2026-arquitectura-y-limites/) entra en el detalle que este artículo introductorio deja fuera.
+- [Building effective agents — Anthropic](https://www.anthropic.com/research/building-effective-agents)
+- [Effective context engineering for AI agents — Anthropic](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [How we built our multi-agent research system — Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system)
+- [How Claude Code works — documentación de Claude Code](https://code.claude.com/docs/en/how-claude-code-works)
+- [ReAct: Synergizing Reasoning and Acting in Language Models — arXiv](https://arxiv.org/abs/2210.03629)
+- [Measuring Agents in Production — arXiv](https://arxiv.org/abs/2512.04123)
+- [Measuring AI Ability to Complete Long Tasks — METR](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/)
+- [Prompt Injection — OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [Excessive Agency — OWASP](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)

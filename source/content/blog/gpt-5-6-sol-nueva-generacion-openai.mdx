@@ -1,28 +1,38 @@
 ---
-title: 'GPT-5.6 Sol: OpenAI presenta su nueva generación de modelos con razonamiento avanzado y acceso por fases'
-description: 'OpenAI anuncia la familia GPT-5.6 con tres modelos (Sol, Terra, Luna), un nuevo sistema de naming, modo ultra con subagentes y el stack de seguridad más robusto hasta la fecha.'
+title: 'GPT-5.6 Sol, Terra y Luna: la nueva generación de OpenAI'
+description: 'OpenAI lanzó GPT-5.6 con tres modelos: Sol, Terra y Luna. Explicamos el modo ultra, los benchmarks, la seguridad, el contexto y los cambios de precio.'
 pubDate: 2026-06-27
+updatedAt: 2026-12-25
 category: 'Modelos'
 tags: ['openai', 'gpt-5-6', 'razonamiento', 'agentes', 'ciberseguridad']
 generatedBy: 'claude-sonnet-4-6'
 generatedAt: '2026-06-27T07:30:00Z'
 promptBase: 'Analiza el anuncio de OpenAI sobre GPT-5.6 Sol, Terra y Luna del 26 de junio de 2026. Explica los tres modelos, el nuevo sistema de naming, el modo ultra con subagentes, las mejoras en benchmarks, el stack de seguridad y el plan de despliegue por fases con coordinación gubernamental.'
 humanReviewed: false
+correctionNote: '25 dic 2026: actualizado con la disponibilidad general del 9 de julio, el tamaño del contexto, el funcionamiento del modo ultra y las bajadas de precio posteriores. Pendiente de revisión humana.'
 heroImage: '../../assets/post/gpt-5-6-sol-preview.png'
 sourceQuality: 'Alta'
-confidenceLevel: 'Alta'
-claimsReviewed: ['GPT-5.6 Sol es el modelo flagship con modo ultra y subagentes', 'Terra es 2x más barato que GPT-5.5 con rendimiento competitivo', 'El stack de seguridad incluye clasificadores en tiempo real y 700K horas de red-teaming', 'El despliegue es por fases con preview limitada y coordinación con el gobierno de EEUU']
+confidenceLevel: 'Media'
+claimsReviewed:
+  - 'GPT-5.6 llegó a disponibilidad general el 9 de julio de 2026'
+  - 'El modo ultra coordina cuatro agentes en paralelo por defecto'
+  - 'Terra salió a mitad de precio que GPT-5.5'
+  - 'OpenAI dedicó más de 700.000 horas de GPU equivalentes a A100 a pruebas de seguridad automatizadas'
 ---
 *Captura de pantalla de [OpenAI](https://openai.com).*
 
 
-OpenAI anunció el 26 de junio de 2026 la familia **GPT-5.6**, su nueva generación de modelos que introduce tres niveles de capacidad bajo un sistema de naming renovado: **Sol** (flagship), **Terra** (balance rendimiento-coste) y **Luna** (rápido y asequible). El anuncio llega apenas semanas después del despliegue completo de GPT-5.5 y plantea un cambio significativo en cómo OpenAI estructura y distribuye sus modelos. Pero el lanzamiento trae una particularidad: por primera vez, OpenAI coordina una preview limitada con el gobierno de Estados Unidos antes de la disponibilidad general.
+OpenAI anunció el 26 de junio de 2026 la familia **GPT-5.6**, su nueva generación de modelos que introduce tres niveles de capacidad bajo un sistema de naming renovado: **Sol** (flagship), **Terra** (balance rendimiento-coste) y **Luna** (rápido y asequible). Empezó con una vista previa limitada, solicitada por el Gobierno de Estados Unidos.
+
+**Actualización, diciembre de 2026.** Los tres modelos llegaron a [disponibilidad general el 9 de julio](https://openai.com/index/gpt-5-6/) y después bajaron de precio. OpenAI ya ha lanzado su sucesor, [GPT-6](/gpt-6-astra-novedades-frente-gpt-5-6/).
+
+Antes del anuncio circularon rumores, que también recogimos en este blog, sobre un contexto de 1,5 millones de tokens. El dato final de Sol fue de [1.050.000 tokens](https://developers.openai.com/api/docs/models/gpt-5.6-sol).
 
 ## Tres modelos, un nuevo sistema de naming
 
 La familia GPT-5.6 abandona la nomenclatura numérica simple y adopta un esquema de dos partes: el **número identifica la generación** (5.6), mientras que **Sol, Terra y Luna identifican niveles de capacidad** que pueden evolucionar a ritmos distintos dentro de la misma generación.
 
-**GPT-5.6 Sol** es el modelo más potente de OpenAI hasta la fecha. Está diseñado para tareas que requieren razonamiento profundo, planificación multi-paso y coordinación de herramientas. Introduce el nuevo modo `max` de esfuerzo de razonamiento, que da al modelo más tiempo para pensar antes de responder, y el modo `ultra`, que va más allá del razonamiento de un solo agente: **orquesta subagentes en paralelo** para acelerar flujos de trabajo complejos.
+**GPT-5.6 Sol** era el modelo más potente de OpenAI cuando se presentó. Está diseñado para tareas que requieren razonamiento profundo, planificación multi-paso y coordinación de herramientas. Introduce el nuevo modo `max` de esfuerzo de razonamiento, que da al modelo más tiempo para pensar antes de responder, y el modo `ultra`, que va más allá del razonamiento de un solo agente: **orquesta subagentes en paralelo** para acelerar flujos de trabajo complejos.
 
 **GPT-5.6 Terra** ocupa el escalón intermedio. OpenAI afirma que ofrece un rendimiento competitivo con GPT-5.5 siendo **el doble de barato**. Está pensado para trabajo diario: análisis, generación de contenido, automatización de procesos donde no se necesita la capacidad máxima de Sol.
 
@@ -30,25 +40,27 @@ La familia GPT-5.6 abandona la nomenclatura numérica simple y adopta un esquema
 
 ## Modo ultra: agentes dentro del agente
 
-La novedad más relevante a nivel arquitectónico es el modo `ultra` de Sol. Hasta ahora, los modelos razonaban en un solo hilo: un agente que piensa, actúa, observa y vuelve a pensar. El modo `ultra` rompe ese paradigma al permitir que Sol **invoque subagentes especializados** que trabajan en paralelo sobre subtareas.
+El modo `ultra` permite que Sol **reparta el trabajo entre varios agentes** que avanzan en paralelo, en lugar de seguir una sola línea de razonamiento.
 
-Esto es significativo porque acerca el razonamiento del modelo a cómo trabajan sistemas multiagente como los que ya exploramos en el análisis sobre [agentes de IA autónomos en 2026](/agentes-autonomos-2026-arquitectura-y-limites/). La diferencia es que aquí la orquestación de subagentes ocurre dentro del propio modelo, sin necesidad de un framework externo.
+El planteamiento recuerda a los sistemas multiagente que tratamos en el análisis sobre [agentes de IA autónomos en 2026](/agentes-autonomos-2026-arquitectura-y-limites/). La diferencia es que aquí la coordinación viene incluida en el servicio de OpenAI.
 
-OpenAI no ha detallado cuántos subagentes puede coordinar Sol simultáneamente ni qué mecanismos de control evitan que el sistema diverja, pero el concepto apunta a un futuro donde la frontera entre "modelo" y "sistema multiagente" se difumina.
+Por defecto coordina cuatro agentes, y OpenAI ha publicado también pruebas con 16. A cambio de mejores resultados y menos espera en tareas exigentes, consume más tokens.
 
 ## Benchmarks: coding, biología y ciberseguridad
 
-OpenAI ha compartido un conjunto inicial de evaluaciones. Los resultados completos llegarán con la disponibilidad general, pero los datos preliminares muestran mejoras en tres áreas clave.
+OpenAI compartió con la vista previa un primer conjunto de evaluaciones propias en tres áreas.
 
-En **coding**, GPT-5.6 Sol establece un nuevo state-of-the-art en Terminal-Bench 2.1, un benchmark que evalúa flujos de trabajo en línea de comandos que requieren planificación, iteración y coordinación de herramientas. No es un benchmark de completar código estático: mide la capacidad de resolver tareas reales de terminal.
+En **coding**, GPT-5.6 Sol logró el mejor resultado publicado hasta entonces en Terminal-Bench 2.1, según la empresa, un benchmark que evalúa flujos de trabajo en línea de comandos que requieren planificación, iteración y coordinación de herramientas. No es un benchmark de completar código estático: mide la capacidad de resolver tareas reales de terminal.
 
 En **biología computacional**, Sol obtiene resultados superiores a GPT-5.5 en GeneBench v1, que evalúa análisis genómicos de largo alcance y biología cuantitativa. Lo relevante aquí es que lo hace usando menos tokens que su predecesor, lo que sugiere una mejora en eficiencia de razonamiento, no solo en capacidad bruta.
 
-En **ciberseguridad**, GPT-5.6 Sol es el modelo más capaz de OpenAI. En ExploitBench, compite con Mythos Preview usando aproximadamente un tercio de los tokens de salida. En ExploitGym, un benchmark creado por UC Berkeley en colaboración con OpenAI y otros laboratorios, los tres modelos (Sol, Terra y Luna) muestran mejoras conforme se incrementa el esfuerzo de razonamiento.
+En **ciberseguridad**, GPT-5.6 Sol era el modelo más capaz de OpenAI. En ExploitBench, compite con Mythos Preview usando aproximadamente un tercio de los tokens de salida. En ExploitGym, un benchmark creado por UC Berkeley en colaboración con OpenAI y otros laboratorios, los tres modelos (Sol, Terra y Luna) muestran mejoras conforme se incrementa el esfuerzo de razonamiento.
 
-## El stack de seguridad más ambicioso de OpenAI
+Con la disponibilidad general, OpenAI situó a Sol a un punto de Claude Fable 5 en el índice de inteligencia de Artificial Analysis y 13,1 puntos por delante en Agents' Last Exam. En SWE-Bench Pro, en cambio, su propia tabla refleja un 64,6 % para Sol y un 80 % para Fable 5. No hay un ganador único: depende de la tarea.
 
-El incremento de capacidades en ciberseguridad ha llevado a OpenAI a desarrollar su stack de salvaguardas más robusto. La estrategia combina cuatro capas:
+## Las salvaguardas de seguridad
+
+El incremento de capacidades en ciberseguridad llevó a OpenAI a reforzar sus salvaguardas, que describe como las más sólidas que había desplegado. Combinan cuatro capas:
 
 **Primera capa: comportamiento entrenado.** GPT-5.6 está entrenado para rechazar asistencia en actividades cibernéticas prohibidas, incluso cuando el usuario intenta disfrazar su intención o usar jailbreaks.
 
@@ -64,15 +76,15 @@ OpenAI afirma que GPT-5.6 Sol no cruza el umbral crítico de ciberseguridad bajo
 
 ## Despliegue por fases y coordinación gubernamental
 
-El despliegue de GPT-5.6 sigue un modelo de acceso gradual que tiene un precedente cercano: el lanzamiento restringido de [GPT-5.5 y los modelos cyber de Anthropic](/gpt-5-5-cyber-vs-mythos-fable-acceso-restringido/) hace unas semanas, que a su vez fue precedido por la [suspensión temporal de Fable y Mythos por parte del gobierno de EEUU](/anthropic-fable-mythos-vuelta-gobierno-eeuu/).
+OpenAI empezó con una **vista previa limitada**, en la API y Codex, para un grupo reducido de socios cuyos nombres compartió con el Gobierno estadounidense. Dos semanas antes, Estados Unidos había [restringido Fable 5 y Mythos 5](/anthropic-fable-mythos-vuelta-gobierno-eeuu/), de Anthropic. El acceso limitado ya era habitual en los [modelos especializados en ciberseguridad](/claude-mythos-glasswing-10000-vulnerabilidades/).
 
-OpenAI está comenzando con una **preview limitada** para un grupo reducido de socios de confianza, cuyos nombres han sido compartidos con el gobierno estadounidense. Los modelos están disponibles inicialmente a través de la API y de Codex para este grupo. La disponibilidad general en ChatGPT, Codex y la API llegará "en las próximas semanas".
+El 9 de julio, GPT-5.6 se abrió al resto de usuarios en ChatGPT, Codex y la API.
 
-Es relevante que el propio OpenAI exprese incomodidad con este proceso: "No creemos que este tipo de acceso gubernamental deba convertirse en el estándar a largo plazo. Mantiene las mejores herramientas lejos de usuarios, desarrolladores, empresas, defensores cibernéticos y socios globales que las necesitan". OpenAI presenta esta fase como un paso táctico mientras se desarrolla el marco de la orden ejecutiva de ciberseguridad y un proceso repetible para futuros lanzamientos.
+La propia OpenAI expresó su incomodidad con el proceso: "No creemos que este tipo de acceso gubernamental deba convertirse en el estándar a largo plazo. Mantiene las mejores herramientas lejos de usuarios, desarrolladores, empresas, defensores cibernéticos y socios globales que las necesitan". Presentó la fase como un paso temporal mientras se desarrollaba el marco de la orden ejecutiva de ciberseguridad y un proceso repetible para futuros lanzamientos.
 
 ## Precios y caché de prompts
 
-La familia GPT-5.6 introduce también cambios en el modelo de pricing (precios por millón de tokens):
+Estos fueron los precios de lanzamiento, por millón de tokens:
 
 | Modelo | Input | Output |
 |--------|-------|--------|
@@ -80,17 +92,22 @@ La familia GPT-5.6 introduce también cambios en el modelo de pricing (precios p
 | GPT-5.6 Terra | $2.50 | $15 |
 | GPT-5.6 Luna | $1 | $6 |
 
+El [registro de cambios de OpenAI](https://developers.openai.com/api/docs/changelog) recoge dos rebajas posteriores:
+
+- **30 de julio:** Luna bajó un 80 % y Terra, un 20 %. Equivale a unos 0,20 y 1,20 dólares para Luna, y a 2 y 12 dólares para Terra.
+- **21 de agosto:** Sol pasó a 4 dólares de entrada y 20 de salida, como promoción garantizada al menos hasta el 21 de noviembre. El 25 de diciembre, la [página del modelo](https://developers.openai.com/api/docs/models/gpt-5.6-sol) volvía a mostrar 5 y 30 dólares.
+
 GPT-5.6 estrena un sistema de **caché de prompts más predecible** con soporte para breakpoints de caché explícitos y una vida mínima de caché de 30 minutos. Las escrituras en caché se facturan a 1.25x la tarifa de input sin caché, mientras que las lecturas mantienen el descuento del 90% sobre el input cacheado.
 
-## Lo que queda por ver
+## Balance
 
-El anuncio deja varias preguntas abiertas. No hay detalles sobre la ventana de contexto de los modelos, ni sobre su capacidad multimodal (el [lanzamiento de Claude Fable 5 y Mythos 5](/claude-fable-5-mythos-5-lanzamiento/) hace unas semanas sí especificó estos parámetros). Tampoco se ha detallado la arquitectura del modo `ultra`: cuántos subagentes puede coordinar, qué mecanismos de control de calidad evitan que el sistema genere resultados inconsistentes, o qué latencia añade respecto a una inferencia estándar.
+GPT-5.6 consolidó una gama con tres niveles de capacidad y precio, y llevó el trabajo con varios agentes a un modo integrado. Para elegir entre Sol, Terra y Luna conviene probar una tarea real y comparar el resultado con su coste total. Si partes de cero, revisa antes la [comparación de costes de GPT-6 y Claude Opus 5.5](/gpt-6-sol-luna-claude-opus-5-5-coste-frontera/), más reciente.
 
-El despliegue por fases también genera incertidumbre. Si el patrón de GPT-5.5 se repite, la disponibilidad general podría tardar semanas. Y si el gobierno de EEUU decide ampliar el periodo de revisión —como ocurrió con los modelos de Anthropic— el calendario podría extenderse.
+## Fuentes
 
-Lo que sí está claro es que la carrera entre OpenAI y Anthropic sigue acelerándose. Con [Claude Opus 4.8 llegando hace semanas](/claude-opus-4-8-lanzamiento-benchmarks-agentes/) y GPT-5.6 ahora en preview, 2026 se consolida como el año en que los modelos frontera empiezan a operar como sistemas agentivos, no solo como generadores de texto.
-
-Sources:
 - [Previewing GPT-5.6 Sol: a next-generation model — OpenAI](https://openai.com/index/previewing-gpt-5-6-sol/)
+- [GPT-5.6 — OpenAI](https://openai.com/index/gpt-5-6/)
+- [Registro de cambios de la API — OpenAI](https://developers.openai.com/api/docs/changelog)
+- [GPT-5.6 Sol, ficha del modelo — OpenAI](https://developers.openai.com/api/docs/models/gpt-5.6-sol)
 - [GPT-5.6 Preview System Card](https://deploymentsafety.openai.com/gpt-5-6-preview)
 - [ExploitGym Benchmark (arXiv)](https://arxiv.org/abs/2605.11086)

@@ -1,76 +1,94 @@
 ---
-title: 'RAG: Generación Aumentada por Recuperación — qué es'
-description: 'Descubre cómo funciona RAG (Retrieval-Augmented Generation), la arquitectura que permite a los LLM acceder a datos externos actualizados y reducir alucinaciones.'
+title: 'RAG: qué es la generación aumentada por recuperación'
+description: 'RAG busca fragmentos en tus documentos y se los da al modelo antes de responder. Cómo funciona, qué demostró el artículo original y cuándo no conviene usarlo.'
 pubDate: 2026-04-23
+updatedAt: 2026-12-25
 category: 'Arquitectura'
 tags: ['rag', 'llm', 'vector-database', 'embeddings', 'ai-architecture']
 generatedBy: 'gemini-3-flash'
 generatedAt: '2026-04-23T07:45:00Z'
 promptBase: 'Crea un post siguiendo las instruciones de guia-crear-post donde expliques qué es un RAG (Generación Aumentada por Recuperación) y cómo funciona a la hora de acceder a la información con un LLM'
-humanReviewed: true
+humanReviewed: false
 heroImage: '../../assets/post/rag-architecture-diagram.png'
+correctionNote: 'La versión anterior presentaba RAG como la solución más robusta contra las alucinaciones y decía que obliga al modelo a ceñirse a los documentos. Puede reducirlas, pero no las elimina; se han añadido estudios que lo miden.'
+sourceQuality: 'Alta'
+confidenceLevel: 'Media'
 ---
 *Elaboración propia.*
 
 
-A pesar de la asombrosa capacidad de los Modelos de Lenguaje Extensos (LLM) para razonar y generar texto, todos comparten una limitación fundamental: su conocimiento es estático. Un modelo como GPT-4 o Claude "sabe" solo lo que vio durante su fase de entrenamiento, la cual tiene una fecha de corte específica. Cuando le preguntamos sobre eventos recientes o sobre datos privados de una empresa, el modelo se enfrenta a un abismo de ignorancia que a menudo intenta llenar con "alucinaciones" —respuestas que suenan plausibles pero son fácticamente incorrectas.
+RAG son las siglas en inglés de generación aumentada por recuperación. Antes de responder, el sistema busca fragmentos relacionados con la pregunta en una colección de documentos y se los entrega al modelo junto con ella. Sirve para trabajar con información privada, reciente o demasiado extensa para incluirla entera.
 
-La **Generación Aumentada por Recuperación** (RAG, por sus siglas en inglés) ha surgido como la solución arquitectónica más robusta para este problema. En lugar de intentar meter todo el conocimiento del mundo dentro de los pesos del modelo mediante un costoso re-entrenamiento o fine-tuning, RAG le otorga al LLM una "biblioteca" de consulta externa a la que puede acceder en tiempo real antes de responder.
+## De dónde viene la idea
 
-Ese mismo principio —separar el razonamiento del conocimiento— explica también por qué [ChatGPT, Claude, Perplexity y Google AI Overviews no obtienen información de la web de la misma forma](/tutoriales/que-indexan-realmente-los-llms/): cada plataforma implementa su propia versión de recuperación externa, con fuentes y frecuencias de actualización distintas.
+El término procede de [un artículo de 2020](https://arxiv.org/abs/2005.11401) firmado por Patrick Lewis y otros once investigadores. Partían de un problema concreto: un modelo guarda conocimiento en sus parámetros, pero cuesta actualizarlo y saber de dónde sale una respuesta. Su propuesta combinaba dos memorias:
 
-## El problema del conocimiento estático y las alucinaciones
+- **Paramétrica:** lo que el modelo aprendió durante el entrenamiento.
+- **No paramétrica:** un índice de Wikipedia que se consultaba en cada pregunta.
 
-Para entender por qué RAG es revolucionario, primero debemos entender el concepto de **conocimiento paramétrico**. Cuando un LLM se entrena, la información se comprime en sus parámetros (los billones de conexiones numéricas en su red neuronal). Este conocimiento es difícil de actualizar; para que el modelo aprenda algo nuevo, habría que entrenarlo de nuevo, lo cual consume semanas y millones de dólares.
+El sistema obtuvo los mejores resultados del momento en tres pruebas de preguntas abiertas y generó textos más concretos y ajustados a los hechos que un modelo comparable sin buscador. Hoy el término se usa de forma más amplia para cualquier sistema que conecta un buscador con un modelo de lenguaje.
 
-Además, los LLMs tienen una tendencia natural a la confabulación. Si el modelo no tiene la respuesta en sus parámetros, su arquitectura probabilística lo empuja a predecir el siguiente token más probable basándose en patrones lingüísticos, no en hechos. Esto es un riesgo inasumible en entornos profesionales, médicos o legales. RAG cambia este paradigma al separar la capacidad de **razonamiento** (el LLM) de la **fuente de verdad** (una base de datos externa).
+## Cómo funciona paso a paso
 
-## ¿Cómo funciona la arquitectura RAG: Paso a paso?
+### Preparar los documentos
 
-Implementar RAG implica crear un pipeline que conecta los datos crudos con el LLM. Este proceso se divide generalmente en dos fases: la preparación de los datos y el ciclo de consulta.
+1. **Dividir.** Cada documento se parte en fragmentos. Si son muy cortos pierden el sentido; si son muy largos añaden ruido.
+2. **Convertir en vectores.** Un modelo de *embeddings* transforma cada fragmento en una lista de números, de modo que textos con significado parecido quedan cerca.
+3. **Guardar en un índice** que permita buscar por cercanía.
 
-### 1. Ingesta y Vectorización (Fase de Preparación)
+En el [explorador de embeddings del laboratorio](/laboratorio/embeddings/) puedes escribir varias frases y ver qué parejas considera parecidas un modelo que se ejecuta en tu navegador.
 
-Antes de que el LLM pueda consultar la información, esta debe transformarse a un formato que las máquinas puedan "entender" semánticamente.
+### Responder
 
-- **Fragmentación (Chunking):** Los documentos largos (PDFs, manuales, bases de datos) se deben dividir en trozos pequeños y manejables. Esto es vital para no saturar la ventana de contexto del modelo y asegurar que solo recuperamos la información relevante.
-- **Embeddings:** Cada fragmento de texto se pasa por un modelo de embedding que lo convierte en un **vector numérico**. Este vector representa el significado semántico del texto en un espacio multidimensional.
-- **Base de Datos Vectorial:** Estos vectores se almacenan en una base de datos especializada (como Pinecone, Milvus o Weaviate). A diferencia de una base de datos SQL tradicional, aquí no buscamos por palabras clave exactas, sino por cercanía matemática entre significados.
+1. La pregunta se convierte en un vector con el mismo modelo.
+2. El índice devuelve los fragmentos más cercanos.
+3. El programa crea una petición con las instrucciones, los fragmentos y la pregunta.
+4. El modelo redacta la respuesta y, si se le ha pedido, indica qué fragmentos ha usado.
 
-Puedes experimentar con esta idea en el [explorador de embeddings del laboratorio](/laboratorio/embeddings/): un modelo real corre en tu navegador, convierte frases en vectores y muestra su similitud semántica.
+Un ejemplo inventado para ilustrarlo: alguien pregunta en la intranet cuántos días tiene para devolver un portátil. El buscador localiza el apartado de devoluciones del manual y el modelo contesta con ese párrafo delante. Si el manual cambia, se actualiza el índice sin volver a entrenar el modelo.
 
-### 2. El Ciclo de Consulta (Fase de Ejecución)
+## Buscar por significado no siempre basta
 
-Cuando un usuario hace una pregunta, ocurre la "magia" del RAG:
+Los *embeddings* manejan bien los sinónimos, pero pueden fallar con códigos, referencias o nombres exactos. Por eso hay sistemas que añaden una búsqueda tradicional por palabras. En [un experimento publicado en 2024](https://www.anthropic.com/news/contextual-retrieval), Anthropic añadió a cada fragmento una breve explicación de su contexto y combinó ambas búsquedas. Los fallos de recuperación bajaron un 49 %, y un 67 % al reordenar después los resultados con otro modelo. Son mediciones de la propia empresa, útiles como orientación.
 
-1. **Vectorización de la Pregunta:** La pregunta del usuario se convierte en un vector usando el mismo modelo de embedding.
-2. **Búsqueda de Similitud:** El sistema busca en la base de datos vectorial los N fragmentos que más se parecen semánticamente a la pregunta.
-3. **Aumentación del Prompt:** El sistema construye un nuevo prompt que incluye: "Usa la siguiente información para responder a la pregunta del usuario: [Fragmentos recuperados]. Pregunta: [Pregunta original]".
-4. **Generación:** El LLM recibe este prompt enriquecido. Ahora, en lugar de adivinar, el modelo actúa como un analista que lee los documentos proporcionados y sintetiza una respuesta basada exclusivamente en ellos.
+## Qué no resuelve
 
-## Ventajas competitivas de usar RAG
+**Las respuestas inventadas.** Un [estudio académico de 2024](https://arxiv.org/abs/2405.20362) evaluó asistentes jurídicos comerciales de LexisNexis y Thomson Reuters. Alucinaban menos que GPT-4 usado sin más, pero cada uno lo hacía entre el 17 % y el 33 % de las veces. Los autores concluyeron que los proveedores exageraban al presentarlos como libres de ese problema.
 
-La adopción de RAG sobre el fine-tuning tradicional ofrece beneficios inmediatos para cualquier organización que trabaje con IA:
+**Los errores de la búsqueda.** [Otro trabajo de 2024](https://arxiv.org/abs/2401.05856), basado en tres proyectos reales, clasificó siete puntos de fallo. Entre ellos:
 
-- **Actualización en tiempo real:** Si los datos cambian, solo necesitas actualizar la base de datos vectorial. No hay que tocar el modelo.
-- **Reducción drástica de alucinaciones:** Al obligar al modelo a citar o basarse en el contexto proporcionado, el riesgo de invenciones disminuye significativamente.
-- **Transparencia y Citas:** Los sistemas RAG pueden configurarse para decir exactamente de qué documento extrajeron la información, permitiendo la verificación humana.
-- **Seguridad de Datos:** Puedes aplicar permisos de acceso a la base de datos vectorial. El LLM solo verá los fragmentos para los que el usuario tiene autorización, algo imposible de controlar si los datos están "quemados" dentro de los parámetros del modelo.
+- la respuesta no está en los documentos y el sistema contesta de todos modos;
+- está, pero queda demasiado abajo en los resultados;
+- llega al modelo y este no la extrae, a menudo por ruido o contradicciones;
+- la respuesta sale incompleta.
 
-## Limitaciones y desafíos actuales
+**La calidad de los documentos.** Si hay dos versiones del mismo procedimiento, el sistema puede recuperar la antigua.
 
-A pesar de sus bondades, RAG no es una solución mágica y presenta sus propios retos técnicos. El más común es el ruido en la recuperación: si el sistema de búsqueda devuelve fragmentos irrelevantes, el LLM puede confundirse o dar una respuesta pobre. Esto ha llevado al desarrollo de técnicas avanzadas como el **Re-ranking**, donde un segundo modelo evalúa la relevancia de los resultados recuperados antes de pasarlos al LLM final.
+**Los permisos.** RAG permite filtrar qué fragmentos ve cada persona, pero ese control hay que programarlo en la búsqueda. Pedir al modelo que no revele algo que ya tiene delante no protege la información.
 
-Otro desafío es la gestión del contexto. Aunque modelos modernos como Gemini o Claude admiten millones de tokens, pasar demasiada información irrelevante degrada la calidad de la respuesta y aumenta los costes de latencia y computación. La ingeniería de datos detrás del RAG es, a menudo, más importante que el modelo de lenguaje elegido.
+## Cuándo no usar RAG
 
-## Conclusión: El LLM como motor de razonamiento
+- **Cabe todo en el contexto.** Anthropic sugería en 2024 que, por debajo de unos 200.000 tokens, puede bastar con incluir la base de conocimiento completa. Puedes estimar el tamaño de tus textos con la [calculadora de contexto](/laboratorio/calculadora-contexto/).
+- **La respuesta exige ver el conjunto.** Contar cuántos contratos vencen en marzo o resumir todas las reclamaciones del año requiere recorrer todos los documentos. Unos pocos fragmentos no bastan.
+- **Los datos ya están ordenados.** Para saber cuánto se vendió ayer, encaja mejor una consulta a la base de datos.
+- **Quieres cambiar el estilo o el formato.** Eso se trabaja con instrucciones y ejemplos, o ajustando el modelo.
+- **Solo necesitas encontrar un documento.** Un buen buscador puede ser suficiente.
 
-RAG marca el fin de la era donde veíamos a los LLM como enciclopedias. Hoy, la tendencia es verlos como motores de razonamiento altamente eficientes. El modelo ya no necesita "memorizar" el manual de usuario de un avión; solo necesita saber leerlo y razonar sobre él cuando se le presenta el fragmento adecuado.
+## Cómo saber si funciona
 
-Para desarrolladores y empresas, dominar la arquitectura RAG es el paso necesario para pasar de simples chatbots de juguete a aplicaciones de IA generativa que sean fiables, seguras y, sobre todo, útiles en el mundo real.
+Conviene evaluar por separado las dos mitades. Prepara preguntas reales con la respuesta y el documento donde aparece, e incluye algunas que no tengan respuesta. Después comprueba:
 
-Sources:
-- [What is RAG? - IBM Technology](https://www.ibm.com/topics/retrieval-augmented-generation)
-- [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks - Arxiv](https://arxiv.org/abs/2005.11401)
-- [Amazon Bedrock RAG Documentation](https://aws.amazon.com/what-is/retrieval-augmented-generation/)
-- [Pinecone: What is Retrieval-Augmented Generation?](https://www.pinecone.io/learn/retrieval-augmented-generation/)
+1. ¿El fragmento correcto está entre los recuperados?
+2. ¿La respuesta se ajusta a ese fragmento?
+3. ¿El sistema reconoce que no lo sabe cuando falta la información?
+
+Si falla lo primero, cambiar solo el modelo de lenguaje difícilmente lo arreglará.
+
+Los asistentes que buscan en la web aplican una idea parecida a internet, cada uno con sus propios rastreadores y criterios. Lo explicamos en [qué indexan los LLM](/tutoriales/que-indexan-realmente-los-llms/).
+
+## Fuentes
+
+- [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — arXiv](https://arxiv.org/abs/2005.11401)
+- [Introducing Contextual Retrieval — Anthropic](https://www.anthropic.com/news/contextual-retrieval)
+- [Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools — arXiv](https://arxiv.org/abs/2405.20362)
+- [Seven Failure Points When Engineering a Retrieval Augmented Generation System — arXiv](https://arxiv.org/abs/2401.05856)

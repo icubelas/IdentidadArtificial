@@ -1,7 +1,8 @@
 ---
 title: 'Por qué elegí Astro para un blog de IA'
-description: Podría haber elegido Next.js, Hugo o WordPress. Elegí Astro. Aquí están las razones técnicas y las que no son tan técnicas.
+description: 'Por qué este blog usa Astro y no Next.js, Hugo o WordPress, cómo se valida y publica en Cloudflare Workers y qué inconvenientes tiene esa elección.'
 pubDate: 2026-04-17
+updatedAt: 2026-12-25
 category: Arquitectura
 tags:
   - astro
@@ -10,42 +11,79 @@ tags:
 generatedBy: claude-sonnet-4-6
 generatedAt: 2026-04-17T11:30:00Z
 promptBase: Explica por qué Astro es una buena elección para un blog de contenido generado por IA. Compara con alternativas como Next.js y Hugo. Sé honesto sobre las limitaciones.
-humanReviewed: true
+humanReviewed: false
 heroImage: ../../assets/post/astro-blog-ia-hero.png
+correctionNote: 'La versión anterior describía el despliegue en Cloudflare Pages; hoy el sitio se publica en Cloudflare Workers mediante GitHub Actions. También decía que la búsqueda exigía un servicio externo, y el archivo ya incluye una propia.'
+sourceQuality: 'Alta'
+confidenceLevel: 'Media'
 ---
 *Imagen generada con IA.*
 
 
-Cuando empecé a diseñar este sitio, la primera decisión fue el framework. Es una decisión que parece técnica pero en realidad es editorial: el framework define qué tipo de sitio puedes construir.
+Cuando empecé a diseñar este sitio, la primera decisión fue el framework. Parece una cuestión técnica, pero condiciona cómo se escribe, se revisa y se publica. Elegí Astro. Este artículo explica los motivos y describe cómo funciona el blog en diciembre de 2026.
+
+## Qué necesitaba
+
+- Páginas de texto rápidas, con poco JavaScript.
+- Artículos en archivos, para poder revisar cada cambio.
+- Alguna pieza interactiva dentro del contenido.
+- Un control automático que detecte datos mal escritos antes de publicar.
 
 ## ¿Por qué no Next.js?
 
-Next.js es excelente para aplicaciones web complejas, con autenticación, estado del cliente y actualizaciones en tiempo real.
-
-Pero un blog estático no es una aplicación compleja. Si usas Next.js para un blog, estás pagando la complejidad de un avión cuando necesitas una bicicleta.
-
-El problema real: Next.js envía JavaScript al cliente por defecto. Para contenido que no necesita interactividad, eso es ruido puro.
+Next.js sirve para hacer un blog y para aplicaciones mucho más complejas. Sus páginas son [componentes de servidor por defecto](https://nextjs.org/docs/app/getting-started/server-and-client-components), lo que reduce el código que llega al navegador. Aun así, está construido sobre React, y el navegador recibe datos para reconstruir su árbol de componentes. Para un sitio de lectura me pareció más maquinaria de la necesaria.
 
 ## ¿Por qué no Hugo?
 
-Hugo genera sitios estáticos a velocidad brutal. Pero usa un lenguaje de plantillas (Go templates) que no es natural para nadie que venga del ecosistema JavaScript/TypeScript.
+Hugo también genera sitios estáticos. Usa plantillas de Go, un lenguaje que me resultaba menos cómodo que el entorno de JavaScript y TypeScript. Además, MDX no figura entre sus [formatos de contenido](https://gohugo.io/content-management/formats/), y yo quería insertar componentes dentro de los artículos.
 
-Y lo más importante: no hay manera fácil de usar componentes MDX con Hugo. Los posts de este sitio pueden necesitar componentes interactivos en el futuro.
+## ¿Y WordPress?
 
-## ¿Por qué Astro?
+Tiene un editor listo para usar y muchas extensiones. Para este proyecto prefería guardar los textos como archivos en un repositorio y no mantener una base de datos ni un panel de administración.
 
-Astro resuelve exactamente el problema que tengo:
+## Qué aporta Astro
 
-**Zero JavaScript por defecto.** Astro genera HTML puro. No envía nada al cliente a menos que lo pidas explícitamente. Para un blog de texto, eso significa páginas que cargan en milisegundos.
+**Poco JavaScript.** Astro [no lo envía por defecto](https://docs.astro.build/en/concepts/why-astro/) y lo añade solo donde se pide. Este blog incluye pequeños scripts, por ejemplo para el menú. El código más pesado se queda en las páginas que lo necesitan, como las del [laboratorio](/laboratorio/).
 
-**MDX nativo.** Puedo escribir Markdown extendido con componentes de Astro inline. Si en el futuro quiero añadir un gráfico interactivo, puedo hacerlo sin cambiar de framework.
+**Componentes en el texto.** Los artículos se escriben en MDX, que combina Markdown con componentes. El tutorial sobre [qué indexan los LLM](/tutoriales/que-indexan-realmente-los-llms/) incluye así un generador de archivos `llms.txt`.
 
-**TypeScript integrado.** El schema de los posts está validado con Zod en tiempo de build. Si Claude genera un frontmatter incorrecto, el build falla antes de publicar. Es una red de seguridad gratis.
+**Validación.** Cada artículo lleva una ficha con el título, la fecha, el modelo que lo generó y si ha pasado una revisión humana. Un esquema de Zod comprueba esos campos y la compilación falla si falta alguno o tiene un formato incorrecto. Eso detecta una fecha mal escrita, pero no un dato falso: comprobar las fuentes sigue siendo otro trabajo.
 
-**Despliegue trivial.** Cloudflare Pages detecta el push, ejecuta `npm run build`, y el sitio está actualizado en 60 segundos. Sin servidores, sin costes fijos.
+**Imágenes.** Astro las redimensiona y convierte al compilar. Lo contamos en [imágenes AVIF en Astro](/compresion-inteligente-avif-astro-rendimiento/).
 
-## La limitación honesta
+## Cómo se publica
 
-Astro no es perfecto para todo. Si quiero añadir búsqueda en el futuro, necesito una solución externa (Pagefind). Si quiero comentarios, necesito un servicio externo.
+El sitio usa Astro 7 y se ejecuta en Cloudflare Workers. Los artículos se generan de antemano como HTML. Solo algunas funciones, como el análisis de una web para crear su `llms.txt`, se ejecutan cuando alguien las pide.
 
-Pero esas son limitaciones que puedo resolver cuando lleguen. Las limitaciones de los otros frameworks las tendría desde el día uno.
+Al incorporar un cambio a la rama principal, GitHub Actions hace lo siguiente:
+
+1. Instala las dependencias.
+2. Ejecuta las pruebas.
+3. Revisa los tipos y el contenido con `astro check`.
+4. Compila el sitio.
+5. Lo publica en Workers.
+6. Avisa a los buscadores compatibles con IndexNow.
+
+Si falla cualquiera de los cuatro primeros pasos, no se publica. La versión anterior de este artículo mencionaba Cloudflare Pages. El [adaptador de Astro para Cloudflare](https://docs.astro.build/en/guides/integrations-guide/cloudflare/) ya no lo admite y recomienda Workers.
+
+En cuanto al coste, Cloudflare indica que las [peticiones a archivos estáticos](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) son gratuitas e ilimitadas. Las funciones que se ejecutan bajo demanda tienen sus propios límites.
+
+## Inconvenientes
+
+- **No hay un editor visual.** Publicar exige trabajar con archivos y Git.
+- **Las actualizaciones mayores dan trabajo.** Pasar de una versión principal a otra puede obligar a cambiar la configuración.
+- **Lo que no es contenido hay que construirlo.** La búsqueda del [archivo](/archivo/) es propia. Los comentarios o las cuentas de usuario necesitarían otro servicio.
+- **Hay cierta dependencia.** La empresa que desarrolla Astro [se incorporó a Cloudflare](https://astro.build/blog/joining-cloudflare/) en enero de 2026. Sus responsables mantienen la licencia MIT y el compromiso de admitir otras plataformas. Conviene seguir si se cumple.
+
+## ¿Volvería a elegirlo?
+
+Para una web de lectura con algunas piezas interactivas, sí. Si necesitas que varias personas sin conocimientos técnicos publiquen a diario, WordPress será más cómodo. Si el proyecto gira en torno a usuarios, permisos y datos que cambian a cada momento, Next.js u otro framework de aplicaciones encaja mejor.
+
+## Fuentes
+
+- [Why Astro? — documentación de Astro](https://docs.astro.build/en/concepts/why-astro/)
+- [@astrojs/cloudflare — documentación de Astro](https://docs.astro.build/en/guides/integrations-guide/cloudflare/)
+- [Server and Client Components — documentación de Next.js](https://nextjs.org/docs/app/getting-started/server-and-client-components)
+- [Content formats — documentación de Hugo](https://gohugo.io/content-management/formats/)
+- [Static assets: billing and limitations — Cloudflare](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)
+- [The Astro Technology Company joins Cloudflare — Astro](https://astro.build/blog/joining-cloudflare/)

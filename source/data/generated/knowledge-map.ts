@@ -50,11 +50,6 @@ export const KNOWLEDGE_MAP = {
       "label": "LLM"
     },
     {
-      "id": "concept:rag",
-      "type": "concept",
-      "label": "RAG"
-    },
-    {
       "id": "concept:automatizacion",
       "type": "concept",
       "label": "Automatización"
@@ -90,11 +85,6 @@ export const KNOWLEDGE_MAP = {
       "label": "Anthropic"
     },
     {
-      "id": "company:google",
-      "type": "company",
-      "label": "Google"
-    },
-    {
       "id": "post:airbus-ia-aterrizaje-autonomo",
       "type": "post",
       "label": "Airbus y la IA en aterrizajes autónomos: ocho años de hoja de ruta",
@@ -127,6 +117,11 @@ export const KNOWLEDGE_MAP = {
       "label": "aterrizaje"
     },
     {
+      "id": "concept:rag",
+      "type": "concept",
+      "label": "RAG"
+    },
+    {
       "id": "concept:seo-geo",
       "type": "concept",
       "label": "SEO/GEO"
@@ -139,7 +134,7 @@ export const KNOWLEDGE_MAP = {
     {
       "id": "post:anthropic-fable-mythos-vuelta-gobierno-eeuu",
       "type": "post",
-      "label": "Mythos 5 vuelve parcialmente: EE.UU. autoriza el acceso mientras Fable sigue bloqueado",
+      "label": "Fable 5 y Mythos 5: del bloqueo de EE. UU. a su regreso",
       "slug": "anthropic-fable-mythos-vuelta-gobierno-eeuu",
       "category": "Modelos"
     },
@@ -179,26 +174,14 @@ export const KNOWLEDGE_MAP = {
       "label": "gobierno"
     },
     {
-      "id": "post:anthropic-mythos-ciberseguridad-sandbox",
-      "type": "post",
-      "label": "Anthropic Mythos: IA y ciberseguridad",
-      "slug": "anthropic-mythos-ciberseguridad-sandbox",
-      "category": "Modelos"
-    },
-    {
-      "id": "tag:seguridad-ia",
-      "type": "tag",
-      "label": "seguridad-ia"
-    },
-    {
-      "id": "tag:sandbox",
-      "type": "tag",
-      "label": "sandbox"
+      "id": "company:google",
+      "type": "company",
+      "label": "Google"
     },
     {
       "id": "post:anthropic-salida-bolsa-openai-gasto-ia",
       "type": "post",
-      "label": "Anthropic prepara su salida a bolsa mientras el gasto en IA pone a prueba las expectativas",
+      "label": "Anthropic sale a bolsa a 83 dólares: ingresos, pérdidas y el gasto en IA",
       "slug": "anthropic-salida-bolsa-openai-gasto-ia",
       "category": "Inteligencia Artificial"
     },
@@ -223,11 +206,9 @@ export const KNOWLEDGE_MAP = {
       "label": "claude"
     },
     {
-      "id": "post:anthropic-series-h-compute-claude",
-      "type": "post",
-      "label": "Anthropic Series H: Claude, compute y escala enterprise",
-      "slug": "anthropic-series-h-compute-claude",
-      "category": "Inteligencia Artificial"
+      "id": "tag:chatgpt",
+      "type": "tag",
+      "label": "chatgpt"
     },
     {
       "id": "tag:compute",
@@ -235,14 +216,9 @@ export const KNOWLEDGE_MAP = {
       "label": "compute"
     },
     {
-      "id": "tag:enterprise",
-      "type": "tag",
-      "label": "enterprise"
-    },
-    {
       "id": "post:apple-intelligence-capa-ecosistema-evento-septiembre-2026",
       "type": "post",
-      "label": "Apple Intelligence: ¿una capa del ecosistema antes del evento de septiembre?",
+      "label": "Apple Intelligence y Siri AI: qué se filtró, qué se anunció y qué llegó",
       "slug": "apple-intelligence-capa-ecosistema-evento-septiembre-2026",
       "category": "Inteligencia Artificial"
     },
@@ -272,33 +248,11 @@ export const KNOWLEDGE_MAP = {
       "label": "agentes-ia"
     },
     {
-      "id": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "type": "post",
-      "label": "Apple Intelligence y Gemini: el acuerdo Siri",
-      "slug": "apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "category": "Modelos"
-    },
-    {
-      "id": "tag:google",
-      "type": "tag",
-      "label": "google"
-    },
-    {
-      "id": "tag:gemini",
-      "type": "tag",
-      "label": "gemini"
-    },
-    {
       "id": "post:caida-simultanea-chatgpt-claude-grok-2026",
       "type": "post",
-      "label": "La caída simultánea de ChatGPT, Claude y Grok: qué sabemos",
+      "label": "La caída simultánea de ChatGPT, Claude y Grok: qué pasó",
       "slug": "caida-simultanea-chatgpt-claude-grok-2026",
       "category": "Inteligencia Artificial"
-    },
-    {
-      "id": "tag:chatgpt",
-      "type": "tag",
-      "label": "chatgpt"
     },
     {
       "id": "tag:grok",
@@ -318,7 +272,7 @@ export const KNOWLEDGE_MAP = {
     {
       "id": "post:chatgpt-images-2-gpt-image-2",
       "type": "post",
-      "label": "GPT Image 2: el modelo que razona antes de dibujar",
+      "label": "ChatGPT Images 2.0 (GPT Image 2): qué cambió, límites, precio y relevo",
       "slug": "chatgpt-images-2-gpt-image-2",
       "category": "Modelos"
     },
@@ -343,21 +297,9 @@ export const KNOWLEDGE_MAP = {
       "label": "razonamiento"
     },
     {
-      "id": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "type": "post",
-      "label": "ChatGPT al billón de usuarios y Anthropic supera a OpenAI",
-      "slug": "chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "category": "Inteligencia Artificial"
-    },
-    {
-      "id": "tag:valoracion",
-      "type": "tag",
-      "label": "valoracion"
-    },
-    {
-      "id": "tag:usuarios",
-      "type": "tag",
-      "label": "usuarios"
+      "id": "concept:astro",
+      "type": "concept",
+      "label": "Astro"
     },
     {
       "id": "post:claude-code-security-anthropic",
@@ -389,14 +331,14 @@ export const KNOWLEDGE_MAP = {
     {
       "id": "post:claude-fable-5-mythos-5-lanzamiento",
       "type": "post",
-      "label": "Claude Fable 5 y Mythos 5: el salto de Anthropic a frontera",
+      "label": "Claude Fable 5 y Mythos 5: qué lanzó Anthropic",
       "slug": "claude-fable-5-mythos-5-lanzamiento",
       "category": "Modelos"
     },
     {
       "id": "post:claude-managed-agents",
       "type": "post",
-      "label": "Claude Managed Agents: automatización con IA",
+      "label": "Claude Managed Agents: qué son y cómo funcionan",
       "slug": "claude-managed-agents",
       "category": "Modelos"
     },
@@ -413,7 +355,7 @@ export const KNOWLEDGE_MAP = {
     {
       "id": "post:claude-mythos-glasswing-10000-vulnerabilidades",
       "type": "post",
-      "label": "Claude Mythos y Glasswing: 10.000 CVEs en un mes",
+      "label": "Claude Mythos y Glasswing: más de 10.000 vulnerabilidades",
       "slug": "claude-mythos-glasswing-10000-vulnerabilidades",
       "category": "Modelos"
     },
@@ -431,6 +373,16 @@ export const KNOWLEDGE_MAP = {
       "id": "tag:vulnerabilidades",
       "type": "tag",
       "label": "vulnerabilidades"
+    },
+    {
+      "id": "tag:gpt-5-5",
+      "type": "tag",
+      "label": "gpt-5-5"
+    },
+    {
+      "id": "tag:sandbox",
+      "type": "tag",
+      "label": "sandbox"
     },
     {
       "id": "post:claude-opus-4-8-lanzamiento-benchmarks-agentes",
@@ -462,18 +414,6 @@ export const KNOWLEDGE_MAP = {
       "label": "programacion"
     },
     {
-      "id": "post:codex-plugins-roles-sites-openai-2026",
-      "type": "post",
-      "label": "Codex ya no es solo para programadores: plugins por rol",
-      "slug": "codex-plugins-roles-sites-openai-2026",
-      "category": "Herramientas"
-    },
-    {
-      "id": "tag:no-code",
-      "type": "tag",
-      "label": "no-code"
-    },
-    {
       "id": "post:como-funciona-el-contexto-en-los-llm",
       "type": "post",
       "label": "Cómo funciona el contexto en un LLM",
@@ -498,7 +438,7 @@ export const KNOWLEDGE_MAP = {
     {
       "id": "post:compresion-inteligente-avif-astro-rendimiento",
       "type": "post",
-      "label": "Imágenes AVIF en Astro: rendimiento real",
+      "label": "Imágenes AVIF en Astro: configuración y ahorro medido",
       "slug": "compresion-inteligente-avif-astro-rendimiento",
       "category": "Arquitectura"
     },
@@ -528,16 +468,16 @@ export const KNOWLEDGE_MAP = {
       "label": "sharp"
     },
     {
-      "id": "concept:astro",
-      "type": "concept",
-      "label": "Astro"
-    },
-    {
       "id": "post:genie-3-google-deepmind-mundos-interactivos",
       "type": "post",
       "label": "Genie 3: mundos interactivos de DeepMind en tiempo real",
       "slug": "genie-3-google-deepmind-mundos-interactivos",
       "category": "Modelos"
+    },
+    {
+      "id": "tag:google",
+      "type": "tag",
+      "label": "google"
     },
     {
       "id": "tag:deepmind",
@@ -577,26 +517,9 @@ export const KNOWLEDGE_MAP = {
       "label": "open-source"
     },
     {
-      "id": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "type": "post",
-      "label": "GPT-5.5 Cyber frente a Claude Mythos 5: los dos modelos de IA que no puedes usar",
-      "slug": "gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "category": "Modelos"
-    },
-    {
-      "id": "tag:gpt-5-5",
-      "type": "tag",
-      "label": "gpt-5-5"
-    },
-    {
-      "id": "tag:acceso-restringido",
-      "type": "tag",
-      "label": "acceso-restringido"
-    },
-    {
       "id": "post:gpt-5-5-novedades-benchmarks-inteligencia-agentica",
       "type": "post",
-      "label": "GPT-5.5: inteligencia agéntica y el fin del prompting",
+      "label": "GPT-5.5: benchmarks, novedades y capacidades de agente",
       "slug": "gpt-5-5-novedades-benchmarks-inteligencia-agentica",
       "category": "Modelos"
     },
@@ -613,7 +536,7 @@ export const KNOWLEDGE_MAP = {
     {
       "id": "post:gpt-5-6-sol-nueva-generacion-openai",
       "type": "post",
-      "label": "GPT-5.6 Sol: OpenAI presenta su nueva generación de modelos con razonamiento avanzado y acceso por fases",
+      "label": "GPT-5.6 Sol, Terra y Luna: la nueva generación de OpenAI",
       "slug": "gpt-5-6-sol-nueva-generacion-openai",
       "category": "Modelos"
     },
@@ -643,6 +566,11 @@ export const KNOWLEDGE_MAP = {
       "id": "tag:chain-of-thought",
       "type": "tag",
       "label": "chain-of-thought"
+    },
+    {
+      "id": "tag:seguridad-ia",
+      "type": "tag",
+      "label": "seguridad-ia"
     },
     {
       "id": "post:gpt-6-astra-novedades-frente-gpt-5-6",
@@ -716,23 +644,6 @@ export const KNOWLEDGE_MAP = {
       "label": "desarrollo"
     },
     {
-      "id": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "type": "post",
-      "label": "IA en videojuegos: cómo afecta a jugadores y desarrolladoras",
-      "slug": "ia-videojuegos-mundo-gamer-desarrolladoras",
-      "category": "Inteligencia Artificial"
-    },
-    {
-      "id": "tag:npc",
-      "type": "tag",
-      "label": "npc"
-    },
-    {
-      "id": "tag:motores-graficos",
-      "type": "tag",
-      "label": "motores-graficos"
-    },
-    {
       "id": "post:jev-typesafe-ai-decision-model",
       "type": "post",
       "label": "Jev, el modelo de TypeSafe AI que quiere decidir sin generar texto",
@@ -760,33 +671,16 @@ export const KNOWLEDGE_MAP = {
       "label": "modelos-decision"
     },
     {
-      "id": "post:navier-stokes-ia-debate-cientifico",
+      "id": "post:navier-stokes-openai-solucion-ia",
       "type": "post",
-      "label": "Navier–Stokes y la IA: qué cambia para la ciencia tras el anuncio de OpenAI",
-      "slug": "navier-stokes-ia-debate-cientifico",
+      "label": "Navier-Stokes y la IA de OpenAI: qué se ha demostrado y qué dicen los matemáticos",
+      "slug": "navier-stokes-openai-solucion-ia",
       "category": "Inteligencia Artificial"
     },
     {
       "id": "tag:navier-stokes",
       "type": "tag",
       "label": "navier-stokes"
-    },
-    {
-      "id": "tag:ciencia",
-      "type": "tag",
-      "label": "ciencia"
-    },
-    {
-      "id": "tag:investigacion",
-      "type": "tag",
-      "label": "investigacion"
-    },
-    {
-      "id": "post:navier-stokes-openai-solucion-ia",
-      "type": "post",
-      "label": "Navier-Stokes: OpenAI afirma haber resuelto un problema del milenio con IA",
-      "slug": "navier-stokes-openai-solucion-ia",
-      "category": "Inteligencia Artificial"
     },
     {
       "id": "tag:matematicas",
@@ -801,7 +695,7 @@ export const KNOWLEDGE_MAP = {
     {
       "id": "post:nvidia-amd-mercado-chips-inteligencia-artificial",
       "type": "post",
-      "label": "Nvidia frente a AMD: quién domina los chips de inteligencia artificial y qué está cambiando",
+      "label": "Nvidia frente a AMD: quién domina los chips de IA",
       "slug": "nvidia-amd-mercado-chips-inteligencia-artificial",
       "category": "Inteligencia Artificial"
     },
@@ -828,7 +722,7 @@ export const KNOWLEDGE_MAP = {
     {
       "id": "post:nvidia-rtx-spark",
       "type": "post",
-      "label": "NVIDIA RTX Spark: agentes de IA en tu PC Windows",
+      "label": "NVIDIA RTX Spark: agentes de IA en tu PC con Windows",
       "slug": "nvidia-rtx-spark",
       "category": "Herramientas"
     },
@@ -920,7 +814,7 @@ export const KNOWLEDGE_MAP = {
     {
       "id": "post:que-es-rag-generacion-aumentada-por-recuperacion",
       "type": "post",
-      "label": "RAG: Generación Aumentada por Recuperación — qué es",
+      "label": "RAG: qué es la generación aumentada por recuperación",
       "slug": "que-es-rag-generacion-aumentada-por-recuperacion",
       "category": "Arquitectura"
     },
@@ -957,38 +851,9 @@ export const KNOWLEDGE_MAP = {
     {
       "id": "post:que-son-los-agentes-de-ia",
       "type": "post",
-      "label": "Qué son los agentes de IA y por qué cambian todo",
+      "label": "Qué son los agentes de IA y cómo funcionan",
       "slug": "que-son-los-agentes-de-ia",
       "category": "Inteligencia Artificial"
-    },
-    {
-      "id": "post:rumores-gpt-5-6-comparativa-fable-5",
-      "type": "post",
-      "label": "GPT-5.6: los rumores y por qué no superarían a Claude Fable 5",
-      "slug": "rumores-gpt-5-6-comparativa-fable-5",
-      "category": "Modelos"
-    },
-    {
-      "id": "tag:rumores",
-      "type": "tag",
-      "label": "rumores"
-    },
-    {
-      "id": "tag:claude-fable-5",
-      "type": "tag",
-      "label": "claude-fable-5"
-    },
-    {
-      "id": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "type": "post",
-      "label": "Siri AI: lo que Apple anunció en WWDC 2026 sobre Apple Intelligence",
-      "slug": "siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "category": "Modelos"
-    },
-    {
-      "id": "tag:wwdc",
-      "type": "tag",
-      "label": "wwdc"
     }
   ],
   "links": [
@@ -1042,12 +907,6 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:agentes-autonomos-2026-arquitectura-y-limites",
-      "target": "concept:rag",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:agentes-autonomos-2026-arquitectura-y-limites",
       "target": "concept:automatizacion",
       "weight": 3,
       "relation": "semantic"
@@ -1085,12 +944,6 @@ export const KNOWLEDGE_MAP = {
     {
       "source": "post:agentes-autonomos-2026-arquitectura-y-limites",
       "target": "company:anthropic",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:agentes-autonomos-2026-arquitectura-y-limites",
-      "target": "company:google",
       "weight": 3,
       "relation": "semantic"
     },
@@ -1228,12 +1081,6 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:anthropic-fable-mythos-vuelta-gobierno-eeuu",
-      "target": "concept:llm",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-fable-mythos-vuelta-gobierno-eeuu",
       "target": "concept:contexto",
       "weight": 3,
       "relation": "semantic"
@@ -1246,79 +1093,13 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:anthropic-fable-mythos-vuelta-gobierno-eeuu",
-      "target": "concept:seo-geo",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-fable-mythos-vuelta-gobierno-eeuu",
       "target": "company:openai",
       "weight": 3,
       "relation": "semantic"
     },
     {
-      "source": "post:anthropic-mythos-ciberseguridad-sandbox",
-      "target": "category:modelos",
-      "weight": 2,
-      "relation": "category"
-    },
-    {
-      "source": "post:anthropic-mythos-ciberseguridad-sandbox",
-      "target": "tag:anthropic",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:anthropic-mythos-ciberseguridad-sandbox",
-      "target": "tag:mythos",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:anthropic-mythos-ciberseguridad-sandbox",
-      "target": "tag:ciberseguridad",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:anthropic-mythos-ciberseguridad-sandbox",
-      "target": "tag:seguridad-ia",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:anthropic-mythos-ciberseguridad-sandbox",
-      "target": "tag:sandbox",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:anthropic-mythos-ciberseguridad-sandbox",
-      "target": "company:anthropic",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-mythos-ciberseguridad-sandbox",
-      "target": "concept:seguridad-ia",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-mythos-ciberseguridad-sandbox",
-      "target": "concept:agentes",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-mythos-ciberseguridad-sandbox",
-      "target": "concept:automatizacion",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-mythos-ciberseguridad-sandbox",
-      "target": "concept:razonamiento",
+      "source": "post:anthropic-fable-mythos-vuelta-gobierno-eeuu",
+      "target": "company:google",
       "weight": 3,
       "relation": "semantic"
     },
@@ -1360,6 +1141,18 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:anthropic-salida-bolsa-openai-gasto-ia",
+      "target": "tag:chatgpt",
+      "weight": 2,
+      "relation": "tag"
+    },
+    {
+      "source": "post:anthropic-salida-bolsa-openai-gasto-ia",
+      "target": "tag:compute",
+      "weight": 2,
+      "relation": "tag"
+    },
+    {
+      "source": "post:anthropic-salida-bolsa-openai-gasto-ia",
       "target": "company:anthropic",
       "weight": 3,
       "relation": "semantic"
@@ -1367,6 +1160,12 @@ export const KNOWLEDGE_MAP = {
     {
       "source": "post:anthropic-salida-bolsa-openai-gasto-ia",
       "target": "company:openai",
+      "weight": 3,
+      "relation": "semantic"
+    },
+    {
+      "source": "post:anthropic-salida-bolsa-openai-gasto-ia",
+      "target": "concept:agentes",
       "weight": 3,
       "relation": "semantic"
     },
@@ -1383,103 +1182,7 @@ export const KNOWLEDGE_MAP = {
       "relation": "semantic"
     },
     {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "category:inteligencia-artificial",
-      "weight": 2,
-      "relation": "category"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "tag:anthropic",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "tag:claude",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "tag:compute",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "tag:enterprise",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "tag:inversion",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "company:anthropic",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "concept:llm",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "concept:rag",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "concept:agentes",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "concept:automatizacion",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "concept:contexto",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "concept:razonamiento",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "concept:seguridad-ia",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "concept:rendimiento",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
-      "target": "company:openai",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:anthropic-series-h-compute-claude",
+      "source": "post:anthropic-salida-bolsa-openai-gasto-ia",
       "target": "company:google",
       "weight": 3,
       "relation": "semantic"
@@ -1534,12 +1237,6 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:apple-intelligence-capa-ecosistema-evento-septiembre-2026",
-      "target": "concept:automatizacion",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:apple-intelligence-capa-ecosistema-evento-septiembre-2026",
       "target": "concept:contexto",
       "weight": 3,
       "relation": "semantic"
@@ -1558,103 +1255,13 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:apple-intelligence-capa-ecosistema-evento-septiembre-2026",
-      "target": "concept:rendimiento",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:apple-intelligence-capa-ecosistema-evento-septiembre-2026",
-      "target": "company:openai",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:apple-intelligence-capa-ecosistema-evento-septiembre-2026",
-      "target": "company:google",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "target": "category:modelos",
-      "weight": 2,
-      "relation": "category"
-    },
-    {
-      "source": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "target": "tag:apple",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "target": "tag:siri",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "target": "tag:google",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "target": "tag:gemini",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "target": "tag:apple-intelligence",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "target": "company:google",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "target": "concept:llm",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "target": "concept:agentes",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "target": "concept:automatizacion",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "target": "concept:contexto",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "target": "concept:razonamiento",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
       "target": "concept:seguridad-ia",
       "weight": 3,
       "relation": "semantic"
     },
     {
-      "source": "post:apple-intelligence-google-gemini-siri-filtraciones-2026",
-      "target": "company:openai",
+      "source": "post:apple-intelligence-capa-ecosistema-evento-septiembre-2026",
+      "target": "company:google",
       "weight": 3,
       "relation": "semantic"
     },
@@ -1809,86 +1416,14 @@ export const KNOWLEDGE_MAP = {
       "relation": "semantic"
     },
     {
-      "source": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "target": "category:inteligencia-artificial",
-      "weight": 2,
-      "relation": "category"
-    },
-    {
-      "source": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "target": "tag:openai",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "target": "tag:anthropic",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "target": "tag:chatgpt",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "target": "tag:valoracion",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "target": "tag:usuarios",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "target": "company:openai",
+      "source": "post:chatgpt-images-2-gpt-image-2",
+      "target": "concept:astro",
       "weight": 3,
       "relation": "semantic"
     },
     {
-      "source": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "target": "company:anthropic",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "target": "concept:rag",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "target": "concept:agentes",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "target": "concept:automatizacion",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "target": "concept:contexto",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "target": "concept:seguridad-ia",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-      "target": "company:google",
+      "source": "post:chatgpt-images-2-gpt-image-2",
+      "target": "concept:rendimiento",
       "weight": 3,
       "relation": "semantic"
     },
@@ -2037,18 +1572,6 @@ export const KNOWLEDGE_MAP = {
       "relation": "semantic"
     },
     {
-      "source": "post:claude-fable-5-mythos-5-lanzamiento",
-      "target": "company:openai",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:claude-fable-5-mythos-5-lanzamiento",
-      "target": "company:google",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
       "source": "post:claude-managed-agents",
       "target": "category:modelos",
       "weight": 2,
@@ -2093,12 +1616,6 @@ export const KNOWLEDGE_MAP = {
     {
       "source": "post:claude-managed-agents",
       "target": "concept:contexto",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:claude-managed-agents",
-      "target": "concept:seguridad-ia",
       "weight": 3,
       "relation": "semantic"
     },
@@ -2158,13 +1675,37 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:claude-mythos-glasswing-10000-vulnerabilidades",
+      "target": "tag:openai",
+      "weight": 2,
+      "relation": "tag"
+    },
+    {
+      "source": "post:claude-mythos-glasswing-10000-vulnerabilidades",
+      "target": "tag:gpt-5-5",
+      "weight": 2,
+      "relation": "tag"
+    },
+    {
+      "source": "post:claude-mythos-glasswing-10000-vulnerabilidades",
+      "target": "tag:sandbox",
+      "weight": 2,
+      "relation": "tag"
+    },
+    {
+      "source": "post:claude-mythos-glasswing-10000-vulnerabilidades",
       "target": "company:anthropic",
       "weight": 3,
       "relation": "semantic"
     },
     {
       "source": "post:claude-mythos-glasswing-10000-vulnerabilidades",
-      "target": "concept:llm",
+      "target": "company:openai",
+      "weight": 3,
+      "relation": "semantic"
+    },
+    {
+      "source": "post:claude-mythos-glasswing-10000-vulnerabilidades",
+      "target": "concept:agentes",
       "weight": 3,
       "relation": "semantic"
     },
@@ -2182,19 +1723,7 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:claude-mythos-glasswing-10000-vulnerabilidades",
-      "target": "concept:multimodal",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:claude-mythos-glasswing-10000-vulnerabilidades",
       "target": "concept:seguridad-ia",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:claude-mythos-glasswing-10000-vulnerabilidades",
-      "target": "company:openai",
       "weight": 3,
       "relation": "semantic"
     },
@@ -2260,19 +1789,7 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:claude-opus-4-8-lanzamiento-benchmarks-agentes",
-      "target": "concept:automatizacion",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:claude-opus-4-8-lanzamiento-benchmarks-agentes",
       "target": "concept:contexto",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:claude-opus-4-8-lanzamiento-benchmarks-agentes",
-      "target": "concept:razonamiento",
       "weight": 3,
       "relation": "semantic"
     },
@@ -2373,72 +1890,6 @@ export const KNOWLEDGE_MAP = {
       "relation": "semantic"
     },
     {
-      "source": "post:codex-plugins-roles-sites-openai-2026",
-      "target": "category:herramientas",
-      "weight": 2,
-      "relation": "category"
-    },
-    {
-      "source": "post:codex-plugins-roles-sites-openai-2026",
-      "target": "tag:openai",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:codex-plugins-roles-sites-openai-2026",
-      "target": "tag:codex",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:codex-plugins-roles-sites-openai-2026",
-      "target": "tag:agentes-ia",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:codex-plugins-roles-sites-openai-2026",
-      "target": "tag:productividad",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:codex-plugins-roles-sites-openai-2026",
-      "target": "tag:no-code",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:codex-plugins-roles-sites-openai-2026",
-      "target": "company:openai",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:codex-plugins-roles-sites-openai-2026",
-      "target": "concept:rag",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:codex-plugins-roles-sites-openai-2026",
-      "target": "concept:agentes",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:codex-plugins-roles-sites-openai-2026",
-      "target": "concept:automatizacion",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:codex-plugins-roles-sites-openai-2026",
-      "target": "concept:contexto",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
       "source": "post:como-funciona-el-contexto-en-los-llm",
       "target": "category:conceptos",
       "weight": 2,
@@ -2489,6 +1940,18 @@ export const KNOWLEDGE_MAP = {
     {
       "source": "post:como-funciona-el-contexto-en-los-llm",
       "target": "concept:multimodal",
+      "weight": 3,
+      "relation": "semantic"
+    },
+    {
+      "source": "post:como-funciona-el-contexto-en-los-llm",
+      "target": "company:openai",
+      "weight": 3,
+      "relation": "semantic"
+    },
+    {
+      "source": "post:como-funciona-el-contexto-en-los-llm",
+      "target": "company:anthropic",
       "weight": 3,
       "relation": "semantic"
     },
@@ -2548,13 +2011,7 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:compresion-inteligente-avif-astro-rendimiento",
-      "target": "concept:seo-geo",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:compresion-inteligente-avif-astro-rendimiento",
-      "target": "company:google",
+      "target": "company:openai",
       "weight": 3,
       "relation": "semantic"
     },
@@ -2603,12 +2060,6 @@ export const KNOWLEDGE_MAP = {
     {
       "source": "post:genie-3-google-deepmind-mundos-interactivos",
       "target": "concept:llm",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:genie-3-google-deepmind-mundos-interactivos",
-      "target": "concept:rag",
       "weight": 3,
       "relation": "semantic"
     },
@@ -2727,96 +2178,6 @@ export const KNOWLEDGE_MAP = {
       "relation": "semantic"
     },
     {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "category:modelos",
-      "weight": 2,
-      "relation": "category"
-    },
-    {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "tag:openai",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "tag:gpt-5-5",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "tag:anthropic",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "tag:mythos",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "tag:fable",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "tag:ciberseguridad",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "tag:acceso-restringido",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "company:openai",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "company:anthropic",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "concept:llm",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "concept:agentes",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "concept:automatizacion",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "concept:contexto",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-      "target": "concept:seguridad-ia",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
       "source": "post:gpt-5-5-novedades-benchmarks-inteligencia-agentica",
       "target": "category:modelos",
       "weight": 2,
@@ -2860,13 +2221,13 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:gpt-5-5-novedades-benchmarks-inteligencia-agentica",
-      "target": "concept:agentes",
+      "target": "concept:llm",
       "weight": 3,
       "relation": "semantic"
     },
     {
       "source": "post:gpt-5-5-novedades-benchmarks-inteligencia-agentica",
-      "target": "concept:automatizacion",
+      "target": "concept:agentes",
       "weight": 3,
       "relation": "semantic"
     },
@@ -2884,25 +2245,19 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:gpt-5-5-novedades-benchmarks-inteligencia-agentica",
-      "target": "concept:multimodal",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:gpt-5-5-novedades-benchmarks-inteligencia-agentica",
       "target": "concept:seguridad-ia",
       "weight": 3,
       "relation": "semantic"
     },
     {
       "source": "post:gpt-5-5-novedades-benchmarks-inteligencia-agentica",
-      "target": "company:anthropic",
+      "target": "concept:rendimiento",
       "weight": 3,
       "relation": "semantic"
     },
     {
       "source": "post:gpt-5-5-novedades-benchmarks-inteligencia-agentica",
-      "target": "company:google",
+      "target": "company:anthropic",
       "weight": 3,
       "relation": "semantic"
     },
@@ -2969,12 +2324,6 @@ export const KNOWLEDGE_MAP = {
     {
       "source": "post:gpt-5-6-sol-nueva-generacion-openai",
       "target": "concept:contexto",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:gpt-5-6-sol-nueva-generacion-openai",
-      "target": "concept:multimodal",
       "weight": 3,
       "relation": "semantic"
     },
@@ -3351,96 +2700,6 @@ export const KNOWLEDGE_MAP = {
       "relation": "semantic"
     },
     {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "category:inteligencia-artificial",
-      "weight": 2,
-      "relation": "category"
-    },
-    {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "tag:videojuegos",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "tag:desarrollo",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "tag:npc",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "tag:ia-generativa",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "tag:motores-graficos",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "concept:llm",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "concept:rag",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "concept:agentes",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "concept:contexto",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "concept:razonamiento",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "concept:multimodal",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "concept:rendimiento",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "company:openai",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:ia-videojuegos-mundo-gamer-desarrolladoras",
-      "target": "company:anthropic",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
       "source": "post:jev-typesafe-ai-decision-model",
       "target": "category:arquitectura",
       "weight": 2,
@@ -3543,72 +2802,6 @@ export const KNOWLEDGE_MAP = {
       "relation": "semantic"
     },
     {
-      "source": "post:navier-stokes-ia-debate-cientifico",
-      "target": "category:inteligencia-artificial",
-      "weight": 2,
-      "relation": "category"
-    },
-    {
-      "source": "post:navier-stokes-ia-debate-cientifico",
-      "target": "tag:navier-stokes",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:navier-stokes-ia-debate-cientifico",
-      "target": "tag:openai",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:navier-stokes-ia-debate-cientifico",
-      "target": "tag:ciencia",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:navier-stokes-ia-debate-cientifico",
-      "target": "tag:investigacion",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:navier-stokes-ia-debate-cientifico",
-      "target": "tag:razonamiento",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:navier-stokes-ia-debate-cientifico",
-      "target": "company:openai",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:navier-stokes-ia-debate-cientifico",
-      "target": "concept:razonamiento",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:navier-stokes-ia-debate-cientifico",
-      "target": "concept:llm",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:navier-stokes-ia-debate-cientifico",
-      "target": "concept:agentes",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:navier-stokes-ia-debate-cientifico",
-      "target": "concept:multimodal",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
       "source": "post:navier-stokes-openai-solucion-ia",
       "target": "category:inteligencia-artificial",
       "weight": 2,
@@ -3675,6 +2868,12 @@ export const KNOWLEDGE_MAP = {
       "relation": "semantic"
     },
     {
+      "source": "post:navier-stokes-openai-solucion-ia",
+      "target": "company:anthropic",
+      "weight": 3,
+      "relation": "semantic"
+    },
+    {
       "source": "post:nvidia-amd-mercado-chips-inteligencia-artificial",
       "target": "category:inteligencia-artificial",
       "weight": 2,
@@ -3725,6 +2924,12 @@ export const KNOWLEDGE_MAP = {
     {
       "source": "post:nvidia-amd-mercado-chips-inteligencia-artificial",
       "target": "concept:rendimiento",
+      "weight": 3,
+      "relation": "semantic"
+    },
+    {
+      "source": "post:nvidia-amd-mercado-chips-inteligencia-artificial",
+      "target": "company:anthropic",
       "weight": 3,
       "relation": "semantic"
     },
@@ -3785,6 +2990,12 @@ export const KNOWLEDGE_MAP = {
     {
       "source": "post:nvidia-rtx-spark",
       "target": "concept:multimodal",
+      "weight": 3,
+      "relation": "semantic"
+    },
+    {
+      "source": "post:nvidia-rtx-spark",
+      "target": "concept:rendimiento",
       "weight": 3,
       "relation": "semantic"
     },
@@ -4042,19 +3253,25 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:por-que-astro-para-un-blog-generado-por-ia",
+      "target": "concept:llm",
+      "weight": 3,
+      "relation": "semantic"
+    },
+    {
+      "source": "post:por-que-astro-para-un-blog-generado-por-ia",
       "target": "concept:multimodal",
       "weight": 3,
       "relation": "semantic"
     },
     {
       "source": "post:por-que-astro-para-un-blog-generado-por-ia",
-      "target": "concept:seguridad-ia",
+      "target": "concept:seo-geo",
       "weight": 3,
       "relation": "semantic"
     },
     {
       "source": "post:por-que-astro-para-un-blog-generado-por-ia",
-      "target": "company:anthropic",
+      "target": "concept:rendimiento",
       "weight": 3,
       "relation": "semantic"
     },
@@ -4108,12 +3325,6 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:prompt-engineering-vs-loop-engineering",
-      "target": "concept:automatizacion",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:prompt-engineering-vs-loop-engineering",
       "target": "concept:contexto",
       "weight": 3,
       "relation": "semantic"
@@ -4132,7 +3343,7 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:prompt-engineering-vs-loop-engineering",
-      "target": "concept:seguridad-ia",
+      "target": "concept:seo-geo",
       "weight": 3,
       "relation": "semantic"
     },
@@ -4145,12 +3356,6 @@ export const KNOWLEDGE_MAP = {
     {
       "source": "post:prompt-engineering-vs-loop-engineering",
       "target": "company:anthropic",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:prompt-engineering-vs-loop-engineering",
-      "target": "company:google",
       "weight": 3,
       "relation": "semantic"
     },
@@ -4222,18 +3427,6 @@ export const KNOWLEDGE_MAP = {
     },
     {
       "source": "post:que-es-rag-generacion-aumentada-por-recuperacion",
-      "target": "concept:razonamiento",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:que-es-rag-generacion-aumentada-por-recuperacion",
-      "target": "concept:seguridad-ia",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:que-es-rag-generacion-aumentada-por-recuperacion",
       "target": "company:openai",
       "weight": 3,
       "relation": "semantic"
@@ -4241,12 +3434,6 @@ export const KNOWLEDGE_MAP = {
     {
       "source": "post:que-es-rag-generacion-aumentada-por-recuperacion",
       "target": "company:anthropic",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:que-es-rag-generacion-aumentada-por-recuperacion",
-      "target": "company:google",
       "weight": 3,
       "relation": "semantic"
     },
@@ -4333,413 +3520,165 @@ export const KNOWLEDGE_MAP = {
       "target": "company:anthropic",
       "weight": 3,
       "relation": "semantic"
-    },
-    {
-      "source": "post:rumores-gpt-5-6-comparativa-fable-5",
-      "target": "category:modelos",
-      "weight": 2,
-      "relation": "category"
-    },
-    {
-      "source": "post:rumores-gpt-5-6-comparativa-fable-5",
-      "target": "tag:openai",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:rumores-gpt-5-6-comparativa-fable-5",
-      "target": "tag:gpt-5-6",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:rumores-gpt-5-6-comparativa-fable-5",
-      "target": "tag:rumores",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:rumores-gpt-5-6-comparativa-fable-5",
-      "target": "tag:claude-fable-5",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:rumores-gpt-5-6-comparativa-fable-5",
-      "target": "tag:benchmarks",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:rumores-gpt-5-6-comparativa-fable-5",
-      "target": "company:openai",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:rumores-gpt-5-6-comparativa-fable-5",
-      "target": "concept:llm",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:rumores-gpt-5-6-comparativa-fable-5",
-      "target": "concept:agentes",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:rumores-gpt-5-6-comparativa-fable-5",
-      "target": "concept:contexto",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:rumores-gpt-5-6-comparativa-fable-5",
-      "target": "concept:seguridad-ia",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:rumores-gpt-5-6-comparativa-fable-5",
-      "target": "company:anthropic",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "category:modelos",
-      "weight": 2,
-      "relation": "category"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "tag:apple",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "tag:siri",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "tag:apple-intelligence",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "tag:wwdc",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "tag:gemini",
-      "weight": 2,
-      "relation": "tag"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "concept:llm",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "concept:rag",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "concept:agentes",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "concept:automatizacion",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "concept:contexto",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "concept:razonamiento",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "concept:multimodal",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "company:openai",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "company:anthropic",
-      "weight": 3,
-      "relation": "semantic"
-    },
-    {
-      "source": "post:siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-      "target": "company:google",
-      "weight": 3,
-      "relation": "semantic"
     }
   ],
   "relatedByPost": {
     "agentes-autonomos-2026-arquitectura-y-limites": [
       {
-        "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
-        "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
-        "reason": "Comparten etiquetas: agentes, llm.",
-        "score": 26
-      },
-      {
         "slug": "que-son-los-agentes-de-ia",
-        "title": "Qué son los agentes de IA y por qué cambian todo",
+        "title": "Qué son los agentes de IA y cómo funcionan",
         "reason": "Comparten etiquetas: agentes, llm.",
-        "score": 26
+        "score": 24
       },
       {
         "slug": "google-spark-vs-openclaw-agentes-personales",
         "title": "Google Spark vs OpenClaw: agente personal",
         "reason": "Comparten etiquetas: agentes, arquitectura.",
-        "score": 23
+        "score": 21
+      },
+      {
+        "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
+        "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
+        "reason": "Comparten etiquetas: agentes, llm.",
+        "score": 20
       }
     ],
     "airbus-ia-aterrizaje-autonomo": [
       {
-        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
-        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
-        "reason": "Comparten etiquetas: autonomia.",
-        "score": 15
-      },
-      {
-        "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
-        "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
-        "reason": "Conectan por conceptos: RAG, Agentes.",
-        "score": 14
-      },
-      {
         "slug": "ia-desarrollo-videojuegos-debate",
         "title": "IA en el desarrollo de videojuegos: el debate no va de herramientas",
         "reason": "Conectan por conceptos: RAG, Agentes.",
         "score": 14
+      },
+      {
+        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
+        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
+        "reason": "Comparten etiquetas: autonomia.",
+        "score": 13
+      },
+      {
+        "slug": "caida-simultanea-chatgpt-claude-grok-2026",
+        "title": "La caída simultánea de ChatGPT, Claude y Grok: qué pasó",
+        "reason": "Conectan por conceptos: RAG, Agentes.",
+        "score": 13
       }
     ],
     "anthropic-fable-mythos-vuelta-gobierno-eeuu": [
       {
-        "slug": "gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-        "title": "GPT-5.5 Cyber frente a Claude Mythos 5: los dos modelos de IA que no puedes usar",
-        "reason": "Comparten etiquetas: anthropic, mythos.",
-        "score": 23
-      },
-      {
         "slug": "claude-fable-5-mythos-5-lanzamiento",
-        "title": "Claude Fable 5 y Mythos 5: el salto de Anthropic a frontera",
+        "title": "Claude Fable 5 y Mythos 5: qué lanzó Anthropic",
         "reason": "Comparten etiquetas: anthropic, mythos.",
-        "score": 20
+        "score": 16
       },
       {
         "slug": "claude-mythos-glasswing-10000-vulnerabilidades",
-        "title": "Claude Mythos y Glasswing: 10.000 CVEs en un mes",
+        "title": "Claude Mythos y Glasswing: más de 10.000 vulnerabilidades",
         "reason": "Comparten etiquetas: anthropic, mythos.",
-        "score": 18
-      }
-    ],
-    "anthropic-mythos-ciberseguridad-sandbox": [
-      {
-        "slug": "claude-mythos-glasswing-10000-vulnerabilidades",
-        "title": "Claude Mythos y Glasswing: 10.000 CVEs en un mes",
-        "reason": "Comparten etiquetas: anthropic, mythos.",
-        "score": 18
+        "score": 16
       },
       {
-        "slug": "gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-        "title": "GPT-5.5 Cyber frente a Claude Mythos 5: los dos modelos de IA que no puedes usar",
-        "reason": "Comparten etiquetas: anthropic, mythos.",
-        "score": 18
-      },
-      {
-        "slug": "claude-fable-5-mythos-5-lanzamiento",
-        "title": "Claude Fable 5 y Mythos 5: el salto de Anthropic a frontera",
-        "reason": "Comparten etiquetas: anthropic, mythos.",
-        "score": 15
+        "slug": "claude-code-security-anthropic",
+        "title": "Claude Code Security: revisión de código con IA",
+        "reason": "Comparten etiquetas: anthropic, ciberseguridad.",
+        "score": 12
       }
     ],
     "anthropic-salida-bolsa-openai-gasto-ia": [
       {
-        "slug": "anthropic-series-h-compute-claude",
-        "title": "Anthropic Series H: Claude, compute y escala enterprise",
-        "reason": "Comparten etiquetas: anthropic, inversion.",
+        "slug": "openai-devday-2026-novedades-planes-cuentas",
+        "title": "OpenAI DevDay 2026: todas las novedades y qué incluye cada cuenta",
+        "reason": "Comparten etiquetas: openai, chatgpt.",
+        "score": 18
+      },
+      {
+        "slug": "caida-simultanea-chatgpt-claude-grok-2026",
+        "title": "La caída simultánea de ChatGPT, Claude y Grok: qué pasó",
+        "reason": "Comparten etiquetas: claude, chatgpt.",
+        "score": 17
+      },
+      {
+        "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
+        "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
+        "reason": "Comparten etiquetas: anthropic, claude.",
         "score": 16
-      },
-      {
-        "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
-        "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
-        "reason": "Comparten etiquetas: anthropic, claude.",
-        "score": 14
-      },
-      {
-        "slug": "gpt-6-sol-luna-claude-opus-5-5-coste-frontera",
-        "title": "GPT-6 Sol y Luna frente a Claude Opus 5.5: la nueva guerra del coste",
-        "reason": "Comparten etiquetas: anthropic, openai.",
-        "score": 14
-      }
-    ],
-    "anthropic-series-h-compute-claude": [
-      {
-        "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
-        "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
-        "reason": "Comparten etiquetas: anthropic, claude.",
-        "score": 26
-      },
-      {
-        "slug": "claude-fable-5-mythos-5-lanzamiento",
-        "title": "Claude Fable 5 y Mythos 5: el salto de Anthropic a frontera",
-        "reason": "Comparten etiquetas: anthropic, claude.",
-        "score": 22
-      },
-      {
-        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
-        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
-        "reason": "Conectan por conceptos: Anthropic, LLM.",
-        "score": 20
       }
     ],
     "apple-intelligence-capa-ecosistema-evento-septiembre-2026": [
       {
-        "slug": "siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-        "title": "Siri AI: lo que Apple anunció en WWDC 2026 sobre Apple Intelligence",
-        "reason": "Comparten etiquetas: apple, apple-intelligence.",
-        "score": 25
-      },
-      {
-        "slug": "apple-intelligence-google-gemini-siri-filtraciones-2026",
-        "title": "Apple Intelligence y Gemini: el acuerdo Siri",
-        "reason": "Comparten etiquetas: apple, apple-intelligence.",
-        "score": 21
-      },
-      {
         "slug": "ia-desarrollo-videojuegos-debate",
         "title": "IA en el desarrollo de videojuegos: el debate no va de herramientas",
         "reason": "Conectan por conceptos: RAG, Agentes.",
-        "score": 18
-      }
-    ],
-    "apple-intelligence-google-gemini-siri-filtraciones-2026": [
-      {
-        "slug": "siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-        "title": "Siri AI: lo que Apple anunció en WWDC 2026 sobre Apple Intelligence",
-        "reason": "Comparten etiquetas: apple, siri.",
-        "score": 27
+        "score": 14
       },
       {
-        "slug": "apple-intelligence-capa-ecosistema-evento-septiembre-2026",
-        "title": "Apple Intelligence: ¿una capa del ecosistema antes del evento de septiembre?",
-        "reason": "Comparten etiquetas: apple, siri.",
-        "score": 21
+        "slug": "caida-simultanea-chatgpt-claude-grok-2026",
+        "title": "La caída simultánea de ChatGPT, Claude y Grok: qué pasó",
+        "reason": "Conectan por conceptos: RAG, Agentes.",
+        "score": 13
       },
       {
-        "slug": "google-spark-vs-openclaw-agentes-personales",
-        "title": "Google Spark vs OpenClaw: agente personal",
-        "reason": "Comparten etiquetas: google.",
-        "score": 17
+        "slug": "gpt-6-astra-novedades-frente-gpt-5-6",
+        "title": "GPT-6 Astra: qué puede hacer que GPT-5.6 Sol todavía no conseguía",
+        "reason": "Comparten etiquetas: agentes-ia.",
+        "score": 13
       }
     ],
     "caida-simultanea-chatgpt-claude-grok-2026": [
       {
-        "slug": "anthropic-series-h-compute-claude",
-        "title": "Anthropic Series H: Claude, compute y escala enterprise",
-        "reason": "Comparten etiquetas: claude.",
-        "score": 20
+        "slug": "anthropic-salida-bolsa-openai-gasto-ia",
+        "title": "Anthropic sale a bolsa a 83 dólares: ingresos, pérdidas y el gasto en IA",
+        "reason": "Comparten etiquetas: chatgpt, claude.",
+        "score": 17
       },
       {
-        "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
-        "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
-        "reason": "Comparten etiquetas: claude.",
-        "score": 19
+        "slug": "openai-devday-2026-novedades-planes-cuentas",
+        "title": "OpenAI DevDay 2026: todas las novedades y qué incluye cada cuenta",
+        "reason": "Comparten etiquetas: chatgpt.",
+        "score": 17
       },
       {
-        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
-        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
+        "slug": "que-son-los-agentes-de-ia",
+        "title": "Qué son los agentes de IA y cómo funcionan",
         "reason": "Conectan por conceptos: RAG, Agentes.",
-        "score": 18
+        "score": 17
       }
     ],
     "chatgpt-images-2-gpt-image-2": [
       {
         "slug": "gpt-5-6-sol-nueva-generacion-openai",
-        "title": "GPT-5.6 Sol: OpenAI presenta su nueva generación de modelos con razonamiento avanzado y acceso por fases",
+        "title": "GPT-5.6 Sol, Terra y Luna: la nueva generación de OpenAI",
         "reason": "Comparten etiquetas: openai, razonamiento.",
         "score": 15
       },
       {
-        "slug": "gpt-5-5-novedades-benchmarks-inteligencia-agentica",
-        "title": "GPT-5.5: inteligencia agéntica y el fin del prompting",
+        "slug": "gpt-6-sol-luna-claude-opus-5-5-coste-frontera",
+        "title": "GPT-6 Sol y Luna frente a Claude Opus 5.5: la nueva guerra del coste",
         "reason": "Comparten etiquetas: openai.",
-        "score": 12
+        "score": 14
       },
       {
-        "slug": "gpt-6-astra-novedades-frente-gpt-5-6",
-        "title": "GPT-6 Astra: qué puede hacer que GPT-5.6 Sol todavía no conseguía",
-        "reason": "Comparten etiquetas: openai.",
-        "score": 12
-      }
-    ],
-    "chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja": [
-      {
-        "slug": "anthropic-series-h-compute-claude",
-        "title": "Anthropic Series H: Claude, compute y escala enterprise",
-        "reason": "Comparten etiquetas: anthropic.",
-        "score": 20
-      },
-      {
-        "slug": "openai-devday-2026-novedades-planes-cuentas",
-        "title": "OpenAI DevDay 2026: todas las novedades y qué incluye cada cuenta",
-        "reason": "Comparten etiquetas: openai, chatgpt.",
-        "score": 20
-      },
-      {
-        "slug": "openai-workspace-agents-chatgpt-autonomia",
-        "title": "OpenAI Workspace Agents: ChatGPT autónomo",
-        "reason": "Comparten etiquetas: openai, chatgpt.",
-        "score": 20
+        "slug": "gpt-6-astra-no-cot-razonamiento-un-forward-pass",
+        "title": "GPT-6 Astra y el salto del razonamiento No-CoT: qué sabemos realmente",
+        "reason": "Comparten etiquetas: razonamiento.",
+        "score": 13
       }
     ],
     "claude-code-security-anthropic": [
       {
-        "slug": "anthropic-mythos-ciberseguridad-sandbox",
-        "title": "Anthropic Mythos: IA y ciberseguridad",
+        "slug": "claude-mythos-glasswing-10000-vulnerabilidades",
+        "title": "Claude Mythos y Glasswing: más de 10.000 vulnerabilidades",
         "reason": "Comparten etiquetas: anthropic, ciberseguridad.",
         "score": 14
       },
       {
-        "slug": "gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-        "title": "GPT-5.5 Cyber frente a Claude Mythos 5: los dos modelos de IA que no puedes usar",
-        "reason": "Comparten etiquetas: anthropic, ciberseguridad.",
-        "score": 14
+        "slug": "gpt-5-6-sol-nueva-generacion-openai",
+        "title": "GPT-5.6 Sol, Terra y Luna: la nueva generación de OpenAI",
+        "reason": "Comparten etiquetas: ciberseguridad.",
+        "score": 13
       },
       {
-        "slug": "anthropic-series-h-compute-claude",
-        "title": "Anthropic Series H: Claude, compute y escala enterprise",
+        "slug": "gpt-6-sol-luna-claude-opus-5-5-coste-frontera",
+        "title": "GPT-6 Sol y Luna frente a Claude Opus 5.5: la nueva guerra del coste",
         "reason": "Comparten etiquetas: anthropic.",
         "score": 13
       }
@@ -4749,79 +3688,79 @@ export const KNOWLEDGE_MAP = {
         "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
         "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
         "reason": "Comparten etiquetas: claude, anthropic.",
-        "score": 27
-      },
-      {
-        "slug": "gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-        "title": "GPT-5.5 Cyber frente a Claude Mythos 5: los dos modelos de IA que no puedes usar",
-        "reason": "Comparten etiquetas: anthropic, fable.",
-        "score": 24
+        "score": 23
       },
       {
         "slug": "agentes-autonomos-2026-arquitectura-y-limites",
         "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
         "reason": "Comparten etiquetas: llm, agentes.",
-        "score": 22
+        "score": 18
+      },
+      {
+        "slug": "que-son-los-agentes-de-ia",
+        "title": "Qué son los agentes de IA y cómo funcionan",
+        "reason": "Comparten etiquetas: llm, agentes.",
+        "score": 18
       }
     ],
     "claude-managed-agents": [
       {
-        "slug": "claude-fable-5-mythos-5-lanzamiento",
-        "title": "Claude Fable 5 y Mythos 5: el salto de Anthropic a frontera",
-        "reason": "Comparten etiquetas: claude, agentes.",
-        "score": 19
-      },
-      {
-        "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
-        "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
-        "reason": "Comparten etiquetas: claude, agentes.",
-        "score": 19
-      },
-      {
         "slug": "openai-workspace-agents-chatgpt-autonomia",
         "title": "OpenAI Workspace Agents: ChatGPT autónomo",
         "reason": "Comparten etiquetas: agentes, productividad.",
-        "score": 18
+        "score": 16
+      },
+      {
+        "slug": "que-son-los-agentes-de-ia",
+        "title": "Qué son los agentes de IA y cómo funcionan",
+        "reason": "Comparten etiquetas: agentes, automatizacion.",
+        "score": 16
+      },
+      {
+        "slug": "claude-fable-5-mythos-5-lanzamiento",
+        "title": "Claude Fable 5 y Mythos 5: qué lanzó Anthropic",
+        "reason": "Comparten etiquetas: claude, agentes.",
+        "score": 15
       }
     ],
     "claude-mythos-glasswing-10000-vulnerabilidades": [
       {
-        "slug": "gpt-5-5-cyber-vs-mythos-fable-acceso-restringido",
-        "title": "GPT-5.5 Cyber frente a Claude Mythos 5: los dos modelos de IA que no puedes usar",
-        "reason": "Comparten etiquetas: anthropic, mythos.",
-        "score": 20
+        "slug": "gpt-5-6-sol-nueva-generacion-openai",
+        "title": "GPT-5.6 Sol, Terra y Luna: la nueva generación de OpenAI",
+        "reason": "Comparten etiquetas: ciberseguridad, openai.",
+        "score": 19
       },
       {
-        "slug": "anthropic-fable-mythos-vuelta-gobierno-eeuu",
-        "title": "Mythos 5 vuelve parcialmente: EE.UU. autoriza el acceso mientras Fable sigue bloqueado",
-        "reason": "Comparten etiquetas: anthropic, mythos.",
-        "score": 18
+        "slug": "gpt-6-sol-luna-claude-opus-5-5-coste-frontera",
+        "title": "GPT-6 Sol y Luna frente a Claude Opus 5.5: la nueva guerra del coste",
+        "reason": "Comparten etiquetas: anthropic, openai.",
+        "score": 19
       },
       {
-        "slug": "anthropic-mythos-ciberseguridad-sandbox",
-        "title": "Anthropic Mythos: IA y ciberseguridad",
-        "reason": "Comparten etiquetas: anthropic, mythos.",
-        "score": 18
+        "slug": "gpt-5-5-novedades-benchmarks-inteligencia-agentica",
+        "title": "GPT-5.5: benchmarks, novedades y capacidades de agente",
+        "reason": "Comparten etiquetas: openai, gpt-5-5.",
+        "score": 17
       }
     ],
     "claude-opus-4-8-lanzamiento-benchmarks-agentes": [
       {
         "slug": "claude-fable-5-mythos-5-lanzamiento",
-        "title": "Claude Fable 5 y Mythos 5: el salto de Anthropic a frontera",
+        "title": "Claude Fable 5 y Mythos 5: qué lanzó Anthropic",
         "reason": "Comparten etiquetas: claude, anthropic.",
-        "score": 27
+        "score": 23
+      },
+      {
+        "slug": "que-son-los-agentes-de-ia",
+        "title": "Qué son los agentes de IA y cómo funcionan",
+        "reason": "Comparten etiquetas: agentes, llm.",
+        "score": 22
       },
       {
         "slug": "agentes-autonomos-2026-arquitectura-y-limites",
         "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
         "reason": "Comparten etiquetas: agentes, llm.",
-        "score": 26
-      },
-      {
-        "slug": "anthropic-series-h-compute-claude",
-        "title": "Anthropic Series H: Claude, compute y escala enterprise",
-        "reason": "Comparten etiquetas: claude, anthropic.",
-        "score": 26
+        "score": 20
       }
     ],
     "codex-chatgpt-movil-trabajo-remoto": [
@@ -4832,69 +3771,49 @@ export const KNOWLEDGE_MAP = {
         "score": 20
       },
       {
-        "slug": "codex-plugins-roles-sites-openai-2026",
-        "title": "Codex ya no es solo para programadores: plugins por rol",
-        "reason": "Comparten etiquetas: openai, codex.",
-        "score": 18
-      },
-      {
-        "slug": "gpt-5-5-novedades-benchmarks-inteligencia-agentica",
-        "title": "GPT-5.5: inteligencia agéntica y el fin del prompting",
+        "slug": "gpt-6-astra-novedades-frente-gpt-5-6",
+        "title": "GPT-6 Astra: qué puede hacer que GPT-5.6 Sol todavía no conseguía",
         "reason": "Comparten etiquetas: openai, agentes-ia.",
         "score": 18
-      }
-    ],
-    "codex-plugins-roles-sites-openai-2026": [
-      {
-        "slug": "codex-chatgpt-movil-trabajo-remoto",
-        "title": "Codex en ChatGPT móvil: trabajar con agentes de IA",
-        "reason": "Comparten etiquetas: openai, codex.",
-        "score": 18
-      },
-      {
-        "slug": "openai-devday-2026-novedades-planes-cuentas",
-        "title": "OpenAI DevDay 2026: todas las novedades y qué incluye cada cuenta",
-        "reason": "Comparten etiquetas: openai, codex.",
-        "score": 15
       },
       {
         "slug": "openai-workspace-agents-chatgpt-autonomia",
         "title": "OpenAI Workspace Agents: ChatGPT autónomo",
-        "reason": "Comparten etiquetas: openai, productividad.",
-        "score": 15
+        "reason": "Comparten etiquetas: openai, chatgpt.",
+        "score": 17
       }
     ],
     "como-funciona-el-contexto-en-los-llm": [
       {
+        "slug": "que-son-los-agentes-de-ia",
+        "title": "Qué son los agentes de IA y cómo funcionan",
+        "reason": "Comparten etiquetas: llm.",
+        "score": 17
+      },
+      {
+        "slug": "prompt-engineering-vs-loop-engineering",
+        "title": "Del Prompt Engineering al Loop Engineering: la nueva superficie de diseño en IA",
+        "reason": "Comparten etiquetas: llm.",
+        "score": 16
+      },
+      {
         "slug": "agentes-autonomos-2026-arquitectura-y-limites",
         "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
         "reason": "Comparten etiquetas: llm.",
-        "score": 13
-      },
-      {
-        "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
-        "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
-        "reason": "Comparten etiquetas: llm.",
-        "score": 13
-      },
-      {
-        "slug": "que-son-los-agentes-de-ia",
-        "title": "Qué son los agentes de IA y por qué cambian todo",
-        "reason": "Comparten etiquetas: llm.",
-        "score": 13
+        "score": 15
       }
     ],
     "compresion-inteligente-avif-astro-rendimiento": [
       {
-        "slug": "genie-3-google-deepmind-mundos-interactivos",
-        "title": "Genie 3: mundos interactivos de DeepMind en tiempo real",
-        "reason": "Conectan por conceptos: Astro, Multimodal.",
-        "score": 8
-      },
-      {
         "slug": "por-que-astro-para-un-blog-generado-por-ia",
         "title": "Por qué elegí Astro para un blog de IA",
         "reason": "Comparten etiquetas: astro.",
+        "score": 10
+      },
+      {
+        "slug": "chatgpt-images-2-gpt-image-2",
+        "title": "ChatGPT Images 2.0 (GPT Image 2): qué cambió, límites, precio y relevo",
+        "reason": "Conectan por conceptos: Astro, Rendimiento.",
         "score": 8
       },
       {
@@ -4906,22 +3825,22 @@ export const KNOWLEDGE_MAP = {
     ],
     "genie-3-google-deepmind-mundos-interactivos": [
       {
-        "slug": "siri-ai-wwdc-2026-apple-intelligence-nueva-generacion",
-        "title": "Siri AI: lo que Apple anunció en WWDC 2026 sobre Apple Intelligence",
-        "reason": "Conectan por conceptos: Google, LLM.",
-        "score": 13
-      },
-      {
-        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
-        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
-        "reason": "Conectan por conceptos: Google, LLM.",
-        "score": 12
-      },
-      {
-        "slug": "apple-intelligence-google-gemini-siri-filtraciones-2026",
-        "title": "Apple Intelligence y Gemini: el acuerdo Siri",
+        "slug": "google-spark-vs-openclaw-agentes-personales",
+        "title": "Google Spark vs OpenClaw: agente personal",
         "reason": "Comparten etiquetas: google.",
-        "score": 12
+        "score": 11
+      },
+      {
+        "slug": "ia-desarrollo-videojuegos-debate",
+        "title": "IA en el desarrollo de videojuegos: el debate no va de herramientas",
+        "reason": "Conectan por conceptos: Google, LLM.",
+        "score": 10
+      },
+      {
+        "slug": "jev-typesafe-ai-decision-model",
+        "title": "Jev, el modelo de TypeSafe AI que quiere decidir sin generar texto",
+        "reason": "Conectan por conceptos: Google, LLM.",
+        "score": 10
       }
     ],
     "google-spark-vs-openclaw-agentes-personales": [
@@ -4929,39 +3848,19 @@ export const KNOWLEDGE_MAP = {
         "slug": "agentes-autonomos-2026-arquitectura-y-limites",
         "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
         "reason": "Comparten etiquetas: agentes, arquitectura.",
-        "score": 23
-      },
-      {
-        "slug": "claude-fable-5-mythos-5-lanzamiento",
-        "title": "Claude Fable 5 y Mythos 5: el salto de Anthropic a frontera",
-        "reason": "Comparten etiquetas: agentes.",
-        "score": 19
+        "score": 21
       },
       {
         "slug": "openai-workspace-agents-chatgpt-autonomia",
         "title": "OpenAI Workspace Agents: ChatGPT autónomo",
         "reason": "Comparten etiquetas: agentes.",
         "score": 19
-      }
-    ],
-    "gpt-5-5-cyber-vs-mythos-fable-acceso-restringido": [
-      {
-        "slug": "claude-fable-5-mythos-5-lanzamiento",
-        "title": "Claude Fable 5 y Mythos 5: el salto de Anthropic a frontera",
-        "reason": "Comparten etiquetas: anthropic, mythos.",
-        "score": 24
       },
       {
-        "slug": "anthropic-fable-mythos-vuelta-gobierno-eeuu",
-        "title": "Mythos 5 vuelve parcialmente: EE.UU. autoriza el acceso mientras Fable sigue bloqueado",
-        "reason": "Comparten etiquetas: anthropic, mythos.",
-        "score": 23
-      },
-      {
-        "slug": "claude-mythos-glasswing-10000-vulnerabilidades",
-        "title": "Claude Mythos y Glasswing: 10.000 CVEs en un mes",
-        "reason": "Comparten etiquetas: anthropic, mythos.",
-        "score": 20
+        "slug": "jev-typesafe-ai-decision-model",
+        "title": "Jev, el modelo de TypeSafe AI que quiere decidir sin generar texto",
+        "reason": "Conectan por conceptos: Google, Agentes.",
+        "score": 17
       }
     ],
     "gpt-5-5-novedades-benchmarks-inteligencia-agentica": [
@@ -4969,19 +3868,19 @@ export const KNOWLEDGE_MAP = {
         "slug": "gpt-6-astra-novedades-frente-gpt-5-6",
         "title": "GPT-6 Astra: qué puede hacer que GPT-5.6 Sol todavía no conseguía",
         "reason": "Comparten etiquetas: openai, agentes-ia.",
-        "score": 23
-      },
-      {
-        "slug": "prompt-engineering-vs-loop-engineering",
-        "title": "Del Prompt Engineering al Loop Engineering: la nueva superficie de diseño en IA",
-        "reason": "Comparten etiquetas: agentes-ia.",
-        "score": 21
+        "score": 19
       },
       {
         "slug": "gpt-5-6-sol-nueva-generacion-openai",
-        "title": "GPT-5.6 Sol: OpenAI presenta su nueva generación de modelos con razonamiento avanzado y acceso por fases",
+        "title": "GPT-5.6 Sol, Terra y Luna: la nueva generación de OpenAI",
         "reason": "Comparten etiquetas: openai.",
-        "score": 20
+        "score": 18
+      },
+      {
+        "slug": "gpt-6-sol-luna-claude-opus-5-5-coste-frontera",
+        "title": "GPT-6 Sol y Luna frente a Claude Opus 5.5: la nueva guerra del coste",
+        "reason": "Comparten etiquetas: openai.",
+        "score": 18
       }
     ],
     "gpt-5-6-sol-nueva-generacion-openai": [
@@ -4989,28 +3888,22 @@ export const KNOWLEDGE_MAP = {
         "slug": "gpt-6-astra-novedades-frente-gpt-5-6",
         "title": "GPT-6 Astra: qué puede hacer que GPT-5.6 Sol todavía no conseguía",
         "reason": "Comparten etiquetas: openai, gpt-5-6.",
-        "score": 23
-      },
-      {
-        "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
-        "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
-        "reason": "Comparten etiquetas: agentes.",
-        "score": 22
+        "score": 21
       },
       {
         "slug": "gpt-6-sol-luna-claude-opus-5-5-coste-frontera",
         "title": "GPT-6 Sol y Luna frente a Claude Opus 5.5: la nueva guerra del coste",
         "reason": "Comparten etiquetas: openai.",
-        "score": 22
+        "score": 20
+      },
+      {
+        "slug": "openai-devday-2026-novedades-planes-cuentas",
+        "title": "OpenAI DevDay 2026: todas las novedades y qué incluye cada cuenta",
+        "reason": "Comparten etiquetas: openai, agentes.",
+        "score": 20
       }
     ],
     "gpt-6-astra-no-cot-razonamiento-un-forward-pass": [
-      {
-        "slug": "gpt-5-6-sol-nueva-generacion-openai",
-        "title": "GPT-5.6 Sol: OpenAI presenta su nueva generación de modelos con razonamiento avanzado y acceso por fases",
-        "reason": "Comparten etiquetas: razonamiento.",
-        "score": 15
-      },
       {
         "slug": "gpt-6-astra-novedades-frente-gpt-5-6",
         "title": "GPT-6 Astra: qué puede hacer que GPT-5.6 Sol todavía no conseguía",
@@ -5018,188 +3911,154 @@ export const KNOWLEDGE_MAP = {
         "score": 15
       },
       {
-        "slug": "prompt-engineering-vs-loop-engineering",
-        "title": "Del Prompt Engineering al Loop Engineering: la nueva superficie de diseño en IA",
-        "reason": "Conectan por conceptos: Razonamiento, Seguridad IA.",
+        "slug": "chatgpt-images-2-gpt-image-2",
+        "title": "ChatGPT Images 2.0 (GPT Image 2): qué cambió, límites, precio y relevo",
+        "reason": "Comparten etiquetas: razonamiento.",
+        "score": 13
+      },
+      {
+        "slug": "gpt-5-6-sol-nueva-generacion-openai",
+        "title": "GPT-5.6 Sol, Terra y Luna: la nueva generación de OpenAI",
+        "reason": "Comparten etiquetas: razonamiento.",
         "score": 13
       }
     ],
     "gpt-6-astra-novedades-frente-gpt-5-6": [
       {
-        "slug": "gpt-5-5-novedades-benchmarks-inteligencia-agentica",
-        "title": "GPT-5.5: inteligencia agéntica y el fin del prompting",
-        "reason": "Comparten etiquetas: openai, agentes-ia.",
-        "score": 23
-      },
-      {
         "slug": "gpt-5-6-sol-nueva-generacion-openai",
-        "title": "GPT-5.6 Sol: OpenAI presenta su nueva generación de modelos con razonamiento avanzado y acceso por fases",
+        "title": "GPT-5.6 Sol, Terra y Luna: la nueva generación de OpenAI",
         "reason": "Comparten etiquetas: openai, gpt-5-6.",
-        "score": 23
+        "score": 21
       },
       {
         "slug": "gpt-6-sol-luna-claude-opus-5-5-coste-frontera",
         "title": "GPT-6 Sol y Luna frente a Claude Opus 5.5: la nueva guerra del coste",
         "reason": "Comparten etiquetas: openai.",
         "score": 20
+      },
+      {
+        "slug": "gpt-5-5-novedades-benchmarks-inteligencia-agentica",
+        "title": "GPT-5.5: benchmarks, novedades y capacidades de agente",
+        "reason": "Comparten etiquetas: openai, agentes-ia.",
+        "score": 19
       }
     ],
     "gpt-6-sol-luna-claude-opus-5-5-coste-frontera": [
       {
-        "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
-        "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
-        "reason": "Comparten etiquetas: anthropic.",
-        "score": 22
-      },
-      {
         "slug": "gpt-5-6-sol-nueva-generacion-openai",
-        "title": "GPT-5.6 Sol: OpenAI presenta su nueva generación de modelos con razonamiento avanzado y acceso por fases",
-        "reason": "Comparten etiquetas: openai.",
-        "score": 22
-      },
-      {
-        "slug": "gpt-5-5-novedades-benchmarks-inteligencia-agentica",
-        "title": "GPT-5.5: inteligencia agéntica y el fin del prompting",
+        "title": "GPT-5.6 Sol, Terra y Luna: la nueva generación de OpenAI",
         "reason": "Comparten etiquetas: openai.",
         "score": 20
-      }
-    ],
-    "ia-desarrollo-videojuegos-debate": [
-      {
-        "slug": "ia-videojuegos-mundo-gamer-desarrolladoras",
-        "title": "IA en videojuegos: cómo afecta a jugadores y desarrolladoras",
-        "reason": "Comparten etiquetas: videojuegos, ia-generativa.",
-        "score": 25
-      },
-      {
-        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
-        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
-        "reason": "Conectan por conceptos: LLM, RAG.",
-        "score": 20
-      },
-      {
-        "slug": "anthropic-series-h-compute-claude",
-        "title": "Anthropic Series H: Claude, compute y escala enterprise",
-        "reason": "Conectan por conceptos: LLM, RAG.",
-        "score": 20
-      }
-    ],
-    "ia-videojuegos-mundo-gamer-desarrolladoras": [
-      {
-        "slug": "ia-desarrollo-videojuegos-debate",
-        "title": "IA en el desarrollo de videojuegos: el debate no va de herramientas",
-        "reason": "Comparten etiquetas: videojuegos, desarrollo.",
-        "score": 25
-      },
-      {
-        "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
-        "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
-        "reason": "Conectan por conceptos: LLM, RAG.",
-        "score": 18
-      },
-      {
-        "slug": "anthropic-series-h-compute-claude",
-        "title": "Anthropic Series H: Claude, compute y escala enterprise",
-        "reason": "Conectan por conceptos: LLM, RAG.",
-        "score": 17
-      }
-    ],
-    "jev-typesafe-ai-decision-model": [
-      {
-        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
-        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
-        "reason": "Conectan por conceptos: Automatización, LLM.",
-        "score": 21
-      },
-      {
-        "slug": "que-son-los-agentes-de-ia",
-        "title": "Qué son los agentes de IA y por qué cambian todo",
-        "reason": "Comparten etiquetas: automatizacion.",
-        "score": 21
-      },
-      {
-        "slug": "anthropic-series-h-compute-claude",
-        "title": "Anthropic Series H: Claude, compute y escala enterprise",
-        "reason": "Conectan por conceptos: Automatización, LLM.",
-        "score": 20
-      }
-    ],
-    "navier-stokes-ia-debate-cientifico": [
-      {
-        "slug": "navier-stokes-openai-solucion-ia",
-        "title": "Navier-Stokes: OpenAI afirma haber resuelto un problema del milenio con IA",
-        "reason": "Comparten etiquetas: navier-stokes, openai.",
-        "score": 15
-      },
-      {
-        "slug": "gpt-5-6-sol-nueva-generacion-openai",
-        "title": "GPT-5.6 Sol: OpenAI presenta su nueva generación de modelos con razonamiento avanzado y acceso por fases",
-        "reason": "Comparten etiquetas: openai, razonamiento.",
-        "score": 14
-      },
-      {
-        "slug": "chatgpt-images-2-gpt-image-2",
-        "title": "GPT Image 2: el modelo que razona antes de dibujar",
-        "reason": "Comparten etiquetas: openai, razonamiento.",
-        "score": 12
-      }
-    ],
-    "navier-stokes-openai-solucion-ia": [
-      {
-        "slug": "gpt-5-5-novedades-benchmarks-inteligencia-agentica",
-        "title": "GPT-5.5: inteligencia agéntica y el fin del prompting",
-        "reason": "Comparten etiquetas: openai, agentes-ia.",
-        "score": 16
       },
       {
         "slug": "gpt-6-astra-novedades-frente-gpt-5-6",
         "title": "GPT-6 Astra: qué puede hacer que GPT-5.6 Sol todavía no conseguía",
+        "reason": "Comparten etiquetas: openai.",
+        "score": 20
+      },
+      {
+        "slug": "claude-mythos-glasswing-10000-vulnerabilidades",
+        "title": "Claude Mythos y Glasswing: más de 10.000 vulnerabilidades",
+        "reason": "Comparten etiquetas: openai, anthropic.",
+        "score": 19
+      }
+    ],
+    "ia-desarrollo-videojuegos-debate": [
+      {
+        "slug": "jev-typesafe-ai-decision-model",
+        "title": "Jev, el modelo de TypeSafe AI que quiere decidir sin generar texto",
+        "reason": "Conectan por conceptos: LLM, Agentes.",
+        "score": 20
+      },
+      {
+        "slug": "que-son-los-agentes-de-ia",
+        "title": "Qué son los agentes de IA y cómo funcionan",
+        "reason": "Conectan por conceptos: LLM, RAG.",
+        "score": 18
+      },
+      {
+        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
+        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
+        "reason": "Conectan por conceptos: LLM, Agentes.",
+        "score": 16
+      }
+    ],
+    "jev-typesafe-ai-decision-model": [
+      {
+        "slug": "que-son-los-agentes-de-ia",
+        "title": "Qué son los agentes de IA y cómo funcionan",
+        "reason": "Comparten etiquetas: automatizacion.",
+        "score": 21
+      },
+      {
+        "slug": "ia-desarrollo-videojuegos-debate",
+        "title": "IA en el desarrollo de videojuegos: el debate no va de herramientas",
+        "reason": "Conectan por conceptos: Automatización, LLM.",
+        "score": 20
+      },
+      {
+        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
+        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
+        "reason": "Conectan por conceptos: Automatización, LLM.",
+        "score": 19
+      }
+    ],
+    "navier-stokes-openai-solucion-ia": [
+      {
+        "slug": "gpt-6-astra-novedades-frente-gpt-5-6",
+        "title": "GPT-6 Astra: qué puede hacer que GPT-5.6 Sol todavía no conseguía",
+        "reason": "Comparten etiquetas: openai, agentes-ia.",
+        "score": 18
+      },
+      {
+        "slug": "gpt-5-5-novedades-benchmarks-inteligencia-agentica",
+        "title": "GPT-5.5: benchmarks, novedades y capacidades de agente",
         "reason": "Comparten etiquetas: openai, agentes-ia.",
         "score": 16
       },
       {
-        "slug": "navier-stokes-ia-debate-cientifico",
-        "title": "Navier–Stokes y la IA: qué cambia para la ciencia tras el anuncio de OpenAI",
-        "reason": "Comparten etiquetas: openai, navier-stokes.",
+        "slug": "gpt-6-sol-luna-claude-opus-5-5-coste-frontera",
+        "title": "GPT-6 Sol y Luna frente a Claude Opus 5.5: la nueva guerra del coste",
+        "reason": "Comparten etiquetas: openai.",
         "score": 15
       }
     ],
     "nvidia-amd-mercado-chips-inteligencia-artificial": [
       {
-        "slug": "gpt-5-6-sol-nueva-generacion-openai",
-        "title": "GPT-5.6 Sol: OpenAI presenta su nueva generación de modelos con razonamiento avanzado y acceso por fases",
-        "reason": "Comparten etiquetas: openai.",
-        "score": 9
-      },
-      {
         "slug": "gpt-6-sol-luna-claude-opus-5-5-coste-frontera",
         "title": "GPT-6 Sol y Luna frente a Claude Opus 5.5: la nueva guerra del coste",
         "reason": "Comparten etiquetas: openai.",
-        "score": 9
+        "score": 11
       },
       {
         "slug": "openai-devday-2026-novedades-planes-cuentas",
         "title": "OpenAI DevDay 2026: todas las novedades y qué incluye cada cuenta",
         "reason": "Comparten etiquetas: openai.",
-        "score": 9
+        "score": 11
+      },
+      {
+        "slug": "anthropic-salida-bolsa-openai-gasto-ia",
+        "title": "Anthropic sale a bolsa a 83 dólares: ingresos, pérdidas y el gasto en IA",
+        "reason": "Comparten etiquetas: openai.",
+        "score": 10
       }
     ],
     "nvidia-rtx-spark": [
       {
-        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
-        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
-        "reason": "Comparten etiquetas: agentes.",
-        "score": 11
-      },
-      {
         "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
         "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
         "reason": "Comparten etiquetas: agentes.",
-        "score": 11
+        "score": 13
       },
       {
-        "slug": "que-son-los-agentes-de-ia",
-        "title": "Qué son los agentes de IA y por qué cambian todo",
+        "slug": "openai-devday-2026-novedades-planes-cuentas",
+        "title": "OpenAI DevDay 2026: todas las novedades y qué incluye cada cuenta",
+        "reason": "Comparten etiquetas: agentes.",
+        "score": 12
+      },
+      {
+        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
+        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
         "reason": "Comparten etiquetas: agentes.",
         "score": 11
       }
@@ -5212,36 +4071,36 @@ export const KNOWLEDGE_MAP = {
         "score": 24
       },
       {
-        "slug": "gpt-5-6-sol-nueva-generacion-openai",
-        "title": "GPT-5.6 Sol: OpenAI presenta su nueva generación de modelos con razonamiento avanzado y acceso por fases",
-        "reason": "Comparten etiquetas: openai, agentes.",
-        "score": 22
+        "slug": "codex-chatgpt-movil-trabajo-remoto",
+        "title": "Codex en ChatGPT móvil: trabajar con agentes de IA",
+        "reason": "Comparten etiquetas: openai, chatgpt.",
+        "score": 20
       },
       {
-        "slug": "chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-        "title": "ChatGPT al billón de usuarios y Anthropic supera a OpenAI",
-        "reason": "Comparten etiquetas: openai, chatgpt.",
+        "slug": "gpt-5-6-sol-nueva-generacion-openai",
+        "title": "GPT-5.6 Sol, Terra y Luna: la nueva generación de OpenAI",
+        "reason": "Comparten etiquetas: openai, agentes.",
         "score": 20
       }
     ],
     "openai-ia-fallos-seguridad-linux": [
       {
-        "slug": "gpt-5-5-novedades-benchmarks-inteligencia-agentica",
-        "title": "GPT-5.5: inteligencia agéntica y el fin del prompting",
-        "reason": "Comparten etiquetas: openai, agentes-ia.",
-        "score": 14
-      },
-      {
-        "slug": "gpt-5-6-sol-nueva-generacion-openai",
-        "title": "GPT-5.6 Sol: OpenAI presenta su nueva generación de modelos con razonamiento avanzado y acceso por fases",
-        "reason": "Comparten etiquetas: openai, ciberseguridad.",
-        "score": 14
-      },
-      {
         "slug": "gpt-6-astra-novedades-frente-gpt-5-6",
         "title": "GPT-6 Astra: qué puede hacer que GPT-5.6 Sol todavía no conseguía",
         "reason": "Comparten etiquetas: openai, agentes-ia.",
         "score": 14
+      },
+      {
+        "slug": "navier-stokes-openai-solucion-ia",
+        "title": "Navier-Stokes y la IA de OpenAI: qué se ha demostrado y qué dicen los matemáticos",
+        "reason": "Comparten etiquetas: openai, agentes-ia.",
+        "score": 13
+      },
+      {
+        "slug": "claude-mythos-glasswing-10000-vulnerabilidades",
+        "title": "Claude Mythos y Glasswing: más de 10.000 vulnerabilidades",
+        "reason": "Comparten etiquetas: openai, ciberseguridad.",
+        "score": 12
       }
     ],
     "openai-workspace-agents-chatgpt-autonomia": [
@@ -5252,35 +4111,35 @@ export const KNOWLEDGE_MAP = {
         "score": 24
       },
       {
-        "slug": "chatgpt-mil-millones-usuarios-anthropic-valoracion-paradoja",
-        "title": "ChatGPT al billón de usuarios y Anthropic supera a OpenAI",
-        "reason": "Comparten etiquetas: openai, chatgpt.",
-        "score": 20
-      },
-      {
-        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
-        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
+        "slug": "google-spark-vs-openclaw-agentes-personales",
+        "title": "Google Spark vs OpenClaw: agente personal",
         "reason": "Comparten etiquetas: agentes.",
         "score": 19
+      },
+      {
+        "slug": "gpt-5-6-sol-nueva-generacion-openai",
+        "title": "GPT-5.6 Sol, Terra y Luna: la nueva generación de OpenAI",
+        "reason": "Comparten etiquetas: openai, agentes.",
+        "score": 18
       }
     ],
     "por-que-astro-para-un-blog-generado-por-ia": [
       {
         "slug": "compresion-inteligente-avif-astro-rendimiento",
-        "title": "Imágenes AVIF en Astro: rendimiento real",
+        "title": "Imágenes AVIF en Astro: configuración y ahorro medido",
         "reason": "Comparten etiquetas: astro.",
-        "score": 8
+        "score": 10
       },
       {
-        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
-        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
-        "reason": "Conectan por conceptos: Multimodal, Seguridad IA.",
-        "score": 7
+        "slug": "genie-3-google-deepmind-mundos-interactivos",
+        "title": "Genie 3: mundos interactivos de DeepMind en tiempo real",
+        "reason": "Conectan por conceptos: Astro, LLM.",
+        "score": 8
       },
       {
         "slug": "jev-typesafe-ai-decision-model",
         "title": "Jev, el modelo de TypeSafe AI que quiere decidir sin generar texto",
-        "reason": "Conectan por conceptos: Multimodal, Seguridad IA.",
+        "reason": "Conectan por conceptos: LLM, Multimodal.",
         "score": 7
       }
     ],
@@ -5289,39 +4148,39 @@ export const KNOWLEDGE_MAP = {
         "slug": "agentes-autonomos-2026-arquitectura-y-limites",
         "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
         "reason": "Comparten etiquetas: llm.",
-        "score": 23
+        "score": 17
       },
       {
-        "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
-        "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
+        "slug": "que-son-los-agentes-de-ia",
+        "title": "Qué son los agentes de IA y cómo funcionan",
         "reason": "Comparten etiquetas: llm.",
-        "score": 21
+        "score": 17
       },
       {
-        "slug": "gpt-5-5-novedades-benchmarks-inteligencia-agentica",
-        "title": "GPT-5.5: inteligencia agéntica y el fin del prompting",
-        "reason": "Comparten etiquetas: agentes-ia.",
-        "score": 21
+        "slug": "como-funciona-el-contexto-en-los-llm",
+        "title": "Cómo funciona el contexto en un LLM",
+        "reason": "Comparten etiquetas: llm.",
+        "score": 16
       }
     ],
     "que-es-rag-generacion-aumentada-por-recuperacion": [
       {
-        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
-        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
-        "reason": "Comparten etiquetas: llm.",
-        "score": 20
-      },
-      {
         "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
         "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
         "reason": "Comparten etiquetas: llm.",
-        "score": 17
+        "score": 13
       },
       {
-        "slug": "prompt-engineering-vs-loop-engineering",
-        "title": "Del Prompt Engineering al Loop Engineering: la nueva superficie de diseño en IA",
+        "slug": "como-funciona-el-contexto-en-los-llm",
+        "title": "Cómo funciona el contexto en un LLM",
         "reason": "Comparten etiquetas: llm.",
-        "score": 17
+        "score": 13
+      },
+      {
+        "slug": "que-son-los-agentes-de-ia",
+        "title": "Qué son los agentes de IA y cómo funcionan",
+        "reason": "Comparten etiquetas: llm.",
+        "score": 13
       }
     ],
     "que-son-los-agentes-de-ia": [
@@ -5329,59 +4188,19 @@ export const KNOWLEDGE_MAP = {
         "slug": "agentes-autonomos-2026-arquitectura-y-limites",
         "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
         "reason": "Comparten etiquetas: agentes, llm.",
-        "score": 26
+        "score": 24
       },
       {
         "slug": "claude-opus-4-8-lanzamiento-benchmarks-agentes",
         "title": "Claude Opus 4.8: agentes, honestidad y Fast Mode",
         "reason": "Comparten etiquetas: agentes, llm.",
-        "score": 26
+        "score": 22
       },
       {
         "slug": "jev-typesafe-ai-decision-model",
         "title": "Jev, el modelo de TypeSafe AI que quiere decidir sin generar texto",
         "reason": "Comparten etiquetas: automatizacion.",
         "score": 21
-      }
-    ],
-    "rumores-gpt-5-6-comparativa-fable-5": [
-      {
-        "slug": "gpt-5-5-novedades-benchmarks-inteligencia-agentica",
-        "title": "GPT-5.5: inteligencia agéntica y el fin del prompting",
-        "reason": "Comparten etiquetas: openai, benchmarks.",
-        "score": 17
-      },
-      {
-        "slug": "gpt-5-6-sol-nueva-generacion-openai",
-        "title": "GPT-5.6 Sol: OpenAI presenta su nueva generación de modelos con razonamiento avanzado y acceso por fases",
-        "reason": "Comparten etiquetas: openai, gpt-5-6.",
-        "score": 17
-      },
-      {
-        "slug": "gpt-6-astra-novedades-frente-gpt-5-6",
-        "title": "GPT-6 Astra: qué puede hacer que GPT-5.6 Sol todavía no conseguía",
-        "reason": "Comparten etiquetas: openai, gpt-5-6.",
-        "score": 17
-      }
-    ],
-    "siri-ai-wwdc-2026-apple-intelligence-nueva-generacion": [
-      {
-        "slug": "apple-intelligence-google-gemini-siri-filtraciones-2026",
-        "title": "Apple Intelligence y Gemini: el acuerdo Siri",
-        "reason": "Comparten etiquetas: apple, siri.",
-        "score": 27
-      },
-      {
-        "slug": "apple-intelligence-capa-ecosistema-evento-septiembre-2026",
-        "title": "Apple Intelligence: ¿una capa del ecosistema antes del evento de septiembre?",
-        "reason": "Comparten etiquetas: apple, siri.",
-        "score": 25
-      },
-      {
-        "slug": "agentes-autonomos-2026-arquitectura-y-limites",
-        "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales",
-        "reason": "Conectan por conceptos: LLM, RAG.",
-        "score": 20
       }
     ]
   }

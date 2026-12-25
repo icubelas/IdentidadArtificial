@@ -1,7 +1,8 @@
 ---
-title: 'Mythos 5 vuelve parcialmente: EE.UU. autoriza el acceso mientras Fable sigue bloqueado'
-description: 'El gobierno de EE.UU. autoriza Mythos 5 para socios de ciberseguridad pero mantiene bloqueado Fable 5 para el público general tras 18 días de cierre.'
+title: 'Fable 5 y Mythos 5: del bloqueo de EE. UU. a su regreso'
+description: 'EE. UU. restringió Fable 5 y Mythos 5 el 12 de junio y levantó los controles el 30. Cronología, motivo del bloqueo y lo que cambió en las salvaguardas.'
 pubDate: 2026-06-29
+updatedAt: 2026-12-25
 category: 'Modelos'
 tags:
   - anthropic
@@ -14,102 +15,91 @@ generatedBy: 'claude-sonnet-4-6'
 generatedAt: '2026-06-29T10:00:00Z'
 promptBase: 'Post sobre la autorización parcial del gobierno de EE.UU. (carta de Howard Lutnick, 27 junio 2026) para que Anthropic redistribuya Mythos 5 a socios de confianza, mientras Fable 5 sigue bloqueado para el público general. Incluye cronología del bloqueo desde el lanzamiento del 9 junio, contenido de la carta de Lutnick, estado actual de Fable, contexto regulatorio con la administración Trump y el caso de la cadena de suministro.'
 humanReviewed: false
+correctionNote: '25 dic 2026: la orden fue del 12 de junio y el permiso parcial, del 26, no del 13 y el 27. La suspensión afectó a todos los usuarios, no solo a los extranjeros. El artículo se ha reescrito como cronología cerrada con asistencia de Claude y está pendiente de revisión humana.'
 heroImage: '../../assets/post/anthropic-fable-mythos-gobierno-eeuu.jpg'
 sourceQuality: 'Alta'
-confidenceLevel: 'Alta'
+confidenceLevel: 'Media'
 claimsReviewed:
-  - 'Howard Lutnick autorizó el 27 de junio que Mythos 5 sea redistribuido a ciertos socios de confianza'
-  - 'La carta de Lutnick no incluye autorización para Fable 5'
-  - 'El bloqueo fue ordenado por el gobierno de EE.UU. a principios de junio por seguridad nacional'
-  - 'Anthropic sigue negociando para restablecer Fable para el público general'
-  - 'El jailbreak que motivó la orden es descrito por Anthropic como estrecho y no universal'
-  - 'Anthropic argumenta que suspender por cualquier jailbreak estrecho detendría todos los nuevos despliegues de modelos'
-reviewNotes: 'Consolidado en julio 2026: absorbe el análisis de precedente regulatorio (jailbreak que motivó la orden, argumentos de Anthropic y comparativa UE/EE.UU. — AI Act art. 51 vs EAR) del post retirado /anthropic-fable-mythos-suspension-gobierno-eeuu/, ahora redirigido (301) a esta URL para consolidar señales y evitar canibalización.'
+  - 'Estados Unidos aplicó controles de exportación a Fable 5 y Mythos 5 el 12 de junio de 2026'
+  - 'Anthropic suspendió ambos modelos para todos los usuarios'
+  - 'El permiso del 26 de junio cubría Mythos 5 para entidades concretas, no Fable 5'
+  - 'Los controles se levantaron el 30 de junio y Fable 5 volvió el 1 de julio'
 ---
 *Captura de pantalla de [Anthropic](https://anthropic.com).*
 
 
-El gobierno de Estados Unidos autorizó el 27 de junio de 2026 que Anthropic redistribuya **Claude Mythos 5** a un grupo reducido de socios seleccionados, poniendo fin a dieciocho días de bloqueo total. La autorización llega en forma de carta del secretario de Comercio, Howard Lutnick, a la empresa. Hay un matiz importante: la carta no incluye a **Fable 5**, el modelo de uso general. Para el público en general, Fable sigue sin estar disponible.
+**Claude Fable 5** y **Claude Mythos 5** estuvieron suspendidos casi tres semanas en junio de 2026 por una orden del Gobierno de Estados Unidos. El episodio se cerró pronto: los controles de exportación [se levantaron el 30 de junio](https://www.anthropic.com/news/redeploying-fable-5) y Fable 5 volvió a estar disponible en todo el mundo el 1 de julio.
 
-El proceso que desembocó en esta situación empieza con el [lanzamiento de ambos modelos el 9 de junio](/claude-fable-5-mythos-5-lanzamiento/). Cuatro días después, el gobierno ordenó a Anthropic suspender el acceso de ciudadanos extranjeros —incluyendo empleados de la propia empresa— alegando riesgos de seguridad nacional. Anthropic desactivó ambos modelos para cumplir con la orden.
+Este artículo se publicó el 29 de junio, cuando solo se había autorizado el regreso parcial de Mythos 5. Lo hemos actualizado con el desenlace.
 
-## La cronología del bloqueo
+## Cronología
 
-El 9 de junio de 2026, Anthropic puso en producción Fable 5 y Mythos 5. Fable 5 era de acceso general: cualquier usuario con cuenta podía usarlo desde el primer día. Mythos 5 mantenía acceso restringido a socios de Project Glasswing e investigadores seleccionados, tal y como había funcionado durante el piloto de ciberseguridad.
+| Fecha (2026) | Qué ocurrió |
+|---|---|
+| 9 de junio | Anthropic [lanza ambos modelos](/claude-fable-5-mythos-5-lanzamiento/): Fable 5 para el público y Mythos 5 para socios seleccionados |
+| 12 de junio | El Departamento de Comercio les aplica controles de exportación. Anthropic suspende el acceso |
+| 26 de junio | Comercio permite entregar Mythos 5 a un grupo de organizaciones estadounidenses |
+| 30 de junio | Se levantan los controles sobre los dos modelos |
+| 1 de julio | Fable 5 vuelve para usuarios de todo el mundo |
 
-El problema llegó cuatro días después. El Gobierno estadounidense ordenó bloquear las exportaciones de los dos modelos por preocupaciones de seguridad nacional. Anthropic cumplió con la orden desactivando el acceso de clientes extranjeros. El impacto no fue solo externo: empleados de Anthropic con pasaporte no estadounidense también perdieron el acceso a las herramientas que usaban en su trabajo diario.
+## Por qué se suspendió para todos
 
-Durante casi tres semanas, ni Fable ni Mythos estuvieron disponibles para usuarios fuera de Estados Unidos, y el acceso doméstico quedó en un limbo legal que generó incertidumbre entre los desarrolladores que habían comenzado a integrar los modelos en sus sistemas.
+La orden exigía impedir el acceso de ciudadanos extranjeros, estuvieran dentro o fuera de Estados Unidos. Eso incluía a los empleados extranjeros de Anthropic. La empresa explicó que no podía comprobar la nacionalidad en tiempo real y retiró ambos modelos para todos los usuarios, también los estadounidenses.
 
-## Qué dice la carta de Lutnick
+El origen fue un informe en el que investigadores de Amazon describían una forma de eludir las salvaguardas de Fable 5, lo que se conoce como *jailbreak*. Con ella, el modelo identificó varias vulnerabilidades de software y, en un caso, produjo código que demostraba cómo explotar una.
 
-El 27 de junio, Lutnick envió una carta a Anthropic reconociendo la colaboración de la empresa durante las negociaciones. El texto clave: "Anthropic ha colaborado con el Gobierno estadounidense para abordar los riesgos asociados con los modelos en cuestión. En vista de los avances logrados en ese trabajo, he determinado que existen las salvaguardas adecuadas para permitir que ciertos socios de confianza accedan al Modelo Claude Mythos 5".
+Anthropic discrepó de la medida. [Sostuvo entonces](https://www.cnn.com/2026/06/13/business/anthropic-mythos-model-national-security) que era un método estrecho, que otros modelos públicos encontraban los mismos fallos y que aplicar ese criterio a todo el sector detendría en la práctica los nuevos lanzamientos. Es la valoración de la empresa afectada.
 
-La autorización tiene tres condiciones implícitas: el acceso es limitado a socios verificados, no hay apertura al público general, y Anthropic mantiene la responsabilidad de gestionar quién tiene acceso y bajo qué condiciones.
+## El permiso parcial del 26 de junio
 
-Lo que la carta no dice también importa: no hay ninguna referencia a Fable 5. Fable —la versión del modelo diseñada para uso general, con las salvaguardas integradas que derivan sesiones problemáticas a Opus 4.8— sigue sin tener autorización para redistribuirse fuera de los canales aprobados.
+El secretario de Comercio, Howard Lutnick, comunicó a Anthropic que existían salvaguardas adecuadas para que ciertos socios de confianza accedieran a Mythos 5. Según [Semafor](https://www.semafor.com/article/06/27/2026/us-releases-powerful-anthropic-model-mythos-to-some-us-companies), que adelantó la carta, la autorización alcanzaba a más de cien instituciones estadounidenses, entre ellas empresas y organismos públicos, y a sus empleados extranjeros.
 
-## El estado actual: Mythos vuelve, Fable espera
+La carta no mencionaba a Fable 5. [CNN informó](https://cnnespanol.cnn.com/2026/06/27/ciencia/gobierno-ee-uu-anthropic-modelo-ia-ciberseguridad-trax) de que las conversaciones para recuperarlo seguían durante el fin de semana. El acuerdo llegó el martes siguiente.
 
-Anthropic publicó un comunicado el mismo viernes 27 de junio: "Hemos recibido una notificación del Gobierno estadounidense indicando que Mythos 5, nuestro modelo de ciberseguridad más robusto, puede ser redistribuido a un pequeño grupo de ciberdefensores y proveedores de infraestructura. Estamos trabajando para habilitar el conjunto de proveedores aprobados y restablecer su acceso a Mythos 5 lo antes posible."
+## Qué cambió para que volviera Fable 5
 
-El comunicado añade que Anthropic sigue colaborando con el Gobierno "para ampliar el acceso a Mythos 5 y que Fable 5 vuelva a estar disponible para el público en general". Una fuente cercana a las conversaciones indicó a CNN que los contactos entre Anthropic y el ejecutivo continuarían durante el fin de semana del 28 y 29 de junio.
+Anthropic entrenó un nuevo clasificador, un sistema automático que detecta peticiones peligrosas y las desvía a Opus 4.8. Afirma que bloquea la técnica descrita por Amazon en más del 99 % de los casos. A cambio, también frena con más frecuencia tareas legítimas de programación y depuración.
 
-La distinción entre los dos modelos en el contexto regulatorio tiene lógica propia. Mythos 5, con acceso restringido desde el principio y destinado a equipos de ciberseguridad defensiva, encaja mejor en un marco de distribución controlada: el gobierno puede verificar quién accede antes de que lo haga. Fable 5, diseñado para el público general, presenta un problema de escala diferente. No hay mecanismo establecido para filtrar usuarios a nivel masivo sin romper el modelo de producto de Anthropic.
+La empresa dice que el centro estadounidense de estándares de IA (CAISI) probó las salvaguardas antiguas y las nuevas y las consideró muy sólidas. Además se comprometió a:
 
-## Por qué el gobierno bloqueó los modelos
+- Dar acceso anticipado a evaluadores del Gobierno antes de lanzar modelos que amplíen capacidades sensibles.
+- Avisar con rapidez de *jailbreaks* relevantes y de patrones de abuso.
+- Elaborar con Amazon, Microsoft, Google y otros socios una escala común para medir la gravedad de un *jailbreak*.
 
-Las capacidades de Mythos que documentó [Project Glasswing](/claude-mythos-glasswing-10000-vulnerabilidades/) —identificar y explotar vulnerabilidades en sistemas críticos a una velocidad sin precedentes— son exactamente el tipo de herramienta que preocupa a los responsables de seguridad nacional. Más de 10.000 vulnerabilidades críticas identificadas en un mes, con una tasa de verdaderos positivos del 90,6 %, y capacidad para generar exploits funcionales. Si un actor estatal hostil tuviera acceso libre a Mythos 5, la ventaja ofensiva sería considerable.
+La propuesta valora cuánta capacidad añade, a cuántas tareas afecta, lo fácil que resulta convertirlo en un ataque y lo accesible que es la técnica. Hoy no existe un criterio compartido, y Anthropic admite que probablemente ningún modelo pueda resistir todos los intentos.
 
-El problema no era nuevo. La administración Trump había tenido roces con Anthropic antes del lanzamiento de Fable y Mythos. A principios de 2026, el gobierno catalogó a Anthropic como un "riesgo para la cadena de suministro" —una designación que equivale prácticamente a una lista negra para contratos federales— por desacuerdos sobre los usos militares de sus productos. Anthropic demandó esa designación y consiguió una victoria inicial en los tribunales, aunque el caso sigue abierto.
+## El contexto político
 
-La tensión refleja una contradicción estructural en la política de IA de la administración: querer que las empresas estadounidenses lideren globalmente frente a China, pero al mismo tiempo desconfiar de las empresas que se niegan a adaptar sus modelos para usos ofensivos. La presión sobre Anthropic y la solicitud paralela a OpenAI de que limite su modelo más reciente señalan un cambio de postura. Después de meses de regulación pasiva en IA, la administración empieza a usar el control de exportaciones como instrumento de negociación directa con las empresas del sector.
+La relación entre Anthropic y la Administración Trump ya era tensa. A comienzos de año, el Gobierno la declaró un «riesgo para la cadena de suministro» por su insistencia en mantener límites al uso militar de la IA. La empresa recurrió a los tribunales y obtuvo al menos una victoria inicial, según CNN.
 
-## La ausencia de un marco regulatorio
+Anthropic no fue la única sometida a revisión. El mismo 26 de junio, OpenAI presentó [GPT-5.6](/gpt-5-6-sol-nueva-generacion-openai/) solo para un grupo reducido, y explicó que [lo hacía a petición del Gobierno](https://openai.com/index/previewing-gpt-5-6-sol/).
 
-El episodio pone de relieve lo que falta. El control de exportaciones aplicado a modelos de IA utiliza normativa diseñada para hardware y software tradicional, no para sistemas de lenguaje de gran escala. Los modelos de lenguaje no se exportan en el sentido clásico: existen como pesos en servidores que sirven inferencias a cualquier parte del mundo en milisegundos.
+## Dos formas de regular el mismo riesgo
 
-Bloquear el acceso de usuarios extranjeros requiere que Anthropic implemente controles geográficos que son estructuralmente permeables. Un usuario en Europa puede acceder a través de una VPN. Un empleado de Anthropic con pasaporte no estadounidense no puede acceder aunque trabaje físicamente en San Francisco, pero cualquier usuario con VPN y cuenta de pago sí puede.
+Estados Unidos recurrió a los controles de exportación, un instrumento que actuó cuando los modelos ya estaban en el mercado. Tuvo efecto inmediato y dejó sin servicio a clientes que habían empezado a integrarlos.
 
-La inconsistencia no es un fallo de implementación. Es la consecuencia de aplicar un marco regulatorio que no fue diseñado para este tipo de tecnología. Andrew Bailey, gobernador del Banco de Inglaterra, ya había solicitado reunirse con Anthropic para entender las implicaciones de Mythos para la estabilidad financiera. La presión internacional para acceder a estas herramientas con fines defensivos choca con las restricciones de exportación unilaterales de EE.UU., dejando a aliados estratégicos en la misma categoría de acceso que a adversarios.
+El reglamento europeo de IA parte de otra lógica. Su [artículo 51](https://artificialintelligenceact.eu/article/51/) define qué modelos de uso general presentan riesgo sistémico y el [artículo 55](https://artificialintelligenceact.eu/article/55/) fija obligaciones para sus proveedores: evaluarlos con pruebas adversarias, mitigar riesgos, comunicar incidentes graves y proteger el modelo. Son obligaciones continuas, no una garantía de que el modelo sea seguro.
 
-## El precedente que preocupa a toda la industria
+## Qué pueden aprender los equipos que usan IA
 
-El argumento técnico que activó el bloqueo giró en torno a un **jailbreak estrecho** identificado en Fable 5: una vía específica —no un bypass general— que permitía pedir al modelo revisar código con capacidades ofensivas. Anthropic lo describió como "estrecho y no universal", y reconoció que "la resistencia perfecta al jailbreak no es posible para ningún proveedor de modelos". Ese matiz es el centro de su defensa: si la existencia de cualquier exploit puntual basta para suspender un modelo, el criterio "esencialmente detendría todos los nuevos despliegues de modelos", porque ningún sistema de frontera es inmune a exploits específicos. La pregunta relevante, argumenta la empresa, no es si existe un jailbreak, sino cuán accesible es y qué daño real puede causar. A eso suma un problema de paridad: las capacidades señaladas como peligrosas están disponibles en otros modelos comerciales, y aplicar el criterio solo a Fable 5 trata a Anthropic de forma asimétrica frente a sus competidores.
-
-El contraste con Europa ilustra el vacío. El AI Act europeo, en su artículo 51 sobre modelos de propósito general de riesgo sistémico, también regula capacidades ofensivas documentadas, pero lo hace con **obligaciones de evaluación y transparencia previas al despliegue**: el proveedor debe demostrar que realizó evaluaciones adversariales antes de lanzar, y si lo documenta, el modelo puede operar. El instrumento estadounidense es de lógica opuesta. El EAR —Export Administration Regulations— se diseñó para hardware y tecnologías duales con soporte físico (chips, sensores, equipos), y su aplicación a un servicio de inferencia vía API abre un problema de jurisdicción que la directiva no resuelve: qué constituye "exportación" cuando el acceso es remoto desde cualquier país con conexión. Sin un estándar técnico previo que defina cuándo un modelo es "suficientemente seguro", cada suspensión queda sujeta a criterios ad hoc que no pueden anticiparse ni cumplirse de forma sistemática.
-
-## Qué significa para los desarrolladores
-
-Para equipos que integran modelos de Anthropic en producción, el episodio tiene implicaciones prácticas que van más allá de la interrupción inmediata.
-
-El acceso a Mythos 5 dependerá de si la organización ha sido verificada como socio de confianza. Ciberdefensores y proveedores de infraestructura crítica tienen prioridad según el comunicado de Anthropic. Startups y equipos de investigación independientes tendrán que esperar a que se defina el proceso de verificación, que aún no ha sido publicado.
-
-Para Fable 5, la situación es más incierta. Anthropic está negociando activamente para restablecer el acceso al público general, pero no hay fecha anunciada. El escenario más optimista es que las negociaciones del fin de semana del 28 al 29 de junio produzcan un acuerdo rápido. El escenario alternativo implica semanas adicionales de negociación con el Departamento de Comercio y posibles condiciones nuevas sobre cómo Anthropic gestiona el acceso internacional.
-
-Los desarrolladores que comenzaron proyectos con Fable 5 durante los cuatro días de acceso previos al bloqueo están en pausa forzada. La situación también crea incertidumbre para proveedores y clientes que habían planificado integraciones basadas en la disponibilidad del modelo.
+Un modelo puede desaparecer de un día para otro por motivos ajenos a su calidad. Si forma parte de un sistema en producción, conviene tener probada una alternativa, evitar dependencias innecesarias de funciones exclusivas y saber qué tareas pueden esperar. La [caída simultánea de varios servicios en septiembre](/caida-simultanea-chatgpt-claude-grok-2026/) mostró el mismo problema por una causa técnica.
 
 ## Preguntas frecuentes
 
-**¿Qué modelos de Anthropic están disponibles ahora mismo?**
-Mythos 5 ha vuelto para socios de confianza verificados: ciberdefensores y proveedores de infraestructura aprobados por el gobierno. Fable 5 sigue bloqueado para el público general; las negociaciones para su retorno continúan.
+**¿Fable 5 sigue bloqueado?**
+No. Volvió el 1 de julio de 2026. Después llegaron [Fable 5.1 y Fable 5.2](https://platform.claude.com/docs/en/release-notes/overview).
 
-**¿Por qué el gobierno bloqueó Fable si era el modelo más seguro?**
-La orden de bloqueo inicial no distinguió entre modelos: afectó a todo lo que Anthropic lanzó el 9 de junio. La distinción llegó solo con la autorización del 27 de junio, que cubre exclusivamente a Mythos 5.
+**¿Puede cualquiera usar Mythos?**
+No. Los modelos Mythos siguen reservados a organizaciones verificadas. El artículo sobre [Mythos y Project Glasswing](/claude-mythos-glasswing-10000-vulnerabilidades/) explica qué hacen y cómo se accede.
 
-**¿Cuándo volverá Fable 5 para el público?**
-No hay fecha oficial. Anthropic sigue negociando con el Departamento de Comercio. Las conversaciones continuaban a finales de la semana del 27 de junio según fuentes cercanas a CNN.
-
-**¿Esto afecta a usuarios de Claude fuera de EE.UU.?**
-Sí. Los usuarios internacionales perdieron acceso a Fable 5 y Mythos 5 tras el bloqueo del 13 de junio. Mythos vuelve para socios aprobados, mayoritariamente en territorio estadounidense; Fable sigue inaccesible para usuarios internacionales.
-
-**¿Tiene esto algo que ver con la demanda de Anthropic contra el Pentágono?**
-Son episodios diferentes del mismo conflicto de fondo. La designación de "riesgo para la cadena de suministro" de principios de 2026 y el bloqueo de exportaciones de junio reflejan la misma tensión entre la postura comercial de Anthropic y las demandas del gobierno federal en materia de seguridad nacional.
-
----
+**¿El bloqueo afectó a usuarios de Estados Unidos?**
+Sí. La orden se dirigía a ciudadanos extranjeros, pero Anthropic suspendió ambos modelos para todos.
 
 ## Fuentes
 
-- [Gobierno de EE.UU. autoriza a Anthropic publicar de forma limitada un modelo de IA — CNN en Español](https://cnnespanol.cnn.com/2026/06/27/ciencia/gobierno-ee-uu-anthropic-modelo-ia-ciberseguridad-trax)
+- [Redeploying Fable 5 — Anthropic](https://www.anthropic.com/news/redeploying-fable-5)
+- [Anthropic suspends all access to Mythos model — CNN](https://www.cnn.com/2026/06/13/business/anthropic-mythos-model-national-security)
 - [US releases powerful Anthropic model Mythos to some US companies — Semafor](https://www.semafor.com/article/06/27/2026/us-releases-powerful-anthropic-model-mythos-to-some-us-companies)
-- [Anthropic suspends access to Mythos model after US government ban — CNN](https://www.cnn.com/2026/06/13/business/anthropic-mythos-model-national-security)
+- [Gobierno de EE.UU. autoriza a Anthropic publicar de forma limitada un modelo de IA — CNN en Español](https://cnnespanol.cnn.com/2026/06/27/ciencia/gobierno-ee-uu-anthropic-modelo-ia-ciberseguridad-trax)
+- [Previewing GPT-5.6 Sol — OpenAI](https://openai.com/index/previewing-gpt-5-6-sol/)
+- [Reglamento de IA, artículos 51 y 55 — EU Artificial Intelligence Act](https://artificialintelligenceact.eu/article/55/)

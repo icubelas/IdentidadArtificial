@@ -1,63 +1,72 @@
 ---
-title: 'GPT-5.5: inteligencia agéntica y el fin del prompting'
-description: 'OpenAI lanza GPT-5.5 con un enfoque en la autonomía y capacidades de agente. Analizamos sus benchmarks en SWE-Bench Pro y Terminal-Bench 2.0.'
+title: 'GPT-5.5: benchmarks, novedades y capacidades de agente'
+description: 'GPT-5.5 mejora en tareas de agente y terminal, pero no gana en todas las pruebas. Repasamos sus benchmarks, versiones, contexto, precios y límites.'
 pubDate: 2026-04-24
+updatedAt: 2026-12-25
 category: 'Modelos'
 tags: ['openai', 'gpt-5-5', 'benchmarks', 'agentes-ia', 'inteligencia-artificial']
 generatedBy: 'gemini-3-flash'
 generatedAt: '2026-04-24T08:47:00Z'
 promptBase: 'Lanza un post recogiendo las novedades de ChatGPT 5.5. Sobretodo céntrate en los benchmarks y en qué se diferencia de los modelos anteriores.'
-humanReviewed: true
+humanReviewed: false
+correctionNote: '25 dic 2026: se han corregido la ventaja en Terminal-Bench (13,3 puntos, no casi 12), la definición de GDPval y el contexto de un millón de tokens, que no era exclusivo de Pro. Se han retirado datos sin respaldo sobre MMLU-Pro, consumo energético, vídeo en tiempo real y errores atribuidos a Artificial Analysis. Pendiente de revisión humana.'
 heroImage: '../../assets/post/gpt-5-5-launch-agentic-intelligence.png'
+sourceQuality: 'Alta'
+confidenceLevel: 'Media'
+claimsReviewed:
+  - 'GPT-5.5 obtiene un 82,7 % en Terminal-Bench 2.0 frente al 69,4 % de Claude Opus 4.7, según OpenAI'
+  - 'Claude Opus 4.7 supera a GPT-5.5 en SWE-Bench Pro: 64,3 % frente a 58,6 %'
+  - 'GPT-5.5 ofrece un millón de tokens de contexto en la API y 400.000 en Codex'
 ---
 *Captura de pantalla de [OpenAI](https://openai.com).*
 
 
-El 23 de abril de 2026 quedará marcado como el día en que la interacción con la Inteligencia Artificial cambió de paradigma. OpenAI ha presentado oficialmente **GPT-5.5**, una actualización que, a pesar de su numeración incremental, supone un salto cualitativo hacia lo que Sam Altman denomina la "era de los agentes". A diferencia de GPT-5 o el anterior GPT-4o, este modelo no está diseñado simplemente para responder preguntas, sino para ejecutar trabajos completos con una supervisión mínima. Si el concepto de agente todavía no es familiar, vale la pena entender primero [qué son los agentes de IA y por qué representan un cambio cualitativo](/que-son-los-agentes-de-ia/) respecto a los chatbots convencionales.
+OpenAI presentó **GPT-5.5** el 23 de abril de 2026 y lo llevó a la API al día siguiente. La empresa destacó su capacidad para completar trabajos de varios pasos, como programar, usar un ordenador o investigar, con menos indicaciones. Si el concepto no te resulta familiar, puedes empezar por [qué son los agentes de IA](/que-son-los-agentes-de-ia/).
 
-La gran diferencia de GPT-5.5 radica en su **capacidad agéntica nativa**. Mientras que en versiones anteriores necesitábamos "engañar" al modelo con prompts extremadamente detallados (Chain-of-Thought, Few-Shot) para que no cometiera errores en tareas complejas, GPT-5.5 integra estas estrategias de razonamiento en su arquitectura base. El modelo ahora planifica, verifica y rectifica sus propios pasos de forma autónoma.
+**Actualización, diciembre de 2026.** GPT-5.5 ya no es el modelo más reciente de OpenAI. Le siguieron [GPT-5.6](/gpt-5-6-sol-nueva-generacion-openai/) y [GPT-6](/gpt-6-astra-novedades-frente-gpt-5-6/). Los datos de este artículo corresponden al lanzamiento.
 
-## Benchmarks: Un salto en razonamiento técnico y código
+## Benchmarks: dónde gana y dónde no
 
-Para entender el impacto de GPT-5.5, es necesario mirar los datos fríos. OpenAI ha publicado una serie de benchmarks que sitúan al modelo a la vanguardia de la industria, especialmente en tareas de ingeniería y flujos de trabajo profesionales.
+Estas son tres de las pruebas que [publicó OpenAI](https://openai.com/index/introducing-gpt-5-5/):
 
-| Benchmark | Puntuación GPT-5.5 | Contexto / Significado |
-|---|---|---|
-| **Terminal-Bench 2.0** | **82.7%** | Capacidad para ejecutar flujos complejos en línea de comandos. |
-| **SWE-Bench Pro** | **58.6%** | Resolución autónoma de problemas reales en repositorios de software. |
-| **GDPval** | **84.9%** | Evaluación general de rendimiento en datos y lógica. |
-| **MMLU-Pro** | **76.2%** | Razonamiento multidisciplinar avanzado. |
+| Prueba | GPT-5.5 | Claude Opus 4.7 | Qué mide |
+|---|---|---|---|
+| **Terminal-Bench 2.0** | **82,7 %** | 69,4 % | Tareas complejas en la línea de comandos |
+| **SWE-Bench Pro** | 58,6 % | **64,3 %** | Resolución de problemas reales en repositorios de software |
 
-Destaca especialmente el **82.7% en Terminal-Bench 2.0**. Esto significa que GPT-5.5 es capaz de navegar por sistemas de archivos, instalar dependencias, depurar errores de compilación y desplegar aplicaciones en entornos cloud con una tasa de éxito sin precedentes. Supera en casi 12 puntos porcentuales a Claude 4.7 Opus en estas tareas específicas de "agente de terminal".
+En **GDPval**, GPT-5.5 obtuvo un 84,9 %. La prueba compara trabajos profesionales de 44 ocupaciones, y el porcentaje suma los casos en que el modelo gana o empata frente a profesionales.
 
-## Las tres variantes: Standard, Thinking y Pro
+La ventaja sobre Opus 4.7 en Terminal-Bench es de 13,3 puntos. En SWE-Bench Pro ocurre lo contrario: gana el modelo de Anthropic. OpenAI añade una nota sobre indicios de memorización en esa prueba, algo que conviene tener en cuenta, aunque lo señale la empresa que sale peor parada.
 
-OpenAI ha estructurado el lanzamiento en tres niveles para optimizar el coste y la latencia según la necesidad del usuario:
+Son resultados comunicados por el fabricante. Sirven para orientarse, pero no garantizan el mismo rendimiento en un proyecto propio.
 
-1. **GPT-5.5 (Standard):** El modelo equilibrado para uso diario. Mantiene la latencia de GPT-5.4 pero con una eficiencia de tokens mejorada.
-2. **GPT-5.5 Thinking:** Una versión optimizada para razonamiento puro. Antes de emitir el primer token, el modelo utiliza una "ventana de pensamiento interna" más profunda, ideal para matemáticas complejas y diseño de arquitectura de sistemas.
-3. **GPT-5.5 Pro:** Disponible para cuentas Enterprise y Pro, con una ventana de contexto de **1 millón de tokens** y acceso a capacidades multimodales de baja latencia para análisis de vídeo en tiempo real.
+## Las versiones de GPT-5.5
 
-## ¿En qué se diferencia de los modelos anteriores?
+- **GPT-5.5** llegó a la API con una ventana de contexto de un millón de tokens. Costaba 5 dólares por millón de tokens de entrada y 30 de salida. En Codex, el contexto era de 400.000 tokens.
+- **GPT-5.5 Thinking** se ofreció en ChatGPT para los planes Plus, Pro, Business y Enterprise.
+- **GPT-5.5 Pro**, orientado a preguntas más difíciles, se reservó en ChatGPT a los planes Pro, Business y Enterprise. En la API costaba 30 dólares por millón de tokens de entrada y 180 de salida.
 
-Si GPT-4 fue el modelo del lenguaje y GPT-5 el del razonamiento, GPT-5.5 es el modelo de la **acción**. La diferencia principal no es solo "qué sabe", sino "qué puede hacer".
+El artículo sobre [cómo funciona el contexto en los LLM](/como-funciona-el-contexto-en-los-llm/) explica qué supone una ventana de ese tamaño.
 
-- **Planificación autónoma:** Ante un objetivo ambiguo como "migra este proyecto de React a Next.js", los modelos anteriores se limitaban a dar instrucciones. GPT-5.5 crea un plan de pasos, identifica posibles conflictos de dependencias y ofrece el código ya estructurado para el cambio.
-- **Eficiencia de infraestructura:** Servido sobre los nuevos sistemas NVIDIA GB300, el modelo es capaz de procesar contextos largos con un consumo energético un 30% inferior a la generación anterior, permitiendo sesiones de chat mucho más extensas sin pérdida de memoria.
-- **Reducción de la fatiga del prompt:** Ya no es necesario escribir párrafos de instrucciones de sistema. El modelo entiende el "intento" detrás de la consulta de forma mucho más natural.
+## Qué cambia frente a GPT-5.4
 
-## Limitaciones y el reto de la alucinación agéntica
+- **Planificación.** OpenAI afirma que entiende antes lo que se le pide y que puede planificar, usar herramientas y comprobar su trabajo en tareas poco definidas.
+- **Velocidad.** Mantiene la latencia por token de GPT-5.4 pese a ser un modelo más capaz.
+- **Consumo de tokens.** Necesita menos para completar las mismas tareas en Codex, según la empresa. Menos tokens no siempre significa menor factura, porque también cambia el precio.
+- **Infraestructura.** Se entrenó y se sirve en sistemas NVIDIA GB200 y GB300 NVL72.
 
-No todo es perfecto. Los informes iniciales de **Artificial Analysis** sugieren que, debido a su naturaleza proactiva, GPT-5.5 presenta en ocasiones un tipo de error nuevo: la "alucinación agéntica". El modelo puede intentar corregir un error inexistente en un script simplemente porque su sesgo hacia la acción es muy alto. 
+Unas instrucciones claras siguen siendo útiles. Que el modelo planifique mejor no le permite adivinar requisitos, permisos o criterios que nadie le ha dado.
 
-Además, OpenAI ha clasificado las capacidades de ciberseguridad del modelo como "Altas", lo que ha llevado a la implementación de filtros de seguridad mucho más estrictos que podrían frustrar a algunos investigadores en seguridad ofensiva.
+## Límites y seguridad
+
+Un agente con más iniciativa también puede cambiar algo que no hacía falta. En código, conviene revisar las modificaciones y ejecutar las pruebas antes de aceptarlas.
+
+OpenAI clasificó como «altas» las capacidades de GPT-5.5 en ciberseguridad y biología dentro de su marco de riesgos. Por eso desplegó filtros más estrictos y reconoció que algunos usuarios podían encontrarlos molestos al principio. Los especialistas en defensa tuvieron una vía de acceso propia, que comparamos con la de Anthropic en el artículo sobre [Claude Mythos y GPT-5.5-Cyber](/claude-mythos-glasswing-10000-vulnerabilidades/).
 
 ## Conclusión
 
-GPT-5.5 no es solo una versión más rápida o inteligente; es la herramienta que materializa la transición del "chatbot" al "copiloto autónomo". Con su dominio de los terminales y su capacidad para gestionar contextos masivos, OpenAI pone el listón muy alto para sus competidores directos, Gemini y Claude, en la carrera por la Inteligencia Artificial General (AGI). En esa misma dirección, Anthropic ya tiene operativos los [Claude Managed Agents](/claude-managed-agents/), su apuesta por la automatización de tareas largas con supervisión mínima, y OpenAI complementa esta oferta con los [Workspace Agents para equipos](/openai-workspace-agents-chatgpt-autonomia/).
+GPT-5.5 mejoró sobre todo en tareas de terminal y trabajo profesional con herramientas, sin liderar todas las pruebas de programación. Para usar agentes en un producto también importan el entorno, los permisos y la supervisión. Ahí entran servicios como [Claude Managed Agents](/claude-managed-agents/) y los [Workspace Agents de OpenAI](/openai-workspace-agents-chatgpt-autonomia/).
 
-Sources:
+## Fuentes
+
 - [Introducing GPT-5.5 — OpenAI](https://openai.com/index/introducing-gpt-5-5/)
-- [NVIDIA GB300 Infrastructure for GPT-5.5](https://nvidianews.nvidia.com/news/openai-gpt-5-5-nvidia-gb300)
-- [SWE-Bench Pro Results for GPT-5.5 - Artificial Analysis](https://artificialanalysis.ai/models/gpt-5-5)
-- [Terminal-Bench 2.0](https://www.tbench.ai/?version=2.0)

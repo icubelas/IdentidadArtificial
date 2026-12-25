@@ -1,21 +1,26 @@
 ---
 title: 'OpenAI Workspace Agents: ChatGPT autónomo'
-description: 'OpenAI presenta Workspace Agents para ChatGPT: agentes autónomos que gestionan flujos de trabajo complejos y persistentes en entornos de equipo.'
+description: 'Qué son los Workspace Agents de ChatGPT, qué planes los incluyen, cómo se cobran en créditos y qué pasa con los GPT personalizados tras su retirada.'
 pubDate: 2026-04-22
+updatedAt: 2026-12-25
 category: 'Herramientas'
 tags: ['openai', 'chatgpt', 'agentes', 'workspace-agents', 'productividad']
 generatedBy: 'gemini-3-flash'
 generatedAt: '2026-04-22T20:34:00Z'
 promptBase: 'Crear un post técnico sobre el lanzamiento de Workspace Agents en ChatGPT por parte de OpenAI, detallando sus capacidades autónomas y enfoque en equipos.'
-humanReviewed: true
+humanReviewed: false
+confidenceLevel: 'Media'
+correctionNote: 'El 25 de diciembre de 2026 se corrige que los GPT personalizados siguieran siendo una alternativa vigente (su retirada general era el 11 de diciembre) y se retiran detalles sobre aislamiento y registros que el anuncio de OpenAI no respalda.'
 heroImage: '../../assets/post/openai-workspace-agents-dashboard.png'
 ---
 *Captura de pantalla de [OpenAI](https://openai.com).*
 
 
-OpenAI ha dado hoy el paso definitivo para transformar ChatGPT de un asistente reactivo en un sistema operativo de agentes con el lanzamiento de **Workspace Agents**. Esta nueva arquitectura, disponible inicialmente como Research Preview para planes corporativos y educativos, permite la creación de entidades de IA que no solo responden a prompts, sino que ejecutan flujos de trabajo multi-etapa de forma autónoma y persistente. Para entender la base técnica de lo que hace posible este tipo de sistemas, conviene revisar primero [qué son los agentes de IA y qué los diferencia de un chatbot convencional](/que-son-los-agentes-de-ia/).
+OpenAI presentó el 22 de abril de 2026 los **Workspace Agents**, agentes de ChatGPT que un equipo puede compartir y que ejecutan tareas de varios pasos en segundo plano. Se lanzaron como vista previa para planes de empresa y educación. Para entender la base técnica de lo que hace posible este tipo de sistemas, conviene revisar primero [qué son los agentes de IA y qué los diferencia de un chatbot convencional](/que-son-los-agentes-de-ia/).
 
-A diferencia de los Custom GPTs lanzados en años anteriores —que siguen siendo útiles para casos más simples y que puedes aprender a configurar en la [guía práctica sobre cómo personalizar un GPT con documentos](/tutoriales/personalizar-gpt-documentos-md-maestro/)—, los Workspace Agents están diseñados para la colaboración en equipo y la integración profunda con la infraestructura digital de las empresas.
+**Actualización del 25 de diciembre de 2026.** OpenAI fijó para el 11 de diciembre la [retirada general de los GPT personalizados](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq), con prórroga hasta el 28 de febrero de 2027 para algunos espacios de empresa. La vía de migración que propone son los plugins. Las comparaciones con los GPT que siguen describen la situación de abril.
+
+A diferencia de los GPT personalizados, los Workspace Agents están diseñados para la colaboración en equipo y la integración profunda con la infraestructura digital de las empresas.
 
 ## Autonomía y persistencia: más allá de la sesión de chat
 
@@ -33,10 +38,9 @@ Esto cambia el modelo de uso: en lugar de que cada persona configure su propio G
 
 Para facilitar este despliegue en entornos corporativos, se han introducido controles administrativos granulares:
 
-- **Harnesses nativos:** Infraestructura optimizada para la ejecución segura de código dentro del entorno de OpenAI.
-- **Sandboxing de herramientas:** Aislamiento total de las funciones del agente para evitar fugas de datos entre proyectos o usuarios.
-- **Logs de auditoría:** Registro completo de cada paso lógico y acción ejecutada por el agente, con trazabilidad para cumplimiento normativo.
-- **Control de permisos granular:** Los administradores pueden definir qué herramientas tiene acceso cada agente, qué datos puede leer y escribir, y quién en el equipo puede modificar su configuración.
+- **Permisos por grupo:** los administradores deciden qué herramientas y acciones puede usar cada grupo, y quién puede crear, usar o compartir agentes.
+- **Seguimiento:** la API de cumplimiento muestra la configuración, los cambios y las ejecuciones de cada agente.
+- **Suspensión:** un administrador puede detener un agente.
 
 ## ¿Qué puede hacer un Workspace Agent en la práctica?
 
@@ -52,9 +56,7 @@ La diferencia entre leer la descripción de producto de una herramienta y entend
 
 ## La diferencia con los Custom GPTs
 
-Los Custom GPTs siguen siendo útiles. Para casos donde necesitas un asistente con instrucciones específicas y documentos de referencia que no requiere autonomía real, un GPT personalizado es más rápido de configurar y suficiente para el caso de uso.
-
-Los Workspace Agents son otra categoría:
+Esta era la diferencia en el lanzamiento. Quien aún tenga un GPT por trasladar puede ver [cómo convertirlo en una Skill](/tutoriales/convertir-gpt-personalizado-en-skill/).
 
 | Aspecto | Custom GPT | Workspace Agent |
 |---|---|---|
@@ -62,9 +64,7 @@ Los Workspace Agents son otra categoría:
 | Autonomía | Reactiva — espera tu siguiente mensaje | Proactiva — ejecuta en segundo plano |
 | Colaboración | Un usuario por conversación | Compartido entre equipos |
 | Herramientas | Limitadas a las capacidades del GPT | APIs externas, scripts, bases de datos |
-| Auditoría | Sin logs de administración | Logs completos por acción |
-
-La elección entre uno y otro depende de si necesitas que el sistema espere instrucciones o que trabaje sin que estés mirando.
+| Seguimiento | No comparado en el anuncio | Configuración y ejecuciones visibles en la API de cumplimiento |
 
 ## El fin del prompt individual como interfaz principal
 
@@ -72,7 +72,7 @@ Este lanzamiento marca un punto de inflexión en la estrategia de OpenAI para 20
 
 Este cambio tiene implicaciones para cómo se diseñan los flujos de trabajo. En un sistema reactivo, el trabajo avanza solo cuando alguien escribe un mensaje. En un sistema con agentes proactivos, el trabajo puede avanzar en paralelo, en segundo plano, sin que ningún humano esté activo en ese momento. La velocidad de ejecución ya no está limitada por la disponibilidad de las personas.
 
-Desde su lanzamiento, las organizaciones con planes Business, Enterprise y Education pueden acceder a una prueba antes de que se implemente un modelo de facturación basado en créditos por ejecución de tareas complejas.
+Los agentes fueron gratuitos hasta el 6 de mayo de 2026. Desde entonces se cobran en créditos, según los tokens que consumen. OpenAI [calcula](https://help.openai.com/en/articles/11481834-chatgpt-rate-card) entre 5 y 25 créditos para una ejecución típica con GPT-5.6, y salen de la misma bolsa que ChatGPT y Codex.
 
 ## ¿Qué hay que tener presente antes de adoptarlo?
 
@@ -80,7 +80,7 @@ La autonomía tiene un coste: la supervisión requiere diseño deliberado. Un ag
 
 Antes de desplegar Workspace Agents en flujos de trabajo críticos, conviene definir tres cosas con claridad: qué decisiones puede tomar el agente sin aprobación, en qué puntos del flujo se requiere revisión humana antes de continuar, y qué hace el agente cuando encuentra un caso que no sabe manejar.
 
-Los logs de auditoría son útiles para investigar errores después de que ocurren. Los puntos de aprobación son lo que los previene. Ambos son necesarios.
+Los registros son útiles para investigar errores después de que ocurren. Los puntos de aprobación son lo que los previene. Ambos son necesarios.
 
 ## Workspace Agents en el contexto del ecosistema de agentes de IA
 
@@ -92,3 +92,5 @@ Para los equipos que están evaluando qué sistema adoptar, la pregunta no es cu
 
 Sources:
 - [Introducing workspace agents in ChatGPT — OpenAI](https://openai.com/index/introducing-workspace-agents-in-chatgpt/)
+- [Tarifas en créditos de ChatGPT — OpenAI](https://help.openai.com/en/articles/11481834-chatgpt-rate-card)
+- [Retirada y migración de los GPT personalizados — OpenAI](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)

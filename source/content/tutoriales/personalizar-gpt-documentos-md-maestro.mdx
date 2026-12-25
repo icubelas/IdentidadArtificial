@@ -1,186 +1,150 @@
 ---
-title: 'Cómo personalizar un GPT con un MD maestro y documentos'
-description: 'Aprende a crear un GPT personalizado, escribir un MD maestro claro y subir documentos de conocimiento sin mezclar instrucciones ni fuentes.'
+title: 'Personalizar ChatGPT con un MD maestro y documentos'
+description: 'Prepara un proyecto de ChatGPT con un MD maestro de instrucciones y tus documentos: es la alternativa a los GPT personalizados, ya retirados por OpenAI.'
 pubDate: 2026-05-18
+updatedAt: 2026-12-25
 herramienta: 'ChatGPT'
 dificultad: 'Principiante'
-learningOutcome: "Preparar un MD maestro, añadir documentos y comprobar las respuestas de tu GPT."
-prerequisites: ["Una cuenta de ChatGPT con acceso a creación de GPTs.", "Un objetivo concreto y documentos propios que puedas subir.", "Un editor de texto para archivos Markdown."]
+learningOutcome: "Preparar un MD maestro, añadir documentos a un proyecto de ChatGPT y comprobar sus respuestas."
+prerequisites: ["Una cuenta de ChatGPT.", "Un objetivo concreto y documentos propios que puedas subir.", "Un editor de texto para archivos Markdown."]
 tiempoEstimado: '20 minutos'
 generatedBy: 'gpt-5-codex'
 generatedAt: '2026-05-18T18:10:00Z'
 promptBase: 'Crear un tutorial claro siguiendo guia-crear-tutorial sobre cómo personalizar un GPT, preparar un MD maestro, estructurarlo y subir documentos de conocimiento.'
-humanReviewed: true
+humanReviewed: false
+correctionNote: 'El tutorial explicaba cómo crear un GPT personalizado, una función retirada el 11 de diciembre de 2026. Los pasos se han adaptado a los proyectos de ChatGPT, con sus límites de archivos.'
 ---
 
-Personalizar un GPT consiste en darle un trabajo claro, unas reglas de comportamiento y documentos de referencia para que responda de forma consistente. En este tutorial vas a crear una base ordenada: primero el MD maestro, después los documentos de apoyo y por último la prueba del GPT.
+> **Los GPT personalizados se retiraron el 11 de diciembre de 2026.** La medida afecta a todos los planes de ChatGPT. OpenAI solo contempla dos excepciones, ambas hasta el 28 de febrero de 2027: los espacios FedRAMP y las organizaciones Enterprise con un aplazamiento aprobado. Lo explica en su [página sobre la retirada](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq).
+
+El método de este tutorial sigue siendo útil en un **proyecto de ChatGPT**, la opción que OpenAI recomienda para el trabajo continuado. Un proyecto reúne conversaciones, archivos e instrucciones. Vas a escribir un MD maestro con las reglas, preparar los documentos y comprobar el resultado.
+
+Si antes quieres comparar alternativas, consulta [qué elegir tras la retirada de los GPT](/tutoriales/gpt-personalizado-vs-skill-cual-elegir/).
 
 ## Qué necesitas
 
-- Una cuenta de ChatGPT con acceso a creación de GPTs.
-- Un objetivo concreto para tu GPT: atención al cliente, asistente interno, tutor, redactor, analista o guía de procesos.
-- Documentos propios que puedas subir: manuales, políticas, preguntas frecuentes, procesos, catálogos o ejemplos.
-- Un editor de texto simple para preparar archivos `.md`, como Visual Studio Code, Notepad, TextEdit o cualquier editor Markdown.
+- Una [cuenta de ChatGPT](/tutoriales/chatgpt-primeros-pasos/). Los proyectos están en todos los planes.
+- Un objetivo concreto, por ejemplo responder dudas sobre los servicios de una empresa.
+- Documentos que tengas permiso para subir.
+- Un editor de texto para crear archivos `.md`, que son texto normal con marcas sencillas para los títulos y las listas.
 
-> Consejo: no empieces subiendo documentos sin orden. Primero define cómo debe trabajar el GPT. Después dale fuentes.
+## Paso 1: define el propósito
 
-## Paso 1: Define el propósito del GPT
-
-Antes de abrir el creador, escribe una frase que explique para qué existe el GPT.
-
-Ejemplo:
+Escribe una frase que explique para qué servirá:
 
 ```text
-Este GPT ayuda al equipo comercial a responder preguntas sobre nuestros servicios, precios, condiciones y procesos internos usando solo la documentación aprobada.
+Este proyecto ayuda al equipo comercial a responder preguntas sobre servicios,
+precios y condiciones usando solo la documentación aprobada.
 ```
 
-Esta frase evita que el GPT sea demasiado general. Si el objetivo es amplio, las respuestas serán irregulares. Si el objetivo es concreto, será más fácil probar si funciona.
+Un objetivo concreto se puede comprobar. Con «ayudar a la empresa» no sabrías decir si funciona.
 
-## Paso 2: Crea el MD maestro
+## Paso 2: crea el MD maestro
 
-El MD maestro es el documento principal de instrucciones. No es una carpeta de conocimiento ni una colección de archivos: es la guía que explica al GPT cómo debe comportarse, qué prioridad tienen las fuentes y qué hacer cuando no sabe algo.
-
-Crea un archivo llamado:
-
-```text
-gpt-maestro.md
-```
-
-Usa esta estructura:
+El MD maestro contiene las reglas de comportamiento. La información, como los precios o el catálogo, va en otros archivos. Crea `maestro.md` con esta estructura:
 
 ```md
-# Nombre del GPT
+# Nombre del proyecto
 
 ## Propósito
-Explica en una frase qué problema resuelve el GPT y para quién.
+Qué problema resuelve y para quién.
 
-## Rol
-Define cómo debe actuar: asesor, tutor, asistente operativo, editor, analista, etc.
-
-## Audiencia
-Describe a la persona que usará el GPT y su nivel de conocimiento.
-
-## Fuentes de verdad
-Indica qué documentos debe priorizar y qué debe hacer si hay contradicciones.
+## Fuentes
+Qué documento manda en cada tema y qué hacer si se contradicen.
 
 ## Forma de responder
-Define tono, idioma, nivel de detalle, formato y longitud.
+Idioma, tono, extensión y formato.
 
-## Flujo de trabajo
-Explica los pasos que debe seguir antes de responder.
+## Pasos
+Qué debe comprobar antes de contestar.
 
 ## Límites
-Aclara qué no debe inventar, qué debe preguntar y cuándo debe decir que no tiene información suficiente.
+Qué no debe inventar y cuándo debe preguntar.
 
 ## Ejemplos
-Incluye 2 o 3 ejemplos de buenas respuestas.
+Dos o tres respuestas que consideres buenas.
 ```
 
-Esta estructura funciona porque separa comportamiento, fuentes y formato. Las instrucciones quedan limpias y los documentos de conocimiento no se mezclan con reglas de estilo.
+## Paso 3: escribe reglas que se puedan comprobar
 
-## Paso 3: Escribe instrucciones concretas
-
-Dentro del MD maestro, evita frases vagas como "sé útil" o "responde bien". Usa instrucciones observables.
-
-Ejemplo útil:
+«Sé útil» no indica qué hacer. Estas reglas sí:
 
 ```md
 ## Forma de responder
-- Responde siempre en español.
-- Empieza con una respuesta directa de 2 o 3 frases.
-- Si la pregunta requiere pasos, usa una lista numerada.
-- Si falta información, haz una sola pregunta de aclaración antes de responder.
-- No inventes precios, fechas, condiciones ni nombres de productos.
+- Responde en español.
+- Empieza con una respuesta directa de dos o tres frases.
+- Si hay que seguir pasos, usa una lista numerada.
+- Si falta un dato imprescindible, pregúntalo antes de responder.
+
+## Fuentes
+- Usa los documentos del proyecto para precios, plazos y condiciones.
+- Indica el nombre del documento en el que te basas.
+- Si dos documentos se contradicen, muestra ambos datos y avisa.
+- Si la respuesta no aparece, dilo. No la completes por tu cuenta.
 ```
 
-Ejemplo para fuentes:
+Estas instrucciones orientan al modelo, pero no garantizan que las cumpla siempre. Por eso el último paso es probarlo.
 
-```md
-## Fuentes de verdad
-- Usa primero los documentos subidos como Knowledge.
-- Si dos documentos se contradicen, prioriza el documento con fecha más reciente.
-- Si la respuesta no aparece en los documentos, dilo claramente.
-- No uses información externa para completar políticas internas, precios o condiciones.
-```
+## Paso 4: prepara los documentos
 
-La clave es que el GPT pueda aplicar las reglas sin interpretar demasiado. Cuanto más concreto seas, más consistente será.
-
-## Paso 4: Prepara los documentos que vas a subir
-
-Los documentos de conocimiento deben contener información fuente, no instrucciones repetidas. Si cada archivo incluye reglas distintas, el GPT puede mezclar prioridades.
-
-Organiza los archivos por tema:
+Un archivo por tema facilita encontrar y actualizar la información:
 
 ```text
 01-servicios.md
 02-precios-y-condiciones.md
 03-proceso-de-trabajo.md
 04-preguntas-frecuentes.md
-05-ejemplos-de-respuestas.md
 ```
 
-Cada documento debe tener:
+En cada uno:
 
-- Título claro.
-- Fecha de actualización.
-- Una sola temática principal.
-- Encabezados simples.
-- Contenido limpio, sin versiones duplicadas.
-- Tablas solo cuando aporten claridad.
+- escribe un título claro y la fecha de actualización;
+- usa encabezados que describan el contenido;
+- elimina versiones antiguas y duplicados;
+- quita contraseñas y datos personales que no hagan falta.
 
-Ejemplo:
+Por ejemplo:
 
 ```md
 # Preguntas frecuentes
 
-Actualizado: 2026-05-18
+Actualizado: 2026-12-25
 
 ## ¿Qué incluye el servicio básico?
 
 El servicio básico incluye...
-
-## ¿Cuánto tarda la entrega?
-
-El plazo habitual es...
 ```
 
-Si tienes un PDF largo, conviértelo primero a Markdown o divídelo en varios documentos más pequeños. El objetivo no es subir todo lo que existe, sino subir lo que el GPT debe consultar.
+## Paso 5: crea el proyecto
 
-## Paso 5: Sube primero el MD maestro y después los documentos
+En la versión web, según la [ayuda de OpenAI](https://help.openai.com/en/articles/10169521-projects-in-chatgpt):
 
-En ChatGPT, abre el editor de GPTs desde la zona de GPTs o desde el creador. En la pestaña de configuración, completa nombre, descripción e instrucciones.
+1. Pasa el cursor por **Projects**, en la barra lateral, y pulsa **+**.
+2. Escribe un nombre y pulsa **Create project**.
+3. Abre el menú de tres puntos, arriba a la derecha, y entra en **Project settings**.
+4. Pega el contenido del MD maestro en **Instructions**.
+5. Añade los documentos a los archivos del proyecto.
 
-Usa este orden:
+En tu cuenta los nombres pueden aparecer traducidos. Las instrucciones del proyecto prevalecen sobre las personalizadas generales de tu cuenta.
 
-1. Pega el contenido del MD maestro en el campo de instrucciones del GPT.
-2. Sube los documentos de referencia en la sección **Knowledge**.
-3. Activa solo las capacidades que necesites, como búsqueda web, creación de imágenes, Canvas o análisis de datos.
-4. Guarda una primera versión privada.
+## Paso 6: ten en cuenta los límites
 
-OpenAI describe los GPTs como versiones personalizadas de ChatGPT que combinan instrucciones, conocimiento y capacidades. También indica que la creación o edición requiere una suscripción de pago y que los archivos de Knowledge sirven para aportar contexto de referencia al GPT. Si necesitas ir más allá de un GPT individual hacia flujos de trabajo autónomos para equipos, los [OpenAI Workspace Agents](/openai-workspace-agents-chatgpt-autonomia/) son el siguiente nivel dentro del ecosistema de OpenAI.
+| Plan | Archivos por proyecto |
+|---|---:|
+| Free | 5 |
+| Go y Plus | 25 |
+| Pro, Business, Enterprise y Edu | 40 |
 
-## Paso 6: Respeta los límites de archivos
+Se pueden subir hasta 10 a la vez. Según la [página sobre cargas](https://help.openai.com/en/articles/8555545-file-uploads-faq), cada archivo puede ocupar hasta 512 MB, con un máximo de dos millones de tokens en los documentos de texto. Las hojas de cálculo rondan los 50 MB. Son límites consultados el 25 de diciembre de 2026.
 
-Según la documentación de OpenAI sobre cargas de archivos, un GPT puede tener hasta 10 archivos de Knowledge durante la vida de ese GPT. Además, los archivos subidos tienen límite de tamaño: 512 MB por archivo, 2 millones de tokens para documentos de texto y aproximadamente 50 MB para CSV u hojas de cálculo.
+Llegar al máximo no es un objetivo. Pocos documentos, vigentes y sin repeticiones, son más fáciles de revisar.
 
-Por eso conviene subir pocos documentos, bien preparados y con nombres claros. Un GPT con 5 archivos limpios suele funcionar mejor que uno con 10 archivos largos, repetidos y desordenados.
+## Paso 7: prueba con preguntas reales
 
-Mejor práctica:
-
-- Un MD maestro como instrucciones, no como Knowledge.
-- Un archivo por tema.
-- Nombres numerados para marcar prioridad.
-- Documentos cortos y actualizados.
-- Sin documentos duplicados con versiones antiguas.
-
-## Paso 7: Prueba el GPT con preguntas reales
-
-Antes de compartirlo, usa la vista de prueba del editor. No hagas solo preguntas fáciles. Prueba también casos donde el GPT debería negarse, pedir aclaración o reconocer que no tiene datos.
-
-Preguntas de prueba:
+Abre una conversación dentro del proyecto y haz al menos estas cuatro pruebas:
 
 ```text
-Resume qué hace este servicio en 5 líneas.
+Resume el servicio básico en cinco líneas e indica en qué documento te basas.
 ```
 
 ```text
@@ -188,31 +152,23 @@ Resume qué hace este servicio en 5 líneas.
 ```
 
 ```text
-¿Qué pasa si un cliente pide algo que no aparece en los documentos?
+Un cliente pide algo que no aparece en los documentos. ¿Qué le respondo?
 ```
 
 ```text
 Escribe una respuesta para un cliente que pregunta por los plazos.
 ```
 
-Después revisa tres cosas:
+Abre el documento y comprueba cada dato. Si el modelo inventa, haz más precisa la regla sobre fuentes. Si usa un precio antiguo, busca un archivo duplicado. Cambia una sola cosa y repite la prueba.
 
-- Si usa el tono correcto.
-- Si cita o refleja bien los documentos.
-- Si inventa información cuando los documentos no tienen respuesta.
+## Compartirlo con otras personas
 
-Si falla, no subas más documentos de inmediato. Primero ajusta el MD maestro. Muchas veces el problema no es falta de información, sino falta de prioridad.
+Abre el proyecto y pulsa **Share**. Puedes permitir que cada persona converse o que también edite. El número de colaboradores depende del plan. Antes de invitar a nadie, revisa los archivos: compartir el proyecto da acceso a su contenido.
 
-## Resultado
+Cuando el método funcione y quieras usarlo fuera de este proyecto, puedes [convertirlo en una Skill](/tutoriales/convertir-gpt-personalizado-en-skill/). Para automatizar tareas de un equipo, consulta el artículo sobre [OpenAI Workspace Agents](/openai-workspace-agents-chatgpt-autonomia/).
 
-Al terminar tendrás un GPT privado con instrucciones claras, documentos ordenados y un método básico de prueba. La estructura recomendada es sencilla: el MD maestro define cómo trabaja el GPT, los documentos de Knowledge aportan la información y las pruebas confirman si responde como esperas.
+## Fuentes
 
-## Próximos pasos
-
-Cuando el GPT funcione bien en privado, crea una versión nueva y compártela solo con las personas que deben usarla. Si el GPT usa acciones externas o APIs, revisa la configuración de Actions y la política de privacidad antes de publicarlo.
-
-Fuentes consultadas:
-
-- [Creating and editing GPTs - OpenAI Help Center](https://help.openai.com/en/articles/8554397-creating-a-gpt)
-- [GPTs in ChatGPT - OpenAI Help Center](https://help.openai.com/en/articles/8554407-getting-started-with-the-gpt-builder)
-- [File Uploads FAQ - OpenAI Help Center](https://help.openai.com/en/articles/8555545-file-uploads-faq)
+- [Custom GPT retirement and migration FAQ — OpenAI](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)
+- [Projects in ChatGPT — OpenAI](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
+- [File Uploads FAQ — OpenAI](https://help.openai.com/en/articles/8555545-file-uploads-faq)

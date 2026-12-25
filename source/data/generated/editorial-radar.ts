@@ -4,7 +4,7 @@ export const EDITORIAL_RADAR = {
   "signals": [
     {
       "label": "Cobertura actual",
-      "value": "44 artículos publicados"
+      "value": "34 artículos publicados"
     },
     {
       "label": "Categorías activas",
@@ -12,7 +12,7 @@ export const EDITORIAL_RADAR = {
     },
     {
       "label": "Etiquetas únicas",
-      "value": "114"
+      "value": "101"
     },
     {
       "label": "Modo de generación",
@@ -33,11 +33,7 @@ export const EDITORIAL_RADAR = {
       "relatedPosts": [
         {
           "slug": "gpt-5-5-novedades-benchmarks-inteligencia-agentica",
-          "title": "GPT-5.5: inteligencia agéntica y el fin del prompting"
-        },
-        {
-          "slug": "rumores-gpt-5-6-comparativa-fable-5",
-          "title": "GPT-5.6: los rumores y por qué no superarían a Claude Fable 5"
+          "title": "GPT-5.5: benchmarks, novedades y capacidades de agente"
         }
       ]
     },
@@ -58,7 +54,7 @@ export const EDITORIAL_RADAR = {
         },
         {
           "slug": "claude-fable-5-mythos-5-lanzamiento",
-          "title": "Claude Fable 5 y Mythos 5: el salto de Anthropic a frontera"
+          "title": "Claude Fable 5 y Mythos 5: qué lanzó Anthropic"
         }
       ]
     },
@@ -78,8 +74,8 @@ export const EDITORIAL_RADAR = {
           "title": "Agentes de IA autónomos en 2026: arquitectura, madurez y límites actuales"
         },
         {
-          "slug": "anthropic-mythos-ciberseguridad-sandbox",
-          "title": "Anthropic Mythos: IA y ciberseguridad"
+          "slug": "claude-fable-5-mythos-5-lanzamiento",
+          "title": "Claude Fable 5 y Mythos 5: qué lanzó Anthropic"
         }
       ]
     },
@@ -121,7 +117,7 @@ export const EDITORIAL_RADAR = {
         },
         {
           "slug": "claude-fable-5-mythos-5-lanzamiento",
-          "title": "Claude Fable 5 y Mythos 5: el salto de Anthropic a frontera"
+          "title": "Claude Fable 5 y Mythos 5: qué lanzó Anthropic"
         }
       ]
     }

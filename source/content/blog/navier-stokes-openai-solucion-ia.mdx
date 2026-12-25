@@ -1,96 +1,119 @@
 ---
-title: 'Navier-Stokes: OpenAI afirma haber resuelto un problema del milenio con IA'
-description: 'OpenAI publica una prueba y una formalización Lean sobre Navier-Stokes. Explicamos qué afirma, qué demuestra y qué falta por validar.'
+title: 'Navier-Stokes y la IA de OpenAI: qué se ha demostrado y qué dicen los matemáticos'
+seoTitle: 'Navier-Stokes y OpenAI: qué dicen los matemáticos'
+description: 'OpenAI publicó en septiembre una prueba sobre Navier-Stokes. Qué demuestra, qué objeciones ha recibido y por qué el Instituto Clay aún no da el premio.'
 pubDate: 2026-09-09
+updatedAt: 2026-12-25
 category: 'Inteligencia Artificial'
 tags: ['openai', 'navier-stokes', 'matematicas', 'agentes-ia', 'lean']
 generatedBy: 'gpt-5.6-sol'
 generatedAt: '2026-09-09T10:00:00Z'
 promptBase: 'Crear un post técnico y accesible en español sobre la publicación de OpenAI acerca del problema de Navier-Stokes, distinguiendo la afirmación de la empresa, el contenido de la prueba, la formalización Lean y la validación independiente pendiente.'
-humanReviewed: true
+humanReviewed: false
 heroImage: '../../assets/post/navier-stokes-openai-solucion-ia.png'
 sourceQuality: 'Alta'
 confidenceLevel: 'Media'
-reviewNotes: 'Revisión humana completada: se atribuyen a OpenAI las afirmaciones sobre la resolución y se explica que la comprobación formal y la revisión matemática independiente son procesos distintos.'
-claimsReviewed: ['OpenAI publicó el 8 de septiembre de 2026 una prueba de 166 páginas y un repositorio con formalización en Lean', 'La construcción afirmada usa un forzamiento externo suave y una velocidad que se hace no acotada en tiempo finito con energía cinética acotada', 'Las alternativas C y D de la formulación oficial de Clay permiten demostrar ruptura con datos iniciales y fuerza suaves', 'OpenAI indica que no reclamará el premio y la validación independiente del resultado sigue siendo necesaria']
+reviewNotes: 'La versión de septiembre tuvo revisión humana. La actualización del 25 de diciembre, que añade la recepción de los matemáticos e integra el artículo sobre el editorial de Communications Physics, está pendiente de revisión.'
+claimsReviewed: ['OpenAI publicó el 8 de septiembre de 2026 una prueba de 166 páginas y un repositorio con formalización en Lean', 'La construcción usa una fuerza externa suave: corresponde a las alternativas C y D del enunciado de Clay', 'El Instituto Clay dijo el 11 de septiembre que el problema aparentemente se ha resuelto, sin conceder el premio', 'Un preprint del 6 de octubre señala diferencias entre la prueba escrita y la versión en Lean, sin demostrar que la primera sea incorrecta']
 ---
 
 *Imagen generada con IA.*
 
-**OpenAI afirma haber encontrado una demostración de que las ecuaciones de Navier-Stokes pueden desarrollar una singularidad en tiempo finito en tres dimensiones.** La compañía ha publicado una prueba de 166 páginas y un repositorio con una formalización en Lean. Es una afirmación extraordinaria sobre uno de los Problemas del Milenio; por eso conviene leerla con dos ideas a la vez: el material técnico es público y concreto, pero la aceptación matemática independiente no se resuelve con un anuncio.
+**OpenAI presentó el 8 de septiembre una demostración de que las ecuaciones de Navier-Stokes pueden «romperse» en un tiempo finito, siempre que se aplique al fluido una fuerza externa muy concreta.** Más de tres meses después, varios especialistas la consideran probablemente correcta, aunque muy difícil de entender, y el Instituto Clay no ha concedido el premio del milenio. La versión del problema que más interesa a muchos matemáticos, sin esa fuerza, sigue abierta.
 
-El [problema de Navier-Stokes](https://openai.com/index/navier-stokes-solution/) pregunta, en una de sus formulaciones, si un fluido tridimensional inicialmente suave puede evolucionar hasta que su velocidad sea infinita en un tiempo finito. OpenAI sostiene haber demostrado que sí, bajo las condiciones de las alternativas C y D de Clay Mathematics Institute. La diferencia entre "OpenAI ha publicado una prueba" y "la comunidad ha validado definitivamente la prueba" no es un matiz retórico: es el centro de la noticia.
+## Dónde está el asunto en diciembre de 2026
 
-## El problema, sin convertirlo en una clase de física
+| Pregunta | Respuesta a 25 de diciembre |
+|---|---|
+| ¿Hay una prueba publicada? | Sí: un manuscrito de 166 páginas y código en Lean |
+| ¿Se ha encontrado un error que la invalide? | No consta en las fuentes consultadas |
+| ¿Está aceptada formalmente? | No. Clay mantiene un proceso deliberadamente lento |
+| ¿Resuelve el caso sin fuerza externa? | No |
+| ¿Se ha entregado el premio? | No, y OpenAI dice que no lo reclamará |
 
-Las ecuaciones de Navier-Stokes son el modelo matemático clásico para describir el movimiento de fluidos como el aire, el agua o la sangre. Combinan aceleración, presión y viscosidad: la viscosidad es el efecto que tiende a suavizar diferencias de velocidad dentro del fluido. Por eso aparecen en simulación aeronáutica, previsión meteorológica y dinámica de fluidos.
+## El problema, en pocas palabras
 
-La gran pregunta en tres dimensiones es si esa acción suavizadora basta siempre. Partiendo de condiciones suaves, ¿la solución permanece suave para todo tiempo, o puede concentrarse hasta que alguna velocidad crezca sin límite? A ese fallo se le llama **singularidad** o *blowup*. No significa que un fluido real vaya a moverse literalmente a velocidad infinita; significa que el modelo continuo deja de ofrecer una descripción suave del fenómeno.
+Las ecuaciones de Navier-Stokes describen el movimiento de líquidos y gases. Se usan en aeronáutica, meteorología o en el estudio del flujo sanguíneo. Una de sus piezas es la viscosidad, que tiende a suavizar las diferencias de velocidad dentro del fluido.
 
-El matemático Charles Fefferman formuló para Clay cuatro caminos aceptables: demostrar existencia y suavidad en el espacio o en el toro periódico, o construir un caso donde esa suavidad se rompa. Las alternativas **C** y **D** admiten una fuerza externa suave además del dato inicial suave. La propuesta de OpenAI entra precisamente por esa puerta: no afirma haber hallado una ruptura sin forzamiento externo.
+La gran pregunta en tres dimensiones es si ese efecto basta siempre. Si el fluido parte de condiciones suaves, ¿seguirá comportándose de forma suave, o su velocidad puede crecer sin límite en algún punto? A ese fallo se le llama **singularidad** o *blowup*. No significa que el agua real vaya a moverse a velocidad infinita, sino que el modelo deja de ofrecer una descripción válida.
 
-Ese alcance importa mucho. En la conversación pública es fácil resumir el anuncio como "la IA resuelve Navier-Stokes". La formulación más fiel es esta: **OpenAI presenta una construcción que, si supera la revisión, establecería las alternativas C y D del enunciado oficial de Clay.**
+El [enunciado oficial](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf), escrito por Charles Fefferman, admite cuatro respuestas. Dos de ellas, las alternativas **C** y **D**, permiten añadir una fuerza externa suave. Por ahí entra la propuesta de OpenAI.
 
-## Qué afirma demostrar OpenAI
+## Qué afirma la prueba
 
-La prueba titulada *Finite Time Blowup for Navier-Stokes* parte de un fluido tridimensional incompresible, con viscosidad positiva, que comienza en reposo. Construye una fuerza externa suave, compacta en espacio y tiempo, y una solución cuya velocidad se vuelve no acotada cuando se aproxima un instante finito.
+El [manuscrito](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf) parte de un fluido en reposo, con viscosidad, y construye una fuerza externa suave que lo empuja hasta que su velocidad deja de estar acotada en un tiempo finito. La energía cinética, en cambio, se mantiene limitada.
 
-Al mismo tiempo, la energía cinética se mantiene acotada. Esta combinación es importante: no sirve introducir por la puerta de atrás una fuerza infinita o una fuente singular que explique trivialmente el colapso. El trabajo debe hacer compatibles el aumento de velocidad, la viscosidad y una fuerza externa que siga siendo suave.
+La imagen intuitiva es un remolino que gira, se estira y se estrecha hacia su eje. Cuanto más pequeño es su centro, más rápido se mueve. La dificultad está en que términos enormes se compensen con precisión para que la fuerza siga siendo suave.
 
-La imagen intuitiva de OpenAI es un vórtice que gira, se estrecha hacia su eje y se estira. Su región central se vuelve cada vez más pequeña mientras la velocidad característica crece. Una configuración de pulsos oscilatorios aporta el transporte de momento necesario para cancelar los términos singulares que, de otro modo, aparecerían en la fuerza residual.
+[OpenAI](https://openai.com/index/navier-stokes-solution/) dice que el resultado «resuelve» el problema del milenio. La formulación más precisa es que, si se acepta, establece las alternativas C y D. No demuestra que haya singularidades sin fuerza externa ni que los fluidos cotidianos vayan a explotar.
 
-No hace falta aceptar el detalle técnico para ver dónde está la dificultad. Las ecuaciones incluyen aceleración, presión, transporte no lineal y difusión viscosa. La construcción necesita que términos enormes se compensen con precisión, de modo que el residuo que interpreta la fuerza externa siga siendo suave. Ese es el mecanismo matemático que una revisión especializada tendrá que examinar línea a línea.
+## Cómo dice OpenAI que la obtuvo
 
-### Qué no afirma el resultado
+Según la empresa, un modelo interno «significativamente más capaz» que GPT-6 Astra trabajó con unos 10.000 [agentes](/que-son-los-agentes-de-ia/) a la vez. Llegaron a la solución el 5 de septiembre, unas 88 horas después de empezar, y la comprobación en Lean llevó otras 17 horas. El esfuerzo consumió unos 2,7 millones de mensajes y 130.000 millones de tokens de salida.
 
-La construcción no dice que todos los fluidos físicos vayan a explotar ni ofrece una predicción práctica para el tiempo. Tampoco elimina de golpe la utilidad de Navier-Stokes en ingeniería: los modelos se usan dentro de rangos y condiciones concretas, y una singularidad construida matemáticamente no equivale a un escenario habitual en una tubería, un ala o una nube.
+Son datos que aporta OpenAI. Uno de sus investigadores, Noam Brown, atribuyó después [menos del 10 % del éxito](https://the-decoder.com/mathematicians-say-openai-doesnt-understand-its-own-navier-stokes-proof/) a la coordinación entre agentes y dio el resto del mérito al modelo.
 
-Además, no es una demostración de que la solución no forzada con datos suaves se rompa. El forzamiento externo es parte explícita del problema resuelto. Es una diferencia técnica, pero fundamental para no atribuir al anuncio una tesis más fuerte de la que presenta.
+## Cómo la han recibido los matemáticos
 
-## Una prueba en papel y una formalización en Lean no son lo mismo
+### Probablemente correcta, difícil de leer
 
-OpenAI ha compartido dos artefactos. El primero es el [manuscrito de 166 páginas](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf), que expone la construcción analítica y sus estimaciones. El segundo es un [repositorio público](https://github.com/openai/NavierStokesAndEuler) con certificados en Lean 4 para los resultados de Navier-Stokes y Euler.
+Javier Gómez-Serrano, de la Universidad de Brown, [explicó a NPR](https://www.kuow.org/npr-news/2026-09-22/ai-solved-one-of-maths-hardest-problems-humanity-learned-nothing-so-far) en septiembre que la comunidad parecía de acuerdo en que es correcta, porque el código de Lean compila. También dijo que el artículo «no está escrito para humanos». James Maynard, de Oxford, señaló que hasta entonces había sido muy difícil extraer de él alguna comprensión.
 
-Lean es un asistente de demostración: permite expresar definiciones, hipótesis y pasos lógicos en un lenguaje que un verificador puede comprobar de forma mecánica. El repositorio declara formalizaciones de las alternativas C y D y documenta cómo construirlas con `lake build`.
+### Resuelve el enunciado, no la pregunta principal
 
-Esto es valioso por una razón muy concreta. Una formalización reduce una clase de errores: si las definiciones y los teoremas codificados son correctos, Lean revisa que cada paso se siga de las reglas y dependencias disponibles. En una demostración larga, esa trazabilidad puede ser una ayuda muy potente.
+Luis Silvestre, de la Universidad de Chicago, lo resumió así en [*Scientific American*](https://www.scientificamerican.com/article/did-openai-solve-the-wrong-navier-stokes-problem/): el problema de Clay está zanjado, pero el principal de las ecuaciones de Navier-Stokes no. La misma revista informó de un trabajo de tres matemáticos según el cual el método no puede funcionar sin la fuerza externa.
 
-Pero una formalización no sustituye toda la revisión científica. Hay que revisar que lo formalizado expresa exactamente el resultado anunciado, que las traducciones de las ideas analíticas a las definiciones formales son fieles y que no hay hipótesis ocultas o errores de modelado. También hay que inspeccionar la prueba matemática legible que justifica las estimaciones y decisiones de la construcción.
+No todos restan valor a ese caso. Diego Córdoba recordó que los fluidos reales casi siempre están sometidos a alguna fuerza, así que incluirla tiene sentido.
 
-La diferencia se parece a verificar que un programa cumple su especificación frente a decidir si esa especificación responde a la pregunta que se quería resolver. Ambas tareas son rigurosas; ninguna hace innecesaria a la otra.
+### La versión en Lean no coincide del todo con la escrita
 
-## Cómo dice OpenAI que llegó a la prueba
+El 6 de octubre, Alexander Bastounis, Fabian Circelli y Anders Hansen publicaron un [preprint](https://arxiv.org/abs/2610.08144) según el cual la prueba formalizada no se corresponde con la escrita. El [King's College de Londres](https://www.kcl.ac.uk/news/openais-navier-stokes-proof-called-into-question) precisa que hay varias discrepancias y que, en un ejemplo, el texto afirma algo más fuerte que lo comprobado por ordenador.
 
-Según el anuncio, OpenAI utilizó un sistema interno distinto y "significativamente más capaz" que GPT-6 Astra. Coordinó grupos de agentes con acceso a una copia en caché de internet y ejecución de código. El grupo que produjo la resolución de Navier-Stokes tuvo del orden de **10.000 agentes concurrentes**.
+El matiz es importante: el trabajo no tenía revisión por pares y sus autores no han demostrado que la prueba original sea incorrecta. Lo que cuestionan es que la comprobación en Lean baste para darla por buena.
 
-La empresa sitúa el inicio del esfuerzo el 1 de septiembre de 2026. Afirma que los agentes llegaron a la solución el 5 de septiembre, unas 88 horas después de lanzar los primeros grupos, y que la formalización y verificación en Lean mediante GPT-6 Astra requirió 17 horas adicionales. Para el problema de Navier-Stokes, reporta aproximadamente **2,7 millones de mensajes** y **130.000 millones de tokens de salida**.
+### No sigue el camino que se pensaba
 
-Estas cifras describen el proceso que OpenAI reporta; no son, por sí solas, una medida de verdad matemática. Sí muestran un cambio de escala en la forma de investigar: una red de agentes explora variantes, comparte resultados parciales y otro sistema consolida pistas antes de que humanos y herramientas formales puedan evaluarlas.
+Al principio se dijo, también por parte de OpenAI, que la prueba continuaba el programa de Diego Córdoba y Luis Martínez-Zoroa. Los expertos consultados por [*Scientific American* en octubre](https://www.yahoo.com/news/science/articles/openai-blockbuster-navier-stokes-proof-164200516.html) concluyeron que las similitudes son superficiales. Varios grupos trabajan en explicaciones más sencillas. En diciembre, Newton, Gibbon y Sreenivasan difundieron [una lectura física de la construcción](https://arxiv.org/abs/2612.09131) a partir de la dinámica clásica de remolinos.
 
-Para situar esta arquitectura, [qué son los agentes de IA](/que-son-los-agentes-de-ia/) explica el ciclo de planificación, uso de herramientas y retroalimentación. La diferencia aquí no es que un agente resuelva una ecuación aislada, sino el volumen de coordinación, cálculo y verificación que OpenAI dice haber concentrado en una campaña científica.
+## Qué dice el Instituto Clay
 
-## La validación independiente es la siguiente historia
+El 11 de septiembre, el instituto [comunicó](https://www.claymath.org/news/navier-stokes-announcement) que el problema «aparentemente se ha resuelto», pero que el proceso para evaluarlo y repartir el mérito es deliberadamente pausado.
 
-OpenAI dice expresamente que no pretende reclamar el premio del milenio. Esa prudencia es coherente con la escala del anuncio. Los [Problemas del Milenio de Clay](https://www.claymath.org/millennium-problems/) se crearon para reconocer soluciones de relevancia histórica y tienen reglas propias de evaluación; una publicación de la empresa no equivale a una adjudicación del instituto.
+Sus [reglas](https://www.claymath.org/millennium-problems/rules/) exigen publicar la solución en un medio que cumpla los requisitos, dejar pasar dos años y contar con la aceptación general de la comunidad matemática. Por tanto, no cabe esperar una decisión inmediata. La [página del problema](https://www.claymath.org/millennium/navier-stokes-equation/) lo muestra ahora como «activo».
 
-La pregunta inmediata para la comunidad no es si la IA "ha ganado" a las matemáticas, sino si la construcción resiste escrutinio independiente. Matemáticos especializados tendrán que comprobar las estimaciones, la regularidad de la fuerza, el paso al límite y la correspondencia entre el manuscrito, el código Lean y la formulación de Clay. El repositorio incluye también instrucciones para comprobación independiente con Comparator, una pieza adicional de infraestructura, no una conclusión por sí misma.
+## La disputa por la autoría
 
-El resultado merece atención incluso antes de que esa revisión termine porque permite examinar evidencia primaria: prueba, código formal y descripción del proceso. Pero merece lenguaje cuidadoso por el mismo motivo. El grado de confianza editorial aquí es **medio**: alta para que OpenAI publicó estos materiales y para el alcance que afirma; necesariamente provisional para que la demostración sea aceptada por la comunidad.
+Tristan Buckmaster, de la Universidad de Nueva York, y Levent Alpöge, empleado de Anthropic, habían obtenido poco antes un resultado cercano sobre las ecuaciones de Euler, que no tienen viscosidad. Buckmaster [acusó a OpenAI](https://scientificamerican.com/article/openai-claims-blockbuster-math-breakthrough-amid-swirl-of-controversy) de conocer sus avances y adoptar su método.
 
-## Por qué importa para la IA, aun si el veredicto tarda
+OpenAI lo niega. Reconoce la prioridad de ambos en el caso de Euler con fuerza externa y añadió el 10 de septiembre que, según su investigación interna, los mensajes de Buckmaster en Codex no pudieron influir en el sistema. No hay una resolución independiente. Camillo De Lellis, del Instituto de Estudios Avanzados, [dijo que no ve cómo aclarar los hechos](https://www.yahoo.com/news/science/articles/openai-blockbuster-navier-stokes-proof-164200516.html).
 
-Si la prueba se valida, sería un hito matemático y un caso potente de investigación asistida por IA. Si contiene fallos, seguirá siendo un experimento relevante sobre cómo publicar, formalizar y auditar resultados producidos con sistemas de agentes. En ambos casos, la lección no es que la investigación humana se vuelva prescindible, sino que la verificación pasa a ser todavía más importante.
+## Qué comprueba Lean y qué no
 
-La velocidad de los modelos no se mide solo por acertar una respuesta, sino por generar objetos que terceros puedan inspeccionar: código, pruebas, datos, trazas y formalizaciones. Es una distinción cercana a la que plantea [el análisis sobre razonamiento No-CoT](/gpt-6-astra-no-cot-razonamiento-un-forward-pass/): una capacidad aparente necesita una evaluación que delimite exactamente qué se ha medido y qué sigue siendo una pregunta abierta.
+Lean es un programa que verifica, paso a paso, que una conclusión se deduce de unas definiciones. El [repositorio de OpenAI](https://github.com/openai/NavierStokesAndEuler) incluye esa versión del resultado, y detecta muchos errores que una persona pasaría por alto.
 
-También plantea un reto de gobernanza. OpenAI vincula el anuncio a un modelo interno aún en entrenamiento y a sistemas de agentes masivos. El debate no termina en la potencia de cálculo: incluye quién puede reproducir los resultados, qué acceso recibe la comunidad y cómo se establecen estándares de revisión cuando el primer autor material es una infraestructura privada.
+Pero alguien tiene que revisar que lo escrito en Lean sea lo mismo que se anuncia. Es la diferencia entre comprobar que un programa cumple su especificación y decidir si la especificación responde a la pregunta. El preprint de octubre apunta justo a ese paso. Es un problema parecido al que tratamos con el [razonamiento No-CoT de GPT-6 Astra](/gpt-6-astra-no-cot-razonamiento-un-forward-pass/): hay que delimitar qué se ha medido.
 
-De momento, el hecho relevante es claro: OpenAI ha puesto sobre la mesa una prueba ambiciosa, una formalización y suficientes detalles para empezar a auditarla. El desenlace matemático no se decide en un titular, sino en ese proceso de comprobación.
+## Por qué los aviones siguen volando
+
+Un [editorial de Amin Doostmohammadi en *Communications Physics*](https://www.nature.com/articles/s42005-026-02930-y), publicado en octubre, se ocupa del significado físico. Las ecuaciones tratan el fluido como un medio continuo, sin seguir cada molécula. En la construcción de OpenAI, el centro del remolino se encoge hasta escalas en las que esa simplificación deja de ser válida.
+
+Por eso, una velocidad infinita en el modelo no predice nada sobre el agua real ni invalida su uso en ingeniería. El editorial plantea además que una prueba solo se integra en el conocimiento cuando otras personas la entienden, la explican y la reutilizan.
+
+## Qué cambia para la ciencia
+
+El episodio deja una situación poco habitual: un resultado cuya versión formal ha comprobado un ordenador y que los expertos todavía intentan comprender. A principios de octubre, OpenAI publicó [unos 400 resultados más](https://the-decoder.com/mathematicians-say-openai-doesnt-understand-its-own-navier-stokes-proof/), un ritmo que supera la capacidad de revisión de los especialistas.
+
+Quedan tres cosas por ver: si la prueba escrita supera una revisión completa, si aparece una explicación que permita aprender de ella y si alguien aborda el caso sin fuerza externa. Hasta entonces, «la IA ha resuelto Navier-Stokes» sigue siendo una simplificación.
 
 ## Fuentes
 
-- [On the Navier–Stokes Millennium Prize Problem — OpenAI](https://openai.com/index/navier-stokes-solution/)
-- [Finite Time Blowup for Navier–Stokes — OpenAI (PDF)](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf)
-- [NavierStokesAndEuler — OpenAI en GitHub](https://github.com/openai/NavierStokesAndEuler)
-- [Existence and Smoothness of the Navier–Stokes Equation — Clay Mathematics Institute (PDF)](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf)
-- [The Millennium Prize Problems — Clay Mathematics Institute](https://www.claymath.org/millennium-problems/)
+- [On the Navier–Stokes Millennium Prize Problem — OpenAI](https://openai.com/index/navier-stokes-solution/), [manuscrito (PDF)](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf) y [repositorio en GitHub](https://github.com/openai/NavierStokesAndEuler)
+- [Instituto Clay: comunicado del 11 de septiembre](https://www.claymath.org/news/navier-stokes-announcement), [reglas](https://www.claymath.org/millennium-problems/rules/) y [enunciado oficial (PDF)](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf)
+- [Did OpenAI solve the wrong Navier-Stokes problem? — Scientific American](https://www.scientificamerican.com/article/did-openai-solve-the-wrong-navier-stokes-problem/)
+- [OpenAI claims blockbuster math breakthrough — Scientific American](https://scientificamerican.com/article/openai-claims-blockbuster-math-breakthrough-amid-swirl-of-controversy)
+- [OpenAI's blockbuster Navier-Stokes proof isn't what we thought it was — Scientific American, en Yahoo News](https://www.yahoo.com/news/science/articles/openai-blockbuster-navier-stokes-proof-164200516.html)
+- [Navier-Stokes lost in translation — arXiv](https://arxiv.org/abs/2610.08144) y [nota del King's College de Londres](https://www.kcl.ac.uk/news/openais-navier-stokes-proof-called-into-question)
+- [AI solved one of math's hardest problems — NPR, en KUOW](https://www.kuow.org/npr-news/2026-09-22/ai-solved-one-of-maths-hardest-problems-humanity-learned-nothing-so-far)
+- [Mathematicians say OpenAI doesn't understand its own Navier-Stokes proof — The Decoder](https://the-decoder.com/mathematicians-say-openai-doesnt-understand-its-own-navier-stokes-proof/)
+- [Lectura desde la dinámica de remolinos — Newton, Gibbon y Sreenivasan, arXiv](https://arxiv.org/abs/2612.09131)
+- [The Navier-Stokes equations blow up, and planes still fly — Communications Physics](https://www.nature.com/articles/s42005-026-02930-y)

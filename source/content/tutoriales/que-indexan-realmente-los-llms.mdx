@@ -1,7 +1,9 @@
 ---
 title: "Qué indexan realmente los LLMs: ChatGPT, Claude, Perplexity y AI Overviews no funcionan igual"
-description: "Los LLMs no rastrean webs como Google. Aprende cómo ChatGPT, Perplexity, Claude y Google AI Overviews obtienen información y genera tu propio llms.txt con la herramienta interactiva."
+seoTitle: 'Qué indexan los LLM: ChatGPT, Claude, Perplexity y Google'
+description: "Qué rastreadores usan ChatGPT, Claude, Perplexity y Google, qué dicen los estudios sobre sus citas y cómo crear un archivo llms.txt para tu web."
 pubDate: 2026-06-02
+updatedAt: 2026-12-25
 herramienta: 'General'
 dificultad: 'Intermedio'
 learningOutcome: "Distinguir las fuentes de información de cada plataforma y preparar un archivo llms.txt."
@@ -12,125 +14,125 @@ generatedBy: claude-sonnet-4-6
 generatedAt: '2026-06-02T00:00:00Z'
 promptBase: "Tutorial comparativa visibilidad en ChatGPT, Claude, Perplexity y Google AI Overviews. Los LLMs no indexan como Google. Incluye generador llms.txt interactivo."
 humanReviewed: false
+correctionNote: 'La versión anterior atribuía a Ahrefs y SparkToro porcentajes que no procedían de sus estudios y decía que Claude no tenía un rastreador masivo. Se han corregido las fuentes y retirado las cifras y correlaciones sin respaldo.'
 ---
 
 
 import LlmsTxtGenerator from '../../components/LlmsTxtGenerator.astro'
 
-Un modelo de lenguaje no rastrea tu web. No hay crawler visitando tus páginas cada semana. El conocimiento que tiene ChatGPT, Claude o Perplexity sobre tu sitio viene de una fuente distinta para cada plataforma — y optimizar para una no garantiza visibilidad en las demás.
+Un modelo de lenguaje no consulta tu web cada vez que alguien pregunta por ella. Su información puede venir de dos sitios: los datos con los que se entrenó o una búsqueda hecha en ese momento. Cada empresa usa rastreadores distintos para una cosa y la otra, y eso determina qué puedes permitir, bloquear o medir.
 
-## ¿Cómo obtiene información cada plataforma de IA?
+## Entrenamiento y búsqueda son cosas distintas
 
-| Plataforma | Fuente principal | Frecuencia de actualización | Cita principalmente |
+- **Entrenamiento.** Un rastreador recopila páginas que pueden usarse para crear un modelo futuro. Aparecer ahí no implica que el modelo te cite.
+- **Búsqueda.** Otro rastreador alimenta un índice, parecido al de un buscador, del que salen los enlaces de las respuestas.
+- **Visita puntual.** Un tercero abre una página porque un usuario lo ha pedido.
+
+Bloquear el primero no te saca necesariamente de los resultados del segundo.
+
+## Qué rastreador hace cada cosa
+
+| Empresa | Entrenamiento | Búsqueda | A petición del usuario |
 |---|---|---|---|
-| **ChatGPT** | Training data + Bing Search | Meses (training) / Días (búsqueda) | Wikipedia (47,9%), Reddit (11,3%) |
-| **Perplexity** | Crawler propio en tiempo real | Horas / Días | Reddit (46,7%), Wikipedia |
-| **Claude** | Training data + herramientas opcionales | Meses | Web general, fuentes académicas |
-| **Google AI Overviews** | Google Search index | Horas | Top-10 orgánico (92% de citas) |
+| OpenAI | `GPTBot` | `OAI-SearchBot` | `ChatGPT-User` |
+| Anthropic | `ClaudeBot` | `Claude-SearchBot` | `Claude-User` |
+| Perplexity | No declara uno | `PerplexityBot` | `Perplexity-User` |
 
-Fuentes: [estudio Ahrefs diciembre 2025](https://ahrefs.com/blog/) (75.000 marcas), [SparkToro 2025](https://sparktoro.com/blog/), datos oficiales de plataformas.
+La tabla resume la documentación de [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) y [Perplexity](https://docs.perplexity.ai/guides/bots), consultada el 25 de diciembre de 2026.
 
-Solo el **11% de los dominios** aparecen citados a la vez por ChatGPT y Google AI Overviews para la misma consulta. La optimización para IA no es universal: es específica por plataforma.
+No todos tratan igual el archivo `robots.txt`. Anthropic afirma que sus tres rastreadores lo respetan. OpenAI avisa de que puede no aplicarse a `ChatGPT-User`, y Perplexity dice que `Perplexity-User` generalmente lo ignora, porque en ambos casos la visita la inicia una persona.
 
-## ¿Dónde obtiene información ChatGPT?
+## ChatGPT
 
-ChatGPT combina su conocimiento de entrenamiento con Bing Search cuando el usuario activa la búsqueda web. Su conocimiento de entrenamiento tiene fecha de corte — información publicada después no existe para el modelo sin búsqueda activa.
+ChatGPT [busca en la web](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt) cuando lo considera necesario o cuando el usuario lo pide. Para poder aparecer en esas respuestas, OpenAI indica que hay que permitir `OAI-SearchBot`. También aclara que ninguna medida garantiza un puesto destacado. Un cambio en `robots.txt` puede tardar unas 24 horas en tener efecto.
 
-Las fuentes que más cita ChatGPT son Wikipedia (47,9% de las citas) y Reddit (11,3%). Esto no es accidental: son las fuentes con mayor cobertura en su corpus de entrenamiento y las que Bing indexa con más autoridad. Si tu contenido no tiene presencia en estas plataformas ni backlinks desde ellas, tu visibilidad en ChatGPT depende casi exclusivamente de si Bing te indexa bien.
+La empresa explica que a veces recurre a otros proveedores de búsqueda. Estar bien indexado en ellos puede ayudar, pero no hay una relación publicada que permita calcular cuánto.
 
-Para aparecer en ChatGPT: trabaja la presencia en Wikipedia si tu marca o concepto lo justifica, genera menciones en Reddit y foros especializados, y asegúrate de que Bing tiene acceso completo a tu sitio. IndexNow acelera la indexación en Bing desde el primer día.
+## Claude
 
-## ¿Cómo indexa Perplexity tu web?
+`ClaudeBot` recopila contenido público que puede utilizarse para entrenar modelos. `Claude-SearchBot` trabaja para mejorar los resultados de búsqueda y `Claude-User` visita páginas cuando alguien hace una pregunta. Claude puede [buscar en la web](https://support.claude.com/en/articles/10684626-enable-and-use-web-search), y en ese caso sus respuestas incluyen citas.
 
-Perplexity tiene su propio bot (`PerplexityBot`) que rastrea webs con frecuencia similar a Google. Es el sistema más parecido a un buscador tradicional entre los motores de IA — analiza páginas en tiempo real y cita fuentes con enlaces.
+## Perplexity
 
-Su principal fuente de citas es Reddit (46,7%), seguida de Wikipedia. Pero a diferencia de ChatGPT, Perplexity puede indexar contenido reciente en horas. Si publicas algo relevante hoy y PerplexityBot tiene acceso, puede aparecer en respuestas mañana.
+[Perplexity](https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work) busca en internet en tiempo real y numera las fuentes que utiliza. `PerplexityBot` sirve para mostrar y enlazar sitios en sus resultados, y la empresa afirma que no recopila contenido para entrenar modelos. La documentación consultada no indica con qué frecuencia visita cada página.
 
-Para aparecer en Perplexity: permite `PerplexityBot` en tu `robots.txt`, usa Server-Side Rendering (el bot no ejecuta JavaScript), y crea contenido con hechos específicos y citas verificables — el sistema prioriza pasajes que puede citar con enlace.
+## Google
 
-## ¿Qué sabe Claude sobre tu sitio?
+Las funciones de IA de la Búsqueda usan el índice de Google. Según su [documentación](https://developers.google.com/search/docs/appearance/ai-features), una página debe estar indexada y poder mostrarse con un fragmento. No hacen falta datos estructurados especiales, dividir el texto en bloques ni un archivo `llms.txt`.
 
-Claude (Anthropic) tiene acceso a búsqueda web como herramienta opcional, pero en su modo estándar trabaja desde su conocimiento de entrenamiento. No tiene un índice propio ni un crawler público equiparable a Bing o PerplexityBot.
+Google también explica que una pregunta puede dar lugar a varias búsquedas relacionadas. Por eso puede citar páginas que no están entre los primeros resultados de la consulta original.
 
-Las menciones de tu marca en Claude dependen principalmente de si apareces en su corpus de entrenamiento — artículos, documentación, foros, repositorios — y de si los usuarios activan la búsqueda web explícitamente. `ClaudeBot` existe para funciones web específicas pero no opera como crawler masivo.
+## Qué dicen los estudios
 
-Para aparecer en Claude: construye presencia en fuentes de alta calidad que formen parte de datos de entrenamiento (artículos técnicos, documentación, GitHub), y mantén un `llms.txt` que declare el propósito y contenido de tu sitio cuando Claude lo consulte con herramientas.
+Son análisis de empresas del sector, útiles si se tiene en cuenta qué midieron y cuándo.
 
-## ¿Cómo funciona Google AI Overviews?
+**Las citas de Google no salen solo del top 10.** [Ahrefs](https://ahrefs.com/blog/ai-overview-citations-top-10/) analizó en 2026 cuatro millones de direcciones citadas en AI Overviews. El 37,9 % estaba entre los diez primeros resultados, el 31,2 % entre los puestos 11 y 100, y el 31 % más allá. En julio de 2025 la misma empresa había calculado un 76 % para el top 10, aunque parte del cambio se debe a que mejoró el método.
 
-Google AI Overviews cita principalmente páginas que ya están en el top-10 orgánico para esa consulta — el 92% de las citas provienen de ahí. Esto lo convierte en el sistema más predecible: si rankeas bien para una búsqueda, tienes alta probabilidad de aparecer en el bloque de IA.
+**Wikipedia y Reddit pesan, con matices.** [Profound](https://www.tryprofound.com/blog/ai-platform-citation-patterns) examinó 680 millones de citas entre agosto de 2024 y junio de 2025. En ChatGPT, Wikipedia sumaba el 7,8 % del total y Reddit el 1,8 %. En Perplexity, Reddit llegaba al 6,6 %. Las cifras del 47,9 % y el 46,7 % que suelen circular se refieren solo al reparto entre las diez fuentes más citadas.
 
-El 47% de las citas en AI Overviews vienen de páginas que rankean por debajo del puesto 5, lo que muestra que el sistema tiene su propia lógica de selección basada en relevancia de pasajes, no solo posición.
+**Los datos caducan deprisa.** [Semrush](https://www.semrush.com/blog/most-cited-domains-ai/) observó que, en su muestra, la presencia de Reddit en las respuestas de ChatGPT cayó de cerca del 60 % a alrededor del 10 % a mediados de septiembre de 2025.
 
-Para aparecer en AI Overviews: SEO tradicional (velocidad, autoridad, estructura), Schema.org relevante (`Article`, `FAQPage`, `HowTo`), y pasajes directamente respondibles de 134-167 palabras.
+**Las menciones se asocian con la visibilidad.** Otro [estudio de Ahrefs](https://ahrefs.com/blog/ai-brand-visibility-correlations/) con 75.000 marcas encontró una correlación de 0,737 con las menciones en YouTube. Una correlación no demuestra que hacer vídeos aumente las citas: una marca muy conocida puede tener más de ambas cosas por otros motivos.
 
-## Señales que importan en cada plataforma
+**Las recomendaciones varían en cada consulta.** [SparkToro](https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/) reunió 2.961 ejecuciones de doce preguntas en ChatGPT, Claude y la IA de Google. La probabilidad de obtener dos veces la misma lista de marcas era inferior a una entre cien. Una sola prueba no mide tu visibilidad.
 
-| Señal | ChatGPT | Perplexity | Claude | Google AIO |
-|---|:---:|:---:|:---:|:---:|
-| Server-Side Rendering | ● | ● | ● | ● |
-| Robots.txt permisivo para bots IA | ● | ● | ● | ● |
-| llms.txt | ○ | ○ | ● | ○ |
-| Presencia en Wikipedia | ● | ● | ● | ○ |
-| Menciones en Reddit | ● | ● | ○ | ○ |
-| Schema.org | ○ | ○ | ○ | ● |
-| Ranking orgánico Google | ○ | ○ | ○ | ● |
-| IndexNow / Bing | ● | ○ | ○ | ○ |
+## Qué puedes hacer en tu web
 
-● Alta correlación · ○ Correlación moderada o baja
+1. **Decide qué permites.** Revisa `robots.txt` y trata por separado los rastreadores de entrenamiento y los de búsqueda.
+2. **Entrega el contenido en HTML.** Un [análisis de Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) de 2024 comprobó que los rastreadores de OpenAI, Anthropic y Perplexity no ejecutaban JavaScript. El de Google sí lo hacía.
+3. **Comprueba la indexación** en Google Search Console y Bing Webmaster Tools.
+4. **Publica algo que merezca una cita:** datos propios, ejemplos comprobables, fechas y fuentes.
+5. **Mide las visitas.** Busca en los registros del servidor los nombres de los rastreadores y en la analítica, las visitas que llegan desde los asistentes.
 
-## ¿Qué es llms.txt y qué NO es?
+Si quieres ver cómo un sistema busca fragmentos y los entrega al modelo, lee [qué es RAG](/que-es-rag-generacion-aumentada-por-recuperacion/).
 
-`llms.txt` es un archivo de texto en la raíz de tu dominio que declara, en formato legible por máquinas, qué contiene tu sitio y cómo puede usarse. Es una señal de intención, no un mecanismo de indexación garantizado.
+## Qué es llms.txt y qué no es
 
-**Lo que llms.txt SÍ hace:**
-- Da contexto estructurado a modelos que acceden directamente a tu sitio
-- Declara licencia de uso del contenido (compatible con RSL 1.0)
-- Facilita que Claude y otros modelos entiendan la estructura de tu web cuando la consultan con herramientas
+[`llms.txt`](https://llmstxt.org/) es una propuesta que Jeremy Howard publicó en septiembre de 2024. Consiste en un archivo de texto en la raíz del dominio que presenta el sitio y enlaza sus páginas principales, pensado para los asistentes que consultan una web.
 
-**Lo que llms.txt NO hace:**
-- No obliga a ningún modelo a citarte
-- No reemplaza el SEO ni el ranking orgánico
-- No garantiza que tu contenido entre en datos de entrenamiento
-- No es equivalente a `robots.txt` — no tiene efecto en crawlers de entrenamiento salvo que el operador lo respete voluntariamente
+**Puede servir para:**
 
-Este sitio tiene su propio [llms.txt](https://identidadartificial.com/llms.txt) como ejemplo de implementación real.
+- ofrecer un índice limpio a una herramienta que lo busque;
+- reunir documentación técnica dispersa.
 
-Analiza tu sitio y crea un `llms.txt` en menos de 30 segundos:
+**No sirve para:**
+
+- impedir el rastreo, que se gestiona con `robots.txt`;
+- declarar una licencia, porque el formato no lo contempla;
+- asegurar citas, posiciones o presencia en un entrenamiento.
+
+Su uso real parece escaso. [Ahrefs](https://ahrefs.com/blog/llmstxt-study/) revisó 137.210 dominios y encontró el archivo en el 28 %. El 97 % de ellos no recibió ninguna petición en mayo de 2026. Crearlo cuesta poco, pero hay tareas más urgentes.
+
+Este sitio publica [su propio llms.txt](https://identidadartificial.com/llms.txt). Con la herramienta siguiente puedes preparar un borrador para el tuyo. Revísalo antes de subirlo:
 
 <LlmsTxtGenerator />
 
 ## Preguntas frecuentes
 
-**¿Los LLMs rastrean mi web continuamente?**
-No todos. Perplexity tiene un crawler activo. ChatGPT usa Bing para búsqueda web. Claude solo accede si el usuario activa herramientas web explícitamente. Google AI Overviews usa el índice de Google Search, no un crawler propio de IA.
+**¿Bloquear `GPTBot` me elimina de ChatGPT?**
+No por sí solo. `GPTBot` se asocia al entrenamiento. Para las búsquedas cuenta `OAI-SearchBot`.
 
-**¿Bloquear CCBot evita que mi contenido entre en datos de entrenamiento?**
-CCBot (Common Crawl) es una fuente común de datos de entrenamiento, pero no la única. Bloquearlo reduce la probabilidad de inclusión en futuros entrenamientos, pero no elimina el riesgo. Muchos modelos ya se han entrenado con datos previos a cualquier bloqueo.
+**¿Puedo retirar mi contenido de un modelo ya entrenado?**
+Cambiar `robots.txt` afecta a los rastreos futuros. No modifica un modelo que ya existe.
 
-**¿Tiene sentido implementar llms.txt si soy un blog pequeño?**
-Sí, especialmente si tu contenido es técnico o de nicho. Los modelos que acceden con herramientas web leen el llms.txt para entender el contexto del sitio antes de profundizar. Es el equivalente de presentarte antes de una conversación.
+**¿Le hace falta un llms.txt a un blog pequeño?**
+No. Puedes añadirlo como experimento si no te lleva mucho tiempo. Google dice expresamente que su buscador no lo usa.
 
-**¿Qué pasa si mi web usa JavaScript para renderizar el contenido principal?**
-Los crawlers de IA no ejecutan JavaScript. Si tu contenido depende de JS para renderizarse, la mayoría de bots de IA verán una página vacía o incompleta. Usa SSR o genera HTML estático.
+**¿Cómo sé si aparezco en las respuestas?**
+Repite varias veces las mismas preguntas en días distintos, anota las fuentes y fíjate en la frecuencia, no en el puesto.
 
-**¿Con qué frecuencia actualiza Perplexity su índice?**
-PerplexityBot rastrea páginas con una frecuencia similar a los buscadores principales — entre horas y pocos días para contenido nuevo y relevante. No hay datos oficiales de cadencia exacta.
+## Fuentes
 
-**¿Los brand mentions en Reddit realmente impactan en ChatGPT?**
-Según el estudio Ahrefs de diciembre 2025 con 75.000 marcas, las menciones en YouTube tienen la correlación más fuerte con visibilidad en IA (~0,737), seguidas de Reddit. Los backlinks tienen una correlación mucho menor (~0,266). Las menciones importan más que los enlaces.
-
-## Checklist de visibilidad en IA
-
-Ordenado por impacto estimado:
-
-1. **SSR obligatorio** — todo el contenido importante en HTML puro, sin depender de JS
-2. **Permite crawlers clave** — `GPTBot`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot` en `robots.txt`
-3. **Pasajes autocompletos** — bloques de 134-167 palabras que responden una pregunta directamente
-4. **H2/H3 como preguntas** — facilita extracción de fragmentos por sistemas QA
-5. **Schema.org relevante** — `Article`, `Person`, `FAQPage` para AI Overviews
-6. **llms.txt actualizado** — declara estructura, autor y licencia del contenido
-7. **Presencia en Wikipedia** — si la marca o concepto lo justifica
-8. **Menciones en Reddit/YouTube** — contenido citado en comunidades relevantes
-9. **IndexNow activo** — acelera indexación en Bing para visibilidad en ChatGPT
-10. **Datos únicos con fuente** — estadísticas originales o curadas con atribución clara
+- [Overview of OpenAI crawlers — OpenAI](https://developers.openai.com/api/docs/bots)
+- [ChatGPT search — OpenAI](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt)
+- [Rastreadores de Anthropic — ayuda de Claude](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)
+- [Perplexity crawlers — Perplexity](https://docs.perplexity.ai/guides/bots)
+- [AI features and your website — Google Search Central](https://developers.google.com/search/docs/appearance/ai-features)
+- [AI Overview citations and the top 10 — Ahrefs](https://ahrefs.com/blog/ai-overview-citations-top-10/)
+- [AI brand visibility correlations — Ahrefs](https://ahrefs.com/blog/ai-brand-visibility-correlations/)
+- [llms.txt study — Ahrefs](https://ahrefs.com/blog/llmstxt-study/)
+- [AI platform citation patterns — Profound](https://www.tryprofound.com/blog/ai-platform-citation-patterns)
+- [Most-cited domains in AI — Semrush](https://www.semrush.com/blog/most-cited-domains-ai/)
+- [AIs are highly inconsistent when recommending brands — SparkToro](https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/)
+- [The rise of the AI crawler — Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)
+- [The /llms.txt file — llmstxt.org](https://llmstxt.org/)

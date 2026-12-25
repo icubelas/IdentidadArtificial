@@ -2,30 +2,34 @@
 title: 'Claude Code Security: revisión de código con IA'
 description: 'Claude Code Security analiza repositorios, valida vulnerabilidades y propone parches revisables para reducir deuda de seguridad en equipos de desarrollo.'
 pubDate: 2026-05-03
+updatedAt: 2026-12-25
 category: 'Herramientas'
 tags: ['anthropic', 'claude-code', 'seguridad', 'ciberseguridad', 'revision-codigo']
 generatedBy: 'gpt-5-codex'
 generatedAt: '2026-05-03T20:06:53Z'
 promptBase: 'Crear un post en español sobre Claude Code Security, la nueva funcionalidad de Anthropic: funcionalidades, propuesta de valor y cómo se trabaja con ella, tras leer guia-crear-post.md.'
 humanReviewed: false
+correctionNote: '25 dic 2026: actualizado con la versión actual de Claude Security, que admite repositorios fuera de GitHub, vigila los cambios de forma continua y analiza el código con modelos Mythos. La versión de mayo se retiró el 23 de noviembre. Pendiente de revisión humana.'
 heroImage: '../../assets/post/claude-code-security-dashboard.png'
 sourceQuality: 'Media'
 confidenceLevel: 'Media'
-reviewNotes: 'Artículo pendiente de revisión humana final; el pipeline conserva esta señal visible hasta que se valide manualmente.'
 claimsReviewed:
-  - 'La pieza diferencia revisión agente, SAST clásico y aprobación humana.'
-  - 'Se evita presentar el agente como sustituto automático del equipo de seguridad.'
+  - 'Claude Security sigue en beta para clientes Enterprise'
+  - 'Los hallazgos y parches requieren revisión humana'
+  - 'No admite la retención cero de datos'
 ---
 *Captura de pantalla de [Anthropic](https://anthropic.com).*
 
 
-Anthropic ha movido una pieza importante en el uso de agentes para seguridad de software. Lo que presentó en febrero como **Claude Code Security**, una capacidad integrada en Claude Code en la web, aparece ahora como **Claude Security**: una beta pública para clientes Enterprise que escanea repositorios, razona sobre vulnerabilidades y propone parches revisables.
+Lo que Anthropic presentó en febrero de 2026 como **Claude Code Security**, una función de Claude Code en la web, se llama ahora **Claude Security**. Es una beta para clientes Enterprise que analiza repositorios, busca vulnerabilidades y propone parches revisables.
+
+**Actualización, diciembre de 2026.** El producto sigue en beta, pero ha cambiado mucho desde que publicamos este artículo en mayo. La versión de entonces se retiró el 23 de noviembre. Quien conserve datos en ella debe saber que Anthropic empezará a borrarlos el 21 de enero de 2027.
 
 La idea no es reemplazar a un equipo de seguridad ni convertir a Claude en una autoridad automática sobre el código. La propuesta es más concreta: usar un agente capaz de leer un repositorio con contexto, seguir flujos de datos entre archivos y detectar fallos que una herramienta basada solo en reglas suele pasar por alto.
 
 ## ¿Qué es Claude Code Security?
 
-Claude Code Security es una capa de revisión de seguridad construida sobre Claude Code. Su función principal es analizar código fuente en busca de vulnerabilidades, validar los hallazgos y sugerir correcciones específicas para revisión humana.
+Es una herramienta de revisión de seguridad ligada a Claude Code. Su función principal es analizar código fuente en busca de vulnerabilidades, validar los hallazgos y sugerir correcciones específicas para revisión humana.
 
 Esto lo sitúa en un espacio distinto al de un linter, un escáner SAST clásico o una alerta de dependencias. Una herramienta tradicional suele buscar patrones conocidos: una llamada insegura, una contraseña expuesta, una función criptográfica obsoleta o una concatenación peligrosa en una consulta SQL. Ese enfoque sigue siendo útil, pero tiene límites claros cuando el fallo depende de cómo interactúan varias piezas del sistema.
 
@@ -33,15 +37,16 @@ Claude Security intenta cubrir precisamente esa zona gris. Según Anthropic, el 
 
 ## Funcionalidades principales
 
-La primera funcionalidad es el **escaneo contextual del repositorio**. Claude puede analizar partes amplias del código, seguir relaciones entre archivos y detectar patrones multi-componente. Muchas vulnerabilidades reales no están en una función aislada, sino en el recorrido completo: entrada de usuario, validación incompleta, transformación intermedia y uso final en una operación sensible.
+La [documentación actual](https://support.claude.com/en/articles/14661296-use-claude-security) describe estas funciones:
 
-La segunda es la **validación multi-etapa**. Anthropic explica que cada hallazgo pasa por una verificación donde Claude intenta cuestionar sus propias conclusiones antes de mostrar el resultado. Esto no elimina los falsos positivos, pero cambia el flujo de trabajo: en vez de entregar una lista bruta de sospechas, el sistema intenta filtrar y priorizar lo que tiene más probabilidad de ser explotable.
+- **Análisis profundo inicial.** Claude lee el código, redacta un modelo de amenazas y busca vulnerabilidades que dependen de varios archivos o repositorios.
+- **Vigilancia continua.** Cuando llegan cambios, revisa lo que considera necesario según su riesgo y complejidad.
+- **Validación.** Cada hallazgo pasa por varias etapas en las que Claude cuestiona sus propias conclusiones. Eso reduce los falsos positivos, pero no los elimina.
+- **Severidad según el contexto.** Clasifica los fallos como críticos, altos, medios o bajos por lo explotables que son en ese código concreto.
+- **Corrección revisable.** Desde un hallazgo se abre Claude Code para preparar un arreglo. El equipo decide si lo incorpora.
+- **Seguimiento.** Vuelve a comprobar los hallazgos cuando cambia el código y los marca como corregidos.
 
-La tercera es la **priorización por severidad y confianza**. Los hallazgos se clasifican como high, medium o low según explotabilidad en ese código concreto, no solo por la categoría de la vulnerabilidad. El sistema también muestra confianza, porque no todas las conclusiones de un agente tienen el mismo peso.
-
-La cuarta es el paso de **review and patch**. Claude no se queda en "hay un problema aquí": propone una corrección orientada al estilo y estructura del repositorio. El equipo revisa el hallazgo, inspecciona el parche y decide si lo aprueba o lo descarta. Anthropic insiste en el punto clave: nada se aplica sin aprobación humana.
-
-También hay funciones de operación para equipos: exportar hallazgos en CSV o Markdown, enviarlos por webhooks, integrarlos con Slack, Jira u otros gestores, limitar el escaneo a un directorio y configurar escaneos programados. Esa parte es menos llamativa que el razonamiento del modelo, pero decide si la herramienta vive dentro del flujo real de una empresa o se queda como demo.
+Los análisis usan modelos [Claude Mythos](/claude-mythos-glasswing-10000-vulnerabilidades/), aunque el cliente recibe los hallazgos sin acceso directo al modelo.
 
 ## Propuesta de valor: menos backlog, más contexto
 
@@ -53,19 +58,17 @@ Primero, el coste de **descubrimiento**. Si el agente puede encontrar fallos que
 
 Segundo, el coste de **remediación**. Una alerta sin parche termina a menudo en backlog. Una alerta con explicación, ruta de ataque, severidad, pasos de reproducción y cambio sugerido tiene más probabilidades de cerrarse. La diferencia no está solo en detectar más, sino en acortar el tramo entre "esto puede ser vulnerable" y "este PR corrige el problema".
 
-La lectura prudente es esta: Claude Security no convierte la seguridad en un proceso automático. La convierte en un proceso más paralelo. Mientras los humanos revisan decisiones críticas, el agente explora superficies grandes, agrupa hallazgos y prepara correcciones candidatas.
+La seguridad no pasa a ser automática. Mientras los humanos revisan decisiones críticas, el agente explora superficies grandes, agrupa hallazgos y prepara correcciones candidatas.
 
 ## ¿Cómo se trabaja con Claude Security?
 
-El flujo típico empieza en la administración de Claude Enterprise. Un administrador habilita Claude Security, conecta repositorios de GitHub y define qué proyectos se pueden escanear. Según la documentación actual de Anthropic, hoy el soporte se centra en repositorios alojados en GitHub y el acceso está disponible para Enterprise, con Team y Max anunciados como próximos.
+Hace falta un plan Claude Enterprise y puestos que incluyan Claude Code. Un propietario de la organización activa el producto y conecta el código. Ya no se limita a GitHub: admite también GitLab, Azure DevOps, Bitbucket y otros servidores Git mediante un token de lectura.
 
-Una vez conectado el repositorio, el equipo puede lanzar un escaneo completo o limitarlo a un directorio. Esta opción es importante en monorepos, donde quizá no tiene sentido revisar todo el árbol cada vez. También se pueden configurar escaneos recurrentes.
+Cada proyecto reúne hasta ocho repositorios. En uno muy grande, Anthropic recomienda acotar las carpetas que se analizan. Conviene revisar el modelo de amenazas que genera Claude y añadir lo que el código no muestra: cómo se despliega, quién puede acceder y qué riesgos se han aceptado.
 
-Cuando Claude encuentra un problema, el hallazgo se presenta con una estructura pensada para triage: título, detalles, ubicación, impacto, pasos de reproducción, fix recomendado, severidad, estado, categoría, repositorio, rama y fecha. Si se descarta, puede añadirse motivo y nota de descarte. Esa trazabilidad importa para auditoría y evita repetir la misma discusión en cada ciclo.
+Cada hallazgo incluye la ubicación, las pruebas, cómo funcionaría el ataque, la severidad y una propuesta de solución. Si se descarta, puede guardarse el motivo. Después toca trabajar como en cualquier revisión: confirmar que el fallo existe, comprobar que el arreglo cubre la vía de ataque y ejecutar las pruebas.
 
-El siguiente paso es revisar el parche sugerido. La integración permite moverse desde el hallazgo hacia una sesión de Claude Code para inspeccionar la corrección, pedir ajustes y preparar el cambio. El patrón correcto no es "aceptar todo", sino trabajar como en una revisión de PR: entender la vulnerabilidad, confirmar que el parche cubre la ruta de ataque, comprobar que no rompe comportamiento esperado y ejecutar tests.
-
-Para equipos grandes, el cierre del flujo suele estar fuera de Claude: exportar hallazgos, abrir tickets, notificar por Slack o conectar webhooks. Así Claude Security funciona como fuente de señales y parches candidatos, no como un silo separado.
+Los resultados se pueden llevar a otras herramientas mediante una API, un conector MCP o webhooks. El uso se cobra por tokens, sin cuota adicional, y se puede fijar un límite de gasto.
 
 ## Limitaciones y riesgos que conviene tener presentes
 
@@ -73,7 +76,7 @@ La primera limitación es que el sistema puede equivocarse. Anthropic lo reconoc
 
 La segunda es la **consistencia**. La documentación describe los escaneos como estocásticos: el agente adapta su análisis a cada ejecución, no aplica un conjunto fijo de reglas deterministas. Eso le da profundidad, pero significa que dos ejecuciones no tienen por qué producir exactamente el mismo resultado.
 
-La tercera es el alcance de datos y cumplimiento. La ayuda de Claude Security indica que no hay Zero Data Retention para este producto y que Anthropic puede retener datos en ciertos casos legales o de cumplimiento de políticas. En repositorios sensibles, esto debe evaluarse antes de conectar código propietario.
+La tercera es el alcance de datos y cumplimiento. La ayuda de Claude Security indica que el producto no admite la retención cero de datos y que Anthropic puede conservarlos por motivos legales o de cumplimiento de políticas. Existe además un complemento independiente para Claude Code, que usa los modelos disponibles en la propia cuenta. En repositorios sensibles, esto debe evaluarse antes de conectar código propietario.
 
 La cuarta es de permisos y legitimidad. Anthropic limita el uso a código que la organización posee o tiene derecho a escanear. En seguridad, esta frontera importa: una herramienta defensiva potente se puede convertir en una herramienta de reconocimiento ofensivo si se usa fuera de propiedad o autorización.
 
@@ -81,7 +84,7 @@ La cuarta es de permisos y legitimidad. Anthropic limita el uso a código que la
 
 Claude Code Security llega en un momento en el que la generación de código asistida por IA aumenta la velocidad de producción, pero también puede aumentar la cantidad de cambios que llegan a revisión. Si el volumen de código crece más rápido que la capacidad humana de auditarlo, la seguridad necesita herramientas que no solo detecten patrones conocidos, sino que ayuden a razonar sobre sistemas completos.
 
-La señal de fondo es clara: los modelos ya no se limitan a escribir funciones. También empiezan a revisar, verificar y proponer remediaciones sobre bases de código reales. El valor no está en delegar la responsabilidad, sino en usar esa capacidad para que los equipos lleguen antes a los fallos importantes y dediquen más tiempo humano a decidir, validar y priorizar.
+Anthropic aporta un dato de uso: en sus tres primeras semanas como beta, la herramienta sirvió para corregir [más de 2.100 vulnerabilidades](https://www.anthropic.com/research/glasswing-initial-update). Es una cifra del fabricante y no indica cuántos avisos resultaron erróneos.
 
 Claude Security no elimina la necesidad de SAST, dependency scanning, pentesting o revisiones manuales. Encaja mejor como una capa agente entre el scanner y el analista: lee con contexto, cuestiona sus propios hallazgos, propone parches y deja la decisión final a las personas.
 
