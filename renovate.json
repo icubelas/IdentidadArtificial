@@ -41,7 +41,7 @@
     {
       "groupName": "Tooling",
       "matchPackageNames": ["typescript", "tsx"]
-    },
+    }
   ],
   "docker": {
     "enabled": true
