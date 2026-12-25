@@ -168,7 +168,6 @@ Configuración de seguridad excelente.
 | Schema | Páginas | Estado |
 |--------|---------|--------|
 | `Article` | Posts (18) | ✅ |
-| `FAQPage` | Posts con FAQs | ✅ Condicional |
 | `BreadcrumbList` | Posts + categorías | ✅ |
 | `Person` | Posts + /sobre/ | ✅ con knowsAbout + sameAs |
 | `Organization` | Homepage | ✅ |

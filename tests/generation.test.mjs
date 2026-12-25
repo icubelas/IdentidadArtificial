@@ -52,14 +52,14 @@ test('buildKnowledgeMap creates article, concept and category nodes with weighte
   assert.ok(map.relatedByPost['que-es-rag'].some(item => item.slug === 'agentes-ia'))
 })
 
-test('buildPostInsights derives summaries, key points, glossary and faqs without external services', () => {
+test('buildPostInsights derives summaries, key points, and glossary without external services', () => {
   const insights = buildPostInsights(posts)
 
   assert.equal(Object.keys(insights).length, 2)
   assert.ok(insights['que-es-rag'].executiveSummary.includes('RAG'))
   assert.ok(insights['que-es-rag'].keyPoints.length >= 3)
   assert.ok(insights['que-es-rag'].glossary.some(item => item.term === 'RAG'))
-  assert.ok(insights['que-es-rag'].faqs.some(item => item.question.includes('Qué aporta')))
+  assert.equal('faqs' in insights['que-es-rag'], false)
 })
 
 test('extractGlossary returns only concepts present in the post', () => {

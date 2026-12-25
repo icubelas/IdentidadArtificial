@@ -4,7 +4,6 @@ interface Insight {
   technicalReading: string
   keyPoints: readonly string[]
   glossary: readonly { term: string; definition: string }[]
-  faqs: readonly { question: string; answer: string }[]
   readingProfile: { minutes: number; density: string; bestFor: string }
 }
 
@@ -56,15 +55,6 @@ const { insight } = Astro.props
           </dl>
         </div>
       )}
-    </div>
-
-    <div class="faq-row">
-      {insight.faqs.map(item => (
-        <details>
-          <summary>{item.question}</summary>
-          <p>{item.answer}</p>
-        </details>
-      ))}
     </div>
   </section>
 )}
@@ -134,26 +124,8 @@ dt {
   margin-top: 10px;
 }
 dt:first-child { margin-top: 0; }
-.faq-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-details {
-  border: 1px solid #2A2A40;
-  border-radius: 8px;
-  padding: 14px;
-  background: #171726;
-}
-summary {
-  cursor: pointer;
-  color: #E8E8F0;
-  font-size: 13px;
-  font-weight: 700;
-}
-details p { margin-top: 10px; }
 @media (max-width: 760px) {
-  .insight-main, .insight-columns, .faq-row { grid-template-columns: 1fr; }
+  .insight-main, .insight-columns { grid-template-columns: 1fr; }
   .insights-head { flex-direction: column; align-items: flex-start; }
 }
 </style>

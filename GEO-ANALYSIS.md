@@ -155,7 +155,6 @@ Sin issues técnicos. Los crawlers AI (que no ejecutan JS) reciben HTML completo
 | `Article` en cada post | ✅ headline, description, datePublished, dateModified, author, publisher, keywords, inLanguage |
 | `Person` para el autor | ✅ name, url, sameAs (LinkedIn + GitHub), knowsAbout (array) |
 | `Organization` | ✅ name, url, logo, founder |
-| `FAQPage` | ✅ Condicional cuando el post tiene FAQs generadas |
 | `BreadcrumbList` | ✅ Presente en posts y categorías (3 niveles) |
 | `WebSite` + `SearchAction` | ✅ En homepage |
 | `Blog` con `BlogPosting` | ✅ En homepage (últimos 5 posts) |
@@ -230,7 +229,7 @@ Sin issues técnicos. Los crawlers AI (que no ejecutan JS) reciben HTML completo
 
 **Lo que funciona bien:**
 - Infraestructura técnica AI-ready excelente: todos los crawlers permitidos, llms.txt completo (18 posts + 3 tutoriales), llms-full.txt dinámico, RSL 1.0, output estático, schema rico
-- Google AIO razonablemente bien servido con schema Article, FAQPage y BreadcrumbList
+- Google AIO razonablemente bien servido con schema Article y BreadcrumbList
 
 **El gap principal:**
 - Ausencia total en Reddit y Wikipedia. Sin resolver este gap, el sitio será invisible para ChatGPT y Perplexity aunque el contenido sea excelente
