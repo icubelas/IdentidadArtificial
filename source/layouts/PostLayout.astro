@@ -115,20 +115,6 @@ const jsonLd = {
   inLanguage: 'es-ES',
   about: [CATEGORY_ABOUT[category]],
 }
-
-const faqSchema = insight?.faqs?.length
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: insight.faqs.map((faq: { question: string; answer: string }) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-      })),
-    }
-  : null
-
-const postJsonLd = [jsonLd, faqSchema].filter(Boolean)
 ---
 
 <BaseLayout
@@ -136,7 +122,7 @@ const postJsonLd = [jsonLd, faqSchema].filter(Boolean)
   description={description}
   image={ogImage}
   type="article"
-  jsonLd={postJsonLd}
+  jsonLd={jsonLd}
 >
   <Fragment slot="head">
     <meta property="article:published_time" content={pubDate.toISOString()} />
@@ -150,7 +136,7 @@ const postJsonLd = [jsonLd, faqSchema].filter(Boolean)
     <header class="reading-content mb-10">
       <Breadcrumbs category={category} title={title} />
       <div class="flex items-center gap-2 mb-4 flex-wrap">
-        <a href={`/categoria/${categoryToSlug(category)}/`} class="inline-block bg-[#6D28D9] text-white text-[9px] font-bold tracking-[1.5px] uppercase px-2 py-0.5 rounded-[3px] hover:bg-[#7C3AED] transition-colors">
+        <a href={`/categoria/${categoryToSlug(category)}/`} class="category-badge inline-block bg-[#6D28D9] text-white text-[9px] font-bold tracking-[1.5px] uppercase px-2 py-0.5 rounded-[3px] hover:bg-[#7C3AED] transition-colors">
           {category}
         </a>
         <span class="text-[#3A3A54]">·</span>

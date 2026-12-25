@@ -17,7 +17,7 @@ export const COMPANY_COLORS: Record<string, string> = {
   OpenAI: '#10A37F',
   Anthropic: '#CC785C',
   Google: '#8AB4F8',
-  Meta: '#0668E1',
+  Meta: '#4A94F5',
   DeepSeek: '#5B8DEF',
 }
 

@@ -167,6 +167,10 @@ img { height: auto; }
 [hidden] { display: none !important; }
 .page-shell { width: 100%; max-width: 1152px; margin-inline: auto; padding-inline: 20px; }
 .page-heading { font-size: clamp(30px, 4vw, 48px); line-height: 1.15; font-weight: 800; letter-spacing: -1.2px; margin-block: 12px 24px; color: var(--color-text); }
+:where(header.page-heading > p:not(.eyebrow)) { max-width: 68ch; margin-block: 16px 0; color: var(--color-muted); font-size: 17px; font-weight: 400; line-height: 1.7; letter-spacing: normal; }
+:where(header.page-heading.reading-content > h1) { font-size: clamp(30px, 4vw, 48px); line-height: 1.15; }
+:where(main nav[aria-label="Ruta de navegación"]) { align-items: center; }
+:where(main p > a:not([class]), main nav[aria-label="Ruta de navegación"] > a, .emb-explainer li a, .emb-reference :is(li, dd) a) { text-decoration: underline; text-underline-offset: 3px; }
 .eyebrow { color: var(--color-link); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .button, .button-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 650; text-decoration: none; cursor: pointer; line-height: 1.5; }
 .button { background: #6D28D9; color: white; border: 1px solid #8B5CF6; }.button:hover { background: #7C3AED; }
@@ -179,6 +183,7 @@ img { height: auto; }
 .reading-content :where(h2,h3,h4) { scroll-margin-top: 100px; }
 .reading-content :where(p,ul,ol) { margin-block: 1.2em; }
 .reading-content a { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; }
+.reading-content a.category-badge { color: white; text-decoration: none; }
 .reading-content :where(pre,table) { max-width: 100%; overflow-x: auto; }
 .reading-content table { display: block; border-collapse: collapse; margin-block: 24px; }
 .reading-content :where(th,td) { min-width: 8rem; padding: 12px 16px; text-align: left; border: 1px solid var(--color-border); vertical-align: top; }

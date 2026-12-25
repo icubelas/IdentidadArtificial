@@ -33,7 +33,6 @@ export function buildInsight(post) {
     technicalReading: technicalReading(post, glossary),
     keyPoints: keyPoints(post, sentences, glossary),
     glossary,
-    faqs: faqs(post, glossary),
     readingProfile: {
       minutes: readingMinutes,
       density: glossary.length >= 4 ? 'alta' : glossary.length >= 2 ? 'media' : 'ligera',
@@ -71,24 +70,6 @@ function keyPoints(post, sentences, glossary) {
   ]
 
   return points.filter(Boolean).slice(0, 4)
-}
-
-function faqs(post, glossary) {
-  const firstConcept = glossary[0]?.term ?? post.category
-  return [
-    {
-      question: `Qué aporta este artículo sobre ${firstConcept}?`,
-      answer: post.description,
-    },
-    {
-      question: 'Para quién es útil esta lectura?',
-      answer: `Para lectores que quieren entender ${post.category.toLowerCase()} con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada.`,
-    },
-    {
-      question: 'Cómo se generó esta capa de lectura?',
-      answer: 'Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página.',
-    },
-  ]
 }
 
 function bestFor(category) {

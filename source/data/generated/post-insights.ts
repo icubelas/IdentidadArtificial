@@ -30,20 +30,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre RAG?",
-        "answer": "Un análisis técnico del estado de los agentes de IA autónomos en 2026: qué patrones de arquitectura han madurado, dónde siguen fallando y por qué la autonomía tiene límites prácticos."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender arquitectura con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 7,
       "density": "alta",
@@ -66,20 +52,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Multimodalidad",
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "De ATTOL en 2018 a la Vision Landing Application de 2026: cómo Airbus construye aterrizajes autónomos con IA y visión computacional sin depender del ILS."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender inteligencia artificial con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -106,20 +78,6 @@ export const POST_INSIGHTS = {
         "definition": "Cantidad de información que el modelo puede leer durante una interacción."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre LLM?",
-        "answer": "El gobierno de EE.UU. autoriza Mythos 5 para socios de ciberseguridad pero mantiene bloqueado Fable 5 para el público general tras 18 días de cierre."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 10,
       "density": "media",
@@ -138,20 +96,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Agente",
         "definition": "Sistema que planifica, usa herramientas y repite acciones hasta cumplir un objetivo."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "Qué documentó Anthropic sobre Mythos: vulnerabilidades zero-day y una evasión de sandbox que se le pidió al modelo durante una prueba interna."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -176,20 +120,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Multimodalidad",
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Ventana de contexto?",
-        "answer": "Anthropic prepara su salida a bolsa y OpenAI capta nueva financiación mientras los datos de Ramp muestran una brecha entre el uso de IA y el gasto empresarial."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender inteligencia artificial con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -218,20 +148,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Ventana de contexto",
         "definition": "Cantidad de información que el modelo puede leer durante una interacción."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre LLM?",
-        "answer": "Anthropic levanta 65.000 millones en Series H y acelera la carrera por compute, clientes enterprise y distribución cloud de Claude."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender inteligencia artificial con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -266,20 +182,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre RAG?",
-        "answer": "Antes del evento de Apple del 9 de septiembre, analizamos qué está confirmado sobre Siri AI, iOS 27, hardware, Apple Intelligence y el bloqueo de la UE."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender inteligencia artificial con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 11,
       "density": "alta",
@@ -306,20 +208,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Ventana de contexto",
         "definition": "Cantidad de información que el modelo puede leer durante una interacción."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre LLM?",
-        "answer": "De las filtraciones de 2025 a WWDC 2026: cómo Google Gemini se convierte en el motor de Apple Intelligence sin tocar los datos de los usuarios."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -350,20 +238,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre RAG?",
-        "answer": "ChatGPT, Claude y Grok fallaron a la vez el 3 de septiembre de 2026. Analizamos la posible causa común y separamos hechos de hipótesis."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender inteligencia artificial con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 9,
       "density": "media",
@@ -386,20 +260,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Multimodalidad",
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Ventana de contexto?",
-        "answer": "GPT Image 2 es el modelo de imagen de OpenAI que razona antes de dibujar. Resuelve oclusión, sombras y perspectiva donde DALL-E 3 fallaba."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -426,20 +286,6 @@ export const POST_INSIGHTS = {
         "definition": "Cantidad de información que el modelo puede leer durante una interacción."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "ChatGPT llegó al billón de usuarios en mayo de 2026. Anthropic superó a OpenAI en valoración. Dos métricas que apuntan en direcciones opuestas."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender inteligencia artificial con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 8,
       "density": "media",
@@ -462,20 +308,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Ventana de contexto",
         "definition": "Cantidad de información que el modelo puede leer durante una interacción."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "Claude Code Security analiza repositorios, valida vulnerabilidades y propone parches revisables para reducir deuda de seguridad en equipos de desarrollo."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender herramientas con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -506,20 +338,6 @@ export const POST_INSIGHTS = {
         "definition": "Cantidad de información que el modelo puede leer durante una interacción."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre LLM?",
-        "answer": "Anthropic lanza Claude Fable 5 (uso general) y Mythos 5 (acceso restringido): $10/$50 por millón de tokens, salvaguardas en inferencia y benchmarks."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 6,
       "density": "media",
@@ -542,20 +360,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Ventana de contexto",
         "definition": "Cantidad de información que el modelo puede leer durante una interacción."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "Los Claude Managed Agents son agentes de IA autónomos que planifican, usan herramientas y completan tareas complejas sin intervención constante."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -584,20 +388,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Multimodalidad",
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre LLM?",
-        "answer": "Project Glasswing: Claude Mythos Preview encontró más de 10.000 vulnerabilidades críticas en software estratégico en solo un mes."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -636,20 +426,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre RAG?",
-        "answer": "Anthropic lanza Claude Opus 4.8 con mejor rendimiento en agentes, Dynamic Workflows en Claude Code y un Fast Mode 3 veces más barato que Opus 4.7."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 5,
       "density": "alta",
@@ -674,20 +450,6 @@ export const POST_INSIGHTS = {
         "definition": "Cantidad de información que el modelo puede leer durante una interacción."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "OpenAI lleva Codex a la app móvil de ChatGPT para supervisar tareas, aprobar comandos y mantener agentes de código en marcha desde el teléfono."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender herramientas con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 8,
       "density": "media",
@@ -710,20 +472,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Ventana de contexto",
         "definition": "Cantidad de información que el modelo puede leer durante una interacción."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "OpenAI expande Codex con plugins por rol, 62 apps, 110 skills y creación de webs desde lenguaje natural. El 20% de sus usuarios ya no programa."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender herramientas con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -758,20 +506,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre RAG?",
-        "answer": "La ventana de contexto es el concepto más importante para entender qué pueden y qué no pueden hacer los LLMs. Aquí está explicado sin rodeos."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender conceptos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 3,
       "density": "alta",
@@ -790,20 +524,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Multimodalidad",
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Multimodalidad?",
-        "answer": "Analizamos cómo la transición a AVIF y una política de anchos granulares permite reducir el peso de las imágenes en un 50% sin pérdida visual perceptible."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender arquitectura con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -842,20 +562,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre RAG?",
-        "answer": "Genie 3 de Google DeepMind genera entornos 3D fotorrealistas a 24 fps y 720p a partir de texto. Analizamos su arquitectura, capacidades y qué lo diferencia de Genie 2."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 7,
       "density": "alta",
@@ -882,20 +588,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Ventana de contexto",
         "definition": "Cantidad de información que el modelo puede leer durante una interacción."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre LLM?",
-        "answer": "Google Spark y OpenClaw resuelven el mismo problema —un agente de IA que actúa por ti— desde extremos técnicos opuestos. Análisis de cómo funcionan por dentro."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender arquitectura con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -926,20 +618,6 @@ export const POST_INSIGHTS = {
         "definition": "Cantidad de información que el modelo puede leer durante una interacción."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre LLM?",
-        "answer": "OpenAI lanza GPT-5.5 Cyber el 22 de junio. Comparativa con Claude Mythos 5 en benchmarks de ciberseguridad y análisis de por qué Fable 5 tampoco está disponible globalmente."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 7,
       "density": "media",
@@ -966,20 +644,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Multimodalidad",
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "OpenAI lanza GPT-5.5 con un enfoque en la autonomía y capacidades de agente. Analizamos sus benchmarks en SWE-Bench Pro y Terminal-Bench 2.0."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -1010,20 +674,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "OpenAI anuncia la familia GPT-5.6 con tres modelos (Sol, Terra, Luna), un nuevo sistema de naming, modo ultra con subagentes y el stack de seguridad más robusto hasta la fecha."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 7,
       "density": "media",
@@ -1050,20 +700,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Multimodalidad",
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "GPT-6 Astra pasa de 3,6 a 30,9 minutos de horizonte matemático sin CoT. Investigamos qué mide el salto y qué sigue sin explicación."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender conceptos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -1094,20 +730,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "GPT-6 Astra mejora el uso del ordenador, la programación y las tareas profesionales. Explicamos qué cambia frente a GPT-5.6 Sol con ejemplos sencillos y claros."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 10,
       "density": "media",
@@ -1134,20 +756,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Multimodalidad",
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "GPT-6 Sol y Luna reducen precios mientras Claude Opus 5.5 mejora eficiencia. Comparamos anuncios, benchmarks y el debate sobre frenar modelos frontera."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -1186,20 +794,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre RAG?",
-        "answer": "La IA en videojuegos abre un debate sobre autoría, empleo, transparencia y control creativo. No basta con preguntar si usarla, sino quién captura su valor."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender ética con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 12,
       "density": "alta",
@@ -1236,20 +830,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre RAG?",
-        "answer": "La IA transforma los videojuegos con NPCs que razonan, mundos procedurales y assets generativos. Impacto en jugadores y estudios de desarrollo."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender inteligencia artificial con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 11,
       "density": "alta",
@@ -1282,20 +862,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre LLM?",
-        "answer": "Jev propone separar la generación de lenguaje de las decisiones de los agentes. Así funciona su modelo, sus límites y lo que aún debe demostrar."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender arquitectura con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 12,
       "density": "alta",
@@ -1322,20 +888,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Multimodalidad",
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre LLM?",
-        "answer": "Un editorial de Communications Physics examina el alcance de la prueba de OpenAI sobre Navier–Stokes y lo que aún queda por comprender."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender inteligencia artificial con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -1366,20 +918,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "OpenAI publica una prueba y una formalización Lean sobre Navier-Stokes. Explicamos qué afirma, qué demuestra y qué falta por validar."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender inteligencia artificial con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 9,
       "density": "media",
@@ -1398,20 +936,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Multimodalidad",
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Multimodalidad?",
-        "answer": "AMD crece con acuerdos con OpenAI y Meta, mientras Nvidia prepara resultados. Analizamos la competencia y lo que aún no sabemos del mercado de chips de IA."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender inteligencia artificial con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -1446,20 +970,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre LLM?",
-        "answer": "NVIDIA RTX Spark integra 1 petaflop de IA, GPU Blackwell y CPU Grace para ejecutar LLMs de 120B parámetros en portátiles Windows. Análisis técnico."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender herramientas con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 5,
       "density": "alta",
@@ -1488,20 +998,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "Las 25 novedades de OpenAI DevDay 2026 explicadas: dots, GPT-6.1 Sol, Codex, Space y plugins. Qué llega a Free, Plus, Pro, Business, Enterprise y a la API."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender herramientas con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 15,
       "density": "media",
@@ -1524,20 +1020,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Multimodalidad",
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Agente?",
-        "answer": "OpenAI usó agentes de IA para detectar fallos en Linux. Te explicamos qué descubrieron, qué riesgos implican y por qué aún hace falta revisión humana."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender inteligencia artificial con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -1568,20 +1050,6 @@ export const POST_INSIGHTS = {
         "definition": "Cantidad de información que el modelo puede leer durante una interacción."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre LLM?",
-        "answer": "OpenAI presenta Workspace Agents para ChatGPT: agentes autónomos que gestionan flujos de trabajo complejos y persistentes en entornos de equipo."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender herramientas con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 7,
       "density": "media",
@@ -1600,20 +1068,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Multimodalidad",
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre Multimodalidad?",
-        "answer": "Podría haber elegido Next.js, Hugo o WordPress. Elegí Astro. Aquí están las razones técnicas y las que no son tan técnicas."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender arquitectura con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -1648,20 +1102,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre LLM?",
-        "answer": "De escribir instrucciones únicas a diseñar sistemas de feedback autónomo: cómo el loop engineering está reemplazando al prompt engineering como la habilidad central para construir con LLMs en 2026."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender conceptos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 9,
       "density": "alta",
@@ -1692,20 +1132,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Ventana de contexto",
         "definition": "Cantidad de información que el modelo puede leer durante una interacción."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre RAG?",
-        "answer": "Descubre cómo funciona RAG (Retrieval-Augmented Generation), la arquitectura que permite a los LLM acceder a datos externos actualizados y reducir alucinaciones."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender arquitectura con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -1744,20 +1170,6 @@ export const POST_INSIGHTS = {
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
       }
     ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre RAG?",
-        "answer": "Los agentes de IA no son solo chatbots más potentes. Son sistemas que pueden planificar, usar herramientas y ejecutar tareas complejas de forma autónoma."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender inteligencia artificial con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
-      }
-    ],
     "readingProfile": {
       "minutes": 8,
       "density": "alta",
@@ -1784,20 +1196,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Ventana de contexto",
         "definition": "Cantidad de información que el modelo puede leer durante una interacción."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre LLM?",
-        "answer": "Rumores apuntan a GPT-5.6 con contexto de 1.5M tokens en junio de 2026. Comparamos las filtraciones con los benchmarks reales de Claude Fable 5."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {
@@ -1834,20 +1232,6 @@ export const POST_INSIGHTS = {
       {
         "term": "Multimodalidad",
         "definition": "Capacidad de trabajar con varios tipos de entrada o salida, no solo texto."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Qué aporta este artículo sobre RAG?",
-        "answer": "Apple presentó Siri AI en WWDC 2026: nueva app dedicada, integración con Gemini, capacidades agénticas y Visual Intelligence expandida. Disponible en otoño 2026."
-      },
-      {
-        "question": "Para quién es útil esta lectura?",
-        "answer": "Para lectores que quieren entender modelos con una explicación técnica pero directa, sin depender de hype ni de una demo cerrada."
-      },
-      {
-        "question": "Cómo se generó esta capa de lectura?",
-        "answer": "Se generó en build-time a partir del texto del post, sus etiquetas y reglas editoriales locales; no llama a un modelo cuando visitas la página."
       }
     ],
     "readingProfile": {

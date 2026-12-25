@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../config'
+import { buildPageTitle } from '../lib/page-title.mjs'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import '../styles/global.css'
@@ -24,9 +25,7 @@ const {
 } = Astro.props
 
 const canonicalURL = new URL(Astro.url.pathname, SITE.url).href
-const fullTitle = title === SITE.name
-  ? `${SITE.name} | Blog de IA en Español`
-  : `${title} — ${SITE.name}`
+const fullTitle = buildPageTitle(title, SITE.name)
 const ogImage = new URL(image, SITE.url).href
 ---
 
@@ -87,5 +86,16 @@ const ogImage = new URL(image, SITE.url).href
       <slot />
     </main>
     <Footer />
+    <script>
+      // Las tablas que se desplazan en horizontal deben poder recorrerse con el teclado.
+      const regions = document.querySelectorAll<HTMLElement>('.reading-content table, .ctx-table-wrap')
+      const observer = new ResizeObserver(entries => {
+        for (const { target } of entries) {
+          if (target.scrollWidth > target.clientWidth) target.setAttribute('tabindex', '0')
+          else target.removeAttribute('tabindex')
+        }
+      })
+      regions.forEach(region => observer.observe(region))
+    </script>
   </body>
 </html>
