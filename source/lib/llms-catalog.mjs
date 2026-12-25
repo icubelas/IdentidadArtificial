@@ -28,7 +28,7 @@ export function renderLlmsCatalog({ posts, tutorials }) {
     '',
     '- Autor: Ignacio Cubelas',
     '- Idioma: Español (España)',
-    '- Revisión: humana en cada artículo',
+    '- Revisión: cada artículo indica si la revisión humana está hecha o pendiente',
     '- Contenido completo para LLMs: /llms-full.txt',
     '- RSS: /rss.xml',
     '- Sitemap: /sitemap-index.xml',

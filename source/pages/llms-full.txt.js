@@ -28,7 +28,7 @@ Identidad Artificial analiza inteligencia artificial desde una perspectiva prác
 - Claridad técnica
 - Sin hype
 - Utilidad real
-- Revisión humana
+- Estado de revisión humana indicado en cada artículo
 - Mejora continua
 - Tecnología + negocio + ejecución
 
@@ -153,7 +153,7 @@ La IA no es solo conversación. La IA útil combina:
 
 - Autor identificado
 - Proyecto público
-- Revisión humana
+- Estado de revisión humana indicado en cada artículo
 - Transparencia editorial
 - Mejora continua
 - Enfoque práctico

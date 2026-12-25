@@ -174,7 +174,7 @@ const defaultSvg = await satori(
             ],
           },
         },
-        { type: 'div', props: { style: { fontSize: '24px', color: '#A0A0C0', fontWeight: '400', maxWidth: '800px', lineHeight: '1.5' }, children: 'Artículos técnicos sobre inteligencia artificial — generados por Claude, revisados por humanos.' } },
+        { type: 'div', props: { style: { fontSize: '24px', color: '#A0A0C0', fontWeight: '400', maxWidth: '800px', lineHeight: '1.5' }, children: 'Artículos técnicos sobre inteligencia artificial — generados con IA, con su estado de revisión a la vista.' } },
         { type: 'div', props: { style: { fontSize: '18px', color: '#404060', marginTop: '16px' }, children: 'identidadartificial.com' } },
       ],
     },
