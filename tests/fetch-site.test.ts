@@ -1,7 +1,17 @@
 // tests/fetch-site.test.ts
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { GET, isForeignRequest, MAX_RESPONSE_BYTES, readLimitedResponse, validateUrl } from '../source/pages/api/fetch-site.ts'
+import { registerHooks } from 'node:module'
+
+// 'cloudflare:workers' solo existe en Workers: se sustituye por un env controlado
+const testEnv: { ASSETS?: { fetch(request: Request): Promise<Response> } } = {}
+Object.assign(globalThis, { __fetchSiteEnv: testEnv })
+registerHooks({
+  resolve: (specifier, context, next) => specifier === 'cloudflare:workers'
+    ? { url: 'data:text/javascript,export const env = globalThis.__fetchSiteEnv', shortCircuit: true }
+    : next(specifier, context),
+})
+const { GET, isForeignRequest, MAX_RESPONSE_BYTES, readLimitedResponse, validateUrl } = await import('../source/pages/api/fetch-site.ts')
 
 test('validateUrl rechaza null', () => {
   assert.equal(validateUrl(null), null)
@@ -333,4 +343,22 @@ test('GET responde 403 a otro sitio sin llegar a la red', async t => {
   ) } as Parameters<typeof GET>[0])
   assert.equal(response.status, 403)
   assert.equal(fetchMock.mock.callCount(), 0)
+})
+
+test('GET lee el dominio propio de los assets y el resto de la red', async t => {
+  const fetchMock = t.mock.method(globalThis, 'fetch', async () => new Response('x', { status: 404 }))
+  const paths: string[] = []
+  testEnv.ASSETS = { async fetch(request) { paths.push(new URL(request.url).pathname); return new Response('x', { status: 404 }) } }
+  t.after(() => { delete testEnv.ASSETS })
+  const get = (url: string) => GET({ request: new Request(
+    `https://identidadartificial.com/api/fetch-site?url=${encodeURIComponent(url)}`,
+  ) } as Parameters<typeof GET>[0])
+
+  assert.equal((await get('https://identidadartificial.com/laboratorio/')).status, 422)
+  assert.deepEqual(paths, ['/laboratorio/'])
+  assert.equal(fetchMock.mock.callCount(), 0)
+
+  await get('https://identidadartificial.com.example.com/')
+  assert.equal(paths.length, 1)
+  assert.equal(fetchMock.mock.callCount(), 1)
 })
