@@ -1,8 +1,17 @@
 import type { APIRoute } from 'astro'
+import { env } from 'cloudflare:workers'
 
 export const prerender = false
 
 export const MAX_RESPONSE_BYTES = 1_048_576
+
+const OWN_ORIGIN = 'https://identidadartificial.com'
+
+// Un Worker no puede pedirse páginas a su propio dominio por la red (Cloudflare
+// devuelve 522), así que las propias se leen directamente de los assets.
+function fetchPage(url: URL, init: RequestInit): Promise<Response> {
+  return env.ASSETS && url.origin === OWN_ORIGIN ? env.ASSETS.fetch(new Request(url.href, init)) : fetch(url.href, init)
+}
 
 export function validateUrl(raw: string | null): URL | null {
   if (!raw) return null
@@ -173,7 +182,7 @@ export const GET: APIRoute = async ({ request }) => {
   const timeout = setTimeout(() => controller.abort(), 8000)
 
   try {
-    const response = await fetch(url.href, {
+    const response = await fetchPage(url, {
       signal: controller.signal,
       redirect: 'manual',
       headers: { 'User-Agent': 'IdentidadArtificial-Bot/1.0', Accept: 'text/html' },
